@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#10131b">
 <title>Daily Arcade (play.cofr.in) — 5 Original Daily Brain Games</title>
 <meta name="description" content="Play 5 free original daily brain games on play.cofr.in: CHAIN, FUSE, SLICE, ECHO, and PULSE. Same UTC puzzle worldwide every day, zero login, saved on your device.">
+<meta name="copyright" content="Copyright © 2026 Coffer (cofr.in). All rights reserved.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" id="canonicalLink" href="https://play.cofr.in/">
 
@@ -149,33 +150,33 @@ button{cursor:pointer;min-height:44px}
   padding:14px 16px 44px;
 }
 
-/* Ad-Safe Non-Blocking Containers (Coffer Hairline Style) */
+/* Ad-Safe Non-Blocking Containers (Hidden until an ad is injected/filled) */
 .ad-slot{
   width:100%;
-  display:flex;
+  display:none;
   align-items:center;
   justify-content:center;
-  border:1px dashed var(--line);
   border-radius:12px;
-  background:var(--surface);
-  color:var(--muted);
-  font-size:10px;
-  font-weight:700;
-  letter-spacing:.1em;
-  text-transform:uppercase;
   overflow:hidden;
+}
+.ad-slot.has-ad,
+.ad-slot:has(ins[data-ad-status="filled"]),
+.ad-slot:has(iframe){
+  display:flex;
 }
 .ad-top{max-width:728px;min-height:50px;margin:0 auto 16px}
 .ad-bottom{max-width:728px;min-height:90px;margin:18px auto 0}
-.ad-rail{display:none;width:160px;min-height:600px;align-self:start;margin-top:24px}
+.ad-rail{width:160px;min-height:600px;align-self:start;margin-top:24px}
 @media(min-width:640px){.ad-top{min-height:90px}}
+@media(max-width:1199px){.ad-rail{display:none!important}}
 @media(min-width:1200px){
-  .page-frame{
+  .page-frame:has(.ad-rail.has-ad),
+  .page-frame:has(.ad-rail ins[data-ad-status="filled"]),
+  .page-frame:has(.ad-rail iframe){
     grid-template-columns:160px minmax(0,740px) 160px;
     justify-content:center;
     padding-inline:16px;
   }
-  .ad-rail{display:flex}
 }
 
 /* Coffer TopBar Styling */
@@ -481,14 +482,10 @@ footer a{color:var(--text);font-weight:600;text-decoration:none;border-bottom:1p
 </head>
 <body>
 <div class="page-frame">
-  <aside class="ad-slot ad-rail" data-ad-slot="desktop-left-rail" aria-label="Advertisement">
-    <span>Ad Space · 160×600</span>
-  </aside>
+  <aside class="ad-slot ad-rail" data-ad-slot="desktop-left-rail" aria-label="Advertisement"></aside>
 
   <main class="shell">
-    <aside class="ad-slot ad-top" data-ad-slot="leaderboard-top" aria-label="Advertisement">
-      <span>Advertisement · Non-Blocking Banner</span>
-    </aside>
+    <aside class="ad-slot ad-top" data-ad-slot="leaderboard-top" aria-label="Advertisement"></aside>
 
     <header>
       <div class="brand">
@@ -539,9 +536,7 @@ footer a{color:var(--text);font-weight:600;text-decoration:none;border-bottom:1p
       </div>
     </section>
 
-    <aside class="ad-slot ad-bottom" data-ad-slot="footer-banner" aria-label="Advertisement">
-      <span>Advertisement · Footer Slot</span>
-    </aside>
+    <aside class="ad-slot ad-bottom" data-ad-slot="footer-banner" aria-label="Advertisement"></aside>
 
     <section class="seo-guide" aria-label="How to Play Daily Arcade">
       <h2>How to Play Daily Arcade on play.cofr.in</h2>
@@ -556,13 +551,12 @@ footer a{color:var(--text);font-weight:600;text-decoration:none;border-bottom:1p
     </section>
 
     <footer>
-      <a href="https://play.cofr.in/">play.cofr.in</a> · 5-Year UTC Schedule (2026–2030) · 100% browser storage · Part of the <a href="https://cofr.in/" rel="noopener">cofr.in</a> family.
+      <a href="https://play.cofr.in/">play.cofr.in</a> · <a href="/about.html">About</a> · 5-Year UTC Schedule (2026–2030) · 100% browser storage · Part of the <a href="https://cofr.in/" rel="noopener">cofr.in</a> family.<br>
+      © 2026 Coffer (<a href="https://cofr.in/" rel="noopener">cofr.in</a>). All rights reserved.
     </footer>
   </main>
 
-  <aside class="ad-slot ad-rail" data-ad-slot="desktop-right-rail" aria-label="Advertisement">
-    <span>Ad Space · 160×600</span>
-  </aside>
+  <aside class="ad-slot ad-rail" data-ad-slot="desktop-right-rail" aria-label="Advertisement"></aside>
 </div>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true">

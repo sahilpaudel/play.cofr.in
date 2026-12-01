@@ -3,1807 +3,1590 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#10131b">
-<title>Daily Arcade (play.cofr.in) — 5 Original Daily Brain Games</title>
-<meta name="description" content="Play 5 free original daily brain games on play.cofr.in: CHAIN, FUSE, SLICE, ECHO, and PULSE. Same UTC puzzle worldwide every day, zero login, saved on your device.">
-<meta name="copyright" content="Copyright © 2026 Coffer (cofr.in). All rights reserved.">
-<meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="canonical" id="canonicalLink" href="https://play.cofr.in/">
-
-<!-- Open Graph / Social Sharing Metadata -->
+<meta name="theme-color" content="#0f766e">
+<meta name="copyright" content="© 2026 Coffer (cofr.in). All rights reserved.">
+<title id="pageTitle">Daily Arcade — Daily Brain Games | play.cofr.in</title>
+<meta id="metaDesc" name="description" content="Play five daily brain games—CHAIN, FUSE, SLICE, ECHO, and PULSE—with fresh daily puzzles on play.cofr.in.">
+<meta name="keywords" content="daily word game, word ladder game, chain puzzle, fuse word mashup, daily brain games, play.cofr.in, cofr.in">
+<meta name="robots" content="index, follow">
+<link id="canonicalLink" rel="canonical" href="https://play.cofr.in/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Daily Arcade · play.cofr.in">
-<meta property="og:title" id="ogTitle" content="Daily Arcade — 5 Original Daily Brain Games">
-<meta property="og:description" id="ogDesc" content="Five fresh daily word, logic, and rhythm games at play.cofr.in. One global UTC puzzle every day.">
-<meta property="og:url" id="ogUrl" content="https://play.cofr.in/">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" id="twTitle" content="Daily Arcade — 5 Original Daily Brain Games">
-<meta name="twitter:description" id="twDesc" content="Play CHAIN, FUSE, SLICE, ECHO & PULSE daily at play.cofr.in.">
-
-<!-- Schema.org Structured Data for Google Search -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebApplication",
-      "name": "Daily Arcade",
-      "url": "https://play.cofr.in/",
-      "applicationCategory": "GameApplication",
-      "operatingSystem": "Any",
-      "browserRequirements": "Requires JavaScript",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "description": "Five original daily browser games (CHAIN, FUSE, SLICE, ECHO, PULSE) synchronized worldwide via UTC with local browser streak tracking."
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Do all players get the same daily puzzle on play.cofr.in?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. All five daily games on play.cofr.in reset at 00:00 UTC using a deterministic 5-year puzzle schedule so every player worldwide gets the exact same challenge."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do I need an account to save my Daily Arcade streak?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Your daily progress, current streak, best streak, and lifetime solved count are saved automatically in your browser storage with zero server tracking."
-          }
-        }
-      ]
-    }
-  ]
-}
-</script>
+<meta id="ogTitle" property="og:title" content="Daily Arcade — Daily Brain Games | play.cofr.in">
+<meta id="ogDesc" property="og:description" content="Five daily puzzles every day. Jump in, beat your streak, and share your score.">
+<meta id="ogUrl" property="og:url" content="https://play.cofr.in/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json" id="jsonLd">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Daily Arcade",
+  "url": "https://play.cofr.in/",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "Daily Arcade", "url": "https://play.cofr.in/" }
+}
+</script>
 <style>
 :root{
   color-scheme:light dark;
   --bg:#f8f9fa;
   --surface:#ffffff;
   --surface-2:#f1f3f5;
+  --surface-3:#e6eaee;
   --text:#0f172a;
   --muted:#475569;
   --accent:#0f766e;
+  --accent-hover:#115e59;
   --accent-ink:#ffffff;
   --accent-soft:rgba(15,118,110,.10);
   --accent-border:rgba(15,118,110,.28);
   --line:#e2e8f0;
-  --good:#059669;
-  --warn:#d97706;
+  --good:#0f766e;
   --bad:#dc2626;
+  --warn:#b45309;
   --shadow:0 1px 3px rgba(15,23,42,.04),0 10px 30px rgba(15,23,42,.04);
-  --nav-bg:rgba(248,249,250,.92);
 }
 @media(prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --bg:#0b0f17;
     --surface:#121824;
     --surface-2:#1a2232;
+    --surface-3:#222c40;
     --text:#f1f5f9;
     --muted:#94a3b8;
     --accent:#10b981;
+    --accent-hover:#34d399;
     --accent-ink:#042f2e;
     --accent-soft:rgba(16,185,129,.12);
     --accent-border:rgba(16,185,129,.32);
     --line:rgba(148,163,184,.14);
-    --good:#34d399;
-    --warn:#fbbf24;
-    --bad:#f87171;
     --shadow:0 12px 36px rgba(0,0,0,.32);
-    --nav-bg:rgba(11,15,23,.92);
   }
 }
 :root[data-theme="dark"]{
   --bg:#0b0f17;
   --surface:#121824;
   --surface-2:#1a2232;
+  --surface-3:#222c40;
   --text:#f1f5f9;
   --muted:#94a3b8;
   --accent:#10b981;
+  --accent-hover:#34d399;
   --accent-ink:#042f2e;
   --accent-soft:rgba(16,185,129,.12);
   --accent-border:rgba(16,185,129,.32);
   --line:rgba(148,163,184,.14);
-  --good:#34d399;
-  --warn:#fbbf24;
-  --bad:#f87171;
   --shadow:0 12px 36px rgba(0,0,0,.32);
-  --nav-bg:rgba(11,15,23,.92);
 }
 *{box-sizing:border-box}
-html,body{max-width:100%;overflow-x:hidden}
+html,body{margin:0;padding:0;overflow-x:hidden}
 body{
-  margin:0;
   min-height:100dvh;
   background:var(--bg);
   color:var(--text);
   font:15px/1.5 'Inter',system-ui,-apple-system,"Segoe UI",sans-serif;
   -webkit-font-smoothing:antialiased;
-  -webkit-tap-highlight-color:transparent;
-  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
+.tabular{font-variant-numeric:tabular-nums}
 button,input{font:inherit}
-button{cursor:pointer;min-height:44px}
+button{cursor:pointer}
 
-.page-frame{
-  width:100%;
-  display:grid;
-  grid-template-columns:1fr;
-  justify-items:center;
-  gap:16px;
-}
-.shell{
-  width:100%;
-  max-width:740px;
-  margin:0 auto;
-  padding:14px 16px 44px;
-}
+.ad-slot{display:none;align-items:center;justify-content:center;overflow:hidden;position:relative;z-index:1}
+.ad-slot.has-ad,.ad-slot:has(iframe),.ad-slot:has(.adsbygoogle[data-ad-status="filled"]){display:flex}
+.ad-banner{width:100%;min-height:56px}
+.ad-rail{width:160px;min-height:600px;position:sticky;top:24px;align-self:start}
 
-/* Ad-Safe Non-Blocking Containers (Hidden until an ad is injected/filled) */
-.ad-slot{
-  width:100%;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  border-radius:12px;
-  overflow:hidden;
-}
-.ad-slot.has-ad,
-.ad-slot:has(ins[data-ad-status="filled"]),
-.ad-slot:has(iframe){
-  display:flex;
-}
-.ad-top{max-width:728px;min-height:50px;margin:0 auto 16px}
-.ad-bottom{max-width:728px;min-height:90px;margin:18px auto 0}
-.ad-rail{width:160px;min-height:600px;align-self:start;margin-top:24px}
-@media(min-width:640px){.ad-top{min-height:90px}}
-@media(max-width:1199px){.ad-rail{display:none!important}}
+.page-frame{width:100%;max-width:1120px;margin:0 auto;padding:12px 14px 44px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 @media(min-width:1200px){
   .page-frame:has(.ad-rail.has-ad),
-  .page-frame:has(.ad-rail ins[data-ad-status="filled"]),
-  .page-frame:has(.ad-rail iframe){
-    grid-template-columns:160px minmax(0,740px) 160px;
+  .page-frame:has(.ad-rail:has(iframe)),
+  .page-frame:has(.ad-rail:has(.adsbygoogle[data-ad-status="filled"])){
+    grid-template-columns:160px minmax(0,760px) 160px;
     justify-content:center;
-    padding-inline:16px;
+    align-items:start;
+    gap:18px;
   }
 }
+.main-col{min-width:0;width:100%;max-width:760px;margin:0 auto}
 
-/* Coffer TopBar Styling */
-header{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid var(--line);flex-wrap:wrap;
-}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:17px;color:var(--text)}
-.mark{
-  width:32px;height:32px;border-radius:9px;display:grid;place-items:center;
-  background:var(--accent);color:var(--accent-ink);font-size:16px;font-weight:800;
-}
-.brand-sub{
-  font-size:11px;font-weight:600;color:var(--muted);
-  padding:2px 8px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);
-}
-.header-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.date{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.05em;font-variant-numeric:tabular-nums}
-.countdown-pill{
-  font-size:11px;color:var(--muted);font-weight:600;
-  padding:4px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);
-  font-variant-numeric:tabular-nums;
-}
-.day-badge{
-  font-size:11px;font-weight:700;letter-spacing:.04em;
-  padding:4px 10px;border-radius:999px;
-  background:var(--accent-soft);border:1px solid var(--accent-border);color:var(--accent);
-}
-.theme-toggle{
-  min-height:32px;height:32px;padding:0 10px;border-radius:999px;
-  border:1px solid var(--line);background:var(--surface);color:var(--muted);
-  font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:4px;
-}
-.theme-toggle:hover{color:var(--text);border-color:var(--accent-border)}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0 14px;margin-bottom:14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:17px;text-decoration:none;color:var(--text)}
+.mark{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-size:16px;font-weight:800}
+.brand-sub{font-size:11px;font-weight:600;color:var(--muted);padding:2px 8px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line)}
+.header-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.meta-pill{font-size:11.5px;font-weight:600;color:var(--muted);padding:5px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.header-link{height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:12px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center}
+.header-link:hover{color:var(--text);border-color:var(--accent-border)}
+.theme-btn{height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:12px;font-weight:600}
+.theme-btn:hover{color:var(--text);border-color:var(--accent-border)}
 
-.hero{text-align:left;margin-bottom:18px}
-.hero h1{font-size:clamp(24px,5vw,32px);font-weight:800;letter-spacing:-.03em;line-height:1.15;margin:0}
-.hero p{color:var(--muted);margin:6px 0 0;max-width:580px;font-size:14px}
+.hero{text-align:center;margin-bottom:16px}
+.hero h1{margin:0;font-size:clamp(26px,5.5vw,38px);font-weight:800;letter-spacing:-.035em;line-height:1.12}
+.hero p{margin:8px auto 0;max-width:480px;color:var(--muted);font-size:14px}
 
-/* Navigation Pills (Coffer Tab Bar) */
-.nav-wrap{
-  position:sticky;top:0;z-index:10;
-  margin:0 -16px 18px;padding:10px 16px;
-  background:var(--nav-bg);backdrop-filter:blur(12px);
-  border-block:1px solid var(--line);
-}
-.nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;justify-content:flex-start}
+.nav-wrap{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);padding:8px 0 10px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .nav::-webkit-scrollbar{display:none}
-.nav button{
-  white-space:nowrap;border:1px solid var(--line);border-radius:10px;
-  padding:8px 14px;background:var(--surface);color:var(--muted);
-  font-size:12.5px;font-weight:700;letter-spacing:.01em;transition:.15s;min-height:38px;
-}
-.nav button:hover{border-color:var(--accent-border);color:var(--text)}
+.nav button{flex:0 0 auto;min-height:38px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px;transition:.14s ease}
+.nav button:hover{color:var(--text);border-color:var(--accent-border)}
 .nav button.active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.nav button.solved-tab:not(.active){border-color:var(--accent-border);color:var(--accent);background:var(--accent-soft)}
+.nav button.solved:not(.active){border-color:var(--accent-border);background:var(--accent-soft);color:var(--good)}
+@media(min-width:600px){.nav{justify-content:center;flex-wrap:wrap;overflow:visible}}
 
-/* Main Game Card (Coffer Card Surface) */
-.card{
-  border:1px solid var(--line);border-radius:16px;padding:22px 20px;
-  background:var(--surface);
-  box-shadow:var(--shadow);
-}
-.game-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px;border-bottom:1px solid var(--line);padding-bottom:14px}
-.game-head h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.02em}
-.game-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
-.pill{
-  font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--muted);
-  background:var(--surface-2);border:1px solid var(--line);padding:5px 10px;border-radius:999px;white-space:nowrap;
-}
-.playarea{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
-.prompt{font-size:13px;color:var(--muted);text-align:center;line-height:1.45}
+.card{border:1px solid var(--line);border-radius:16px;padding:18px 16px;background:var(--surface);box-shadow:var(--shadow)}
+@media(min-width:600px){.card{padding:22px 24px}}
+.game-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.game-head h2{margin:0;font-size:21px;font-weight:800;letter-spacing:-.025em}
+.game-head p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.badge{flex:0 0 auto;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.04em;background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
 
-/* Action Buttons & Messages */
-.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
-.btn{
-  background:var(--surface-2);color:var(--text);border:1px solid var(--line);
-  border-radius:10px;padding:10px 16px;font-weight:700;font-size:13px;
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.15s;
-}
-.btn:hover:not(:disabled){border-color:var(--accent-border);background:var(--surface)}
-.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.btn.primary:hover:not(:disabled){filter:brightness(1.06)}
+.playarea{min-height:270px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:6px 0}
+.prompt{font-size:13.5px;color:var(--muted);text-align:center;max-width:520px}
+
+.actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.btn{min-height:42px;padding:9px 15px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.14s ease}
+.btn:hover:not(:disabled){border-color:var(--accent-border);background:var(--surface-3)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover:not(:disabled){background:var(--accent-hover);border-color:var(--accent-hover)}
 .btn:disabled{opacity:.42;cursor:not-allowed}
-.message{
-  margin-top:12px;min-height:22px;text-align:center;font-size:13px;font-weight:600;color:var(--muted);
-}
-.message.good{color:var(--good)}
-.message.bad{color:var(--bad)}
 
-/* =========================================================
-   GAME 1: CHAIN STYLES
-   ========================================================= */
-.chain-meta{
-  display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%;
-}
-.poison-pill,.par-pill{
-  font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;
-}
-.poison-pill{background:rgba(220,38,38,.09);border:1px solid rgba(220,38,38,.26);color:var(--bad)}
-.par-pill{background:var(--accent-soft);border:1px solid var(--accent-border);color:var(--accent)}
-.chain-ladder{
-  display:flex;flex-direction:column;align-items:center;gap:6px;
-  max-height:245px;overflow-y:auto;width:100%;padding:4px;
-}
-.chain-step{display:flex;gap:6px;justify-content:center}
-.chain-cell{
-  width:46px;height:46px;border-radius:10px;
-  background:var(--surface-2);border:1px solid var(--line);color:var(--text);
-  display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;
-}
-.chain-cell.changed{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent)}
-.chain-cell.active{border:2px solid var(--accent);background:var(--surface)}
-.chain-cell.target{background:rgba(217,119,6,.10);border:1.5px dashed rgba(217,119,6,.45);color:var(--warn)}
-.chain-arrow{font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--muted);margin:2px 0}
+.message{min-height:22px;text-align:center;margin-top:12px;font-size:13px;color:var(--muted)}
+.message.good{color:var(--good);font-weight:700}
+.message.bad{color:var(--bad);font-weight:600}
+.message.warn{color:var(--warn);font-weight:600}
 
-/* On-Screen QWERTY Keyboard */
-.kb{display:flex;flex-direction:column;gap:6px;width:100%;max-width:480px;margin-top:6px}
-.kb-row{display:flex;gap:5px;justify-content:center;width:100%}
-.kb-key{
-  flex:1;min-width:0;max-width:44px;min-height:44px;height:44px;border-radius:9px;
-  border:1px solid var(--line);background:var(--surface-2);color:var(--text);
-  font-weight:700;font-size:13px;display:grid;place-items:center;padding:0 2px;transition:.12s;
-}
-.kb-key:active:not(:disabled){transform:scale(.95)}
-.kb-key.wide{flex:1.5;max-width:68px;font-size:11px}
-.kb-key.enter{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.kb-key.poison{
-  background:rgba(220,38,38,.07);border-color:rgba(220,38,38,.22);
-  color:var(--bad);opacity:.55;text-decoration:line-through;cursor:not-allowed;
-}
+/* CHAIN */
+.chain-meta{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font-size:12px}
+.poison-pill{padding:4px 10px;border-radius:999px;background:rgba(220,38,38,.10);border:1px solid rgba(220,38,38,.32);color:var(--bad);font-weight:700}
+.par-pill{padding:4px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted);font-weight:600}
+.chain-ladder{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;max-height:190px;overflow-y:auto;padding:4px}
+.chain-step{display:flex;gap:6px}
+.chain-cell{width:42px;height:42px;border-radius:9px;display:grid;place-items:center;font-size:18px;font-weight:800;text-transform:uppercase;border:1px solid var(--line);background:var(--surface-2);color:var(--text)}
+.chain-cell.changed{background:var(--accent-soft);border-color:var(--accent);color:var(--good)}
+.chain-cell.active{border-color:var(--accent);background:var(--surface);outline:2px solid var(--accent-soft)}
+.chain-cell.target{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chain-arrow{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.08em}
 
-/* =========================================================
-   GAME 2: FUSE STYLES
-   ========================================================= */
-.fuse-cards{
-  display:grid;grid-template-columns:1fr;gap:10px;width:100%;
-}
+.kb{display:flex;flex-direction:column;gap:6px;width:100%;max-width:500px;margin-top:4px;user-select:none}
+.kb-row{display:flex;gap:4px;justify-content:center;width:100%}
+.kb-key{flex:1 1 0;min-width:0;height:44px;padding:0;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);font-size:13px;font-weight:700;display:grid;place-items:center}
+.kb-key:hover:not(:disabled){border-color:var(--accent-border);background:var(--surface-3)}
+.kb-key.wide{flex:1.45 1 0;font-size:11.5px;font-weight:800}
+.kb-key.enter{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.kb-key.poison{background:rgba(220,38,38,.12);border-color:rgba(220,38,38,.35);color:var(--bad);opacity:.55;cursor:not-allowed}
+
+/* FUSE */
+.fuse-cards{display:grid;grid-template-columns:1fr;gap:10px;width:100%;max-width:540px}
 @media(min-width:520px){.fuse-cards{grid-template-columns:1fr 1fr}}
-.fuse-clue{
-  background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;
-}
-.fuse-clue small{
-  display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;
-  text-transform:uppercase;color:var(--accent);margin-bottom:4px;
-}
-.fuse-clue p{margin:0;font-size:13.5px;color:var(--text)}
-.fuse-slots{
-  display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:4px 0;
-}
-.fuse-box{
-  width:34px;height:40px;border-radius:9px;
-  background:var(--surface-2);border:1px solid var(--line);
-  display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:17px;
-}
-@media(min-width:440px){.fuse-box{width:38px;height:44px;font-size:18px}}
-.fuse-box.overlap{
-  background:rgba(217,119,6,.12);border:1.5px solid var(--warn);color:var(--warn);
-}
-.fuse-box.solved{
-  background:var(--accent-soft);border-color:var(--accent);color:var(--accent);
-}
-.fuse-input{
-  width:100%;max-width:340px;height:48px;border-radius:10px;
-  background:var(--surface);border:1.5px solid var(--line);color:var(--text);
-  text-align:center;font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
-}
-.fuse-input:focus{outline:none;border-color:var(--accent)}
-@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.shake{animation:shake .25s ease-in-out}
+.fuse-clue{padding:12px 14px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+.fuse-clue small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.fuse-clue strong{font-size:13.5px;font-weight:600;color:var(--text)}
+.fuse-slots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;min-height:46px}
+.fuse-slot{width:36px;height:42px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);display:grid;place-items:center;font-weight:800;font-size:16px}
+.fuse-slot.overlap{background:var(--accent-soft);border-color:var(--accent);color:var(--good)}
+.fuse-input{width:100%;max-width:300px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);text-align:center;font-size:17px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.fuse-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 
-/* =========================================================
-   GAME 3: SLICE STYLES
-   ========================================================= */
-.slice-stage{display:flex;justify-content:center;width:100%}
-.slice-grid{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
-  width:100%;max-width:292px;padding:10px;
-  background:var(--surface-2);border:1px solid var(--line);border-radius:16px;position:relative;
-}
-.slice-cell{
-  aspect-ratio:1/1;border-radius:10px;
-  background:var(--surface);border:1px solid var(--line);
-  display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:21px;font-weight:700;
-  transition:background .2s,border-color .2s;
-}
-.slice-cell:nth-child(2),.slice-cell:nth-child(6),.slice-cell:nth-child(10),.slice-cell:nth-child(14){margin-right:4px}
-.slice-cell:nth-child(n+5):nth-child(-n+8){margin-bottom:4px}
-.slice-cell.row-ok{
-  background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent);
-}
-.slice-controls{
-  display:grid;grid-template-columns:1fr;gap:8px;width:100%;max-width:440px;
-}
-@media(min-width:460px){.slice-controls{grid-template-columns:1fr 1fr}}
-.quad-btn{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  background:var(--surface-2);border:1px solid var(--line);border-radius:10px;
-  padding:8px 12px;font-size:12px;font-weight:700;color:var(--text);
-}
+/* SLICE */
+.slice-wrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+.slice-grid{display:grid;grid-template-columns:repeat(4,54px);gap:6px;padding:10px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line);position:relative}
+.slice-grid::before,.slice-grid::after{content:"";position:absolute;background:var(--accent);opacity:.32;pointer-events:none}
+.slice-grid::before{top:10px;bottom:10px;left:50%;width:2px;transform:translateX(-50%)}
+.slice-grid::after{left:10px;right:10px;top:50%;height:2px;transform:translateY(-50%)}
+.slice-cell{width:54px;height:54px;border-radius:9px;display:grid;place-items:center;font-size:18px;font-weight:800;background:var(--surface);border:1px solid var(--line);color:var(--text)}
+.slice-cell.word-ok{background:var(--accent-soft);border-color:var(--accent);color:var(--good)}
+.quad-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:260px}
 
-/* =========================================================
-   GAME 4: ECHO STYLES
-   ========================================================= */
-.echo-hud{
-  display:flex;justify-content:space-between;align-items:center;
-  width:100%;background:var(--surface-2);border:1px solid var(--line);
-  border-radius:12px;padding:12px 16px;
-}
-.echo-pts{font-size:24px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
-.echo-clues{display:flex;flex-direction:column;gap:8px;width:100%}
-.echo-clue{
-  background:var(--surface-2);border:1px solid var(--line);border-radius:10px;
-  padding:11px 14px;font-size:13.5px;line-height:1.45;
-  display:flex;justify-content:space-between;align-items:center;gap:10px;
-}
-.echo-clue strong{color:var(--accent);margin-right:6px}
-.echo-clue.locked{background:var(--surface);color:var(--muted);border-style:dashed}
-.echo-clue-tag{
-  font-size:11px;font-weight:800;padding:4px 8px;border-radius:8px;
-  background:rgba(217,119,6,.12);color:var(--warn);white-space:nowrap;
-}
-.echo-form{display:flex;gap:8px;width:100%;max-width:420px;margin-top:4px}
-.echo-form input{
-  flex:1;min-width:0;height:46px;border-radius:10px;
-  background:var(--surface);border:1.5px solid var(--line);color:var(--text);
-  padding:0 14px;font-size:15px;font-weight:700;text-transform:uppercase;
-}
-.echo-form input:focus{outline:none;border-color:var(--accent)}
+/* ECHO */
+.echo-score{font-size:13px;font-weight:800;color:var(--accent);padding:5px 12px;border-radius:999px;background:var(--accent-soft);border:1px solid var(--accent-border)}
+.echo-clues{display:flex;flex-direction:column;gap:7px;width:100%;max-width:500px}
+.echo-clue{padding:10px 13px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);font-size:13px;display:flex;justify-content:space-between;gap:10px}
+.echo-clue span.cost{font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.echo-form{display:flex;gap:8px;width:100%;max-width:380px;flex-wrap:wrap;justify-content:center}
+.echo-input{flex:1 1 180px;min-height:42px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:14px}
+.echo-input:focus{outline:none;border-color:var(--accent)}
 
-/* =========================================================
-   GAME 5: PULSE STYLES
-   ========================================================= */
-.pulse-arena{
-  width:250px;height:250px;border-radius:50%;
-  background:radial-gradient(circle,var(--accent-soft) 0%,var(--surface-2) 74%);
-  border:1px solid var(--line);position:relative;
-  display:grid;place-items:center;cursor:pointer;user-select:none;touch-action:manipulation;
-}
-.pulse-target{
-  position:absolute;border-radius:50%;
-  border:3px solid var(--accent);box-shadow:0 0 16px var(--accent-soft);
-  pointer-events:none;
-}
-.pulse-ring{
-  position:absolute;width:210px;height:210px;border-radius:50%;
-  border:3px solid var(--warn);pointer-events:none;will-change:transform,opacity;
-}
-.pulse-center{
-  position:relative;z-index:2;text-align:center;pointer-events:none;padding:12px;
-}
-.pulse-center strong{display:block;font-size:16px;font-weight:800;letter-spacing:.02em;color:var(--text)}
-.pulse-center span{display:block;font-size:11px;color:var(--muted);margin-top:3px}
-.pulse-scores{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
-.pulse-chip{
-  font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;
-  background:var(--surface-2);border:1px solid var(--line);color:var(--muted);font-variant-numeric:tabular-nums;
-}
-.pulse-chip.done{border-color:var(--accent-border);background:var(--accent-soft);color:var(--accent)}
+/* PULSE */
+.pulse-arena{position:relative;width:220px;height:220px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line);overflow:hidden;touch-action:manipulation}
+.pulse-target{position:absolute;width:128px;height:128px;border-radius:50%;border:3px solid var(--accent);background:var(--accent-soft);pointer-events:none}
+.pulse-ring{position:absolute;width:210px;height:210px;border-radius:50%;border:3px solid var(--text);pointer-events:none;will-change:transform,opacity}
+.pulse-center{position:relative;z-index:2;text-align:center;pointer-events:none}
+.pulse-center strong{display:block;font-size:15px;font-weight:800}
+.pulse-center small{display:block;font-size:11px;color:var(--muted)}
+.pulse-rounds{display:flex;gap:6px}
+.pulse-pip{width:28px;height:8px;border-radius:999px;background:var(--surface-3)}
+.pulse-pip.done{background:var(--accent)}
 
-/* Stats & Footer (Coffer StatCard Grid) */
-.stats-wrap{margin-top:16px;display:flex;flex-direction:column;gap:10px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-@media(min-width:560px){.stats{grid-template-columns:repeat(4,1fr)}}
-.stat{padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
-.stat small{display:block;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.stat strong{display:block;font-size:20px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
-.daily-summary-bar{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow);
-}
-.daily-pips{display:flex;gap:6px;align-items:center;font-size:13px;font-weight:700;color:var(--text)}
-.seo-guide{
-  margin-top:18px;padding:18px 20px;border:1px solid var(--line);border-radius:16px;
-  background:var(--surface);color:var(--muted);font-size:13px;line-height:1.6;
-}
-.seo-guide h2{margin:0 0 8px;font-size:15px;font-weight:800;color:var(--text)}
-.seo-guide ul{margin:8px 0 0;padding-left:18px;display:grid;gap:6px}
-.seo-guide strong{color:var(--text)}
-footer{text-align:center;color:var(--muted);font-size:11.5px;margin:20px 5px 0;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+@media(min-width:540px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.stat small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.stat strong{display:block;font-size:20px;font-weight:800;margin-top:2px}
+
+.guide{margin-top:16px;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.guide-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.guide h2{margin:0;font-size:16px;font-weight:800}
+.guide-more{font-size:12.5px;font-weight:700;color:var(--accent);text-decoration:none}
+.guide-more:hover{text-decoration:underline}
+.guide p{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.guide ul{margin:0;padding-left:18px;font-size:13px;color:var(--muted);display:grid;gap:5px}
+.guide li strong{color:var(--text)}
+
+footer{text-align:center;color:var(--muted);font-size:11.5px;margin-top:18px;line-height:1.65}
 footer a{color:var(--text);font-weight:600;text-decoration:none;border-bottom:1px dotted var(--line)}
 
-/* Share Modal (Coffer ModalShell) */
-.modal{
-  position:fixed;inset:0;z-index:50;
-  background:rgba(15,23,42,.62);backdrop-filter:blur(6px);
-  display:none;align-items:center;justify-content:center;padding:16px;
-}
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,.65);backdrop-filter:blur(4px);padding:16px;z-index:30}
 .modal.show{display:flex}
-.dialog{
-  width:100%;max-width:420px;background:var(--surface);
-  border:1px solid var(--line);border-radius:18px;padding:22px;
-  box-shadow:0 24px 60px rgba(0,0,0,.35);
-}
-.dialog h3{margin:0 0 6px;font-size:19px;font-weight:800}
-.dialog p{margin:0 0 14px;font-size:13px;color:var(--muted)}
-.share{
-  background:var(--surface-2);border:1px solid var(--line);border-radius:12px;
-  padding:14px;font-family:'JetBrains Mono',ui-monospace,monospace;
-  font-size:12px;line-height:1.55;white-space:pre-wrap;color:var(--text);
-}
+.dialog{width:100%;max-width:400px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.dialog h3{margin:0 0 6px;font-size:21px;font-weight:800}
+.dialog p{margin:0 0 12px;font-size:13px;color:var(--muted)}
+.share-box{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-line;color:var(--text);margin-bottom:14px}
 </style>
 </head>
 <body>
 <div class="page-frame">
-  <aside class="ad-slot ad-rail" data-ad-slot="desktop-left-rail" aria-label="Advertisement"></aside>
+  <aside class="ad-slot ad-rail" id="adRailLeft" aria-label="Advertisement"></aside>
 
-  <main class="shell">
-    <aside class="ad-slot ad-top" data-ad-slot="leaderboard-top" aria-label="Advertisement"></aside>
+  <div class="main-col">
+    <div class="ad-slot ad-banner" id="adTopBanner" aria-label="Advertisement" style="margin-bottom:12px"></div>
 
     <header>
-      <div class="brand">
+      <a class="brand" href="https://play.cofr.in/" id="brandHome">
         <span class="mark">C</span>
         <span>Daily Arcade</span>
         <span class="brand-sub">play.cofr.in</span>
-      </div>
-      <div class="header-meta">
-        <span class="day-badge" id="dayCycle">DAY #1</span>
-        <div class="date" id="date"></div>
-        <div class="countdown-pill" id="utcCountdown" title="Time until next global UTC puzzle">Next: --:--:--</div>
-        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">◐ Theme</button>
+      </a>
+      <div class="header-right">
+        <span class="meta-pill tabular" id="localDate"></span>
+        <span class="meta-pill tabular" id="localReset">Next: --:--:--</span>
+        <a class="header-link" href="/about">About</a>
+        <button type="button" class="theme-btn" id="themeBtn" aria-label="Toggle color theme">◐ Theme</button>
       </div>
     </header>
 
     <section class="hero">
-      <h1>One day. Five originals.</h1>
-      <p>Five fresh daily mechanics at <strong>play.cofr.in</strong> — same UTC puzzle worldwide for 5 years, saved in your browser.</p>
+      <h1>Five daily brain games.</h1>
+      <p>Fresh puzzles every day. Pick a game, build your streak, and share your score.</p>
     </section>
 
     <div class="nav-wrap">
-      <nav class="nav" id="nav" aria-label="Choose a game"></nav>
+      <nav class="nav" id="gameNav" aria-label="Daily games"></nav>
     </div>
 
-    <section class="card" id="gameCard">
+    <main class="card">
       <div class="game-head">
         <div>
           <h2 id="gameTitle">CHAIN</h2>
           <p id="gameDesc"></p>
         </div>
-        <span class="pill" id="gameNumber">GAME 01 / 05</span>
+        <span class="badge tabular" id="gameBadge">GAME 01 / 05</span>
       </div>
       <div class="playarea" id="playarea"></div>
       <div class="actions" id="actions"></div>
       <div class="message" id="message" aria-live="polite"></div>
+    </main>
+
+    <section class="stats" aria-label="Your stats">
+      <div class="stat"><small>Solved today</small><strong class="tabular" id="statToday">0 / 5</strong></div>
+      <div class="stat"><small>Current streak</small><strong class="tabular" id="statStreak">0d</strong></div>
+      <div class="stat"><small>Best streak</small><strong class="tabular" id="statBest">0d</strong></div>
+      <div class="stat"><small>Total wins</small><strong class="tabular" id="statTotal">0</strong></div>
     </section>
 
-    <section class="stats-wrap">
-      <div class="daily-summary-bar">
-        <div class="daily-pips" id="dailyPips">Today's Lineup: ⬜⬜⬜⬜⬜</div>
-        <button type="button" class="btn primary" id="shareAllBtn">Share Today's Card ↗</button>
+    <section class="guide" aria-label="How to play">
+      <div class="guide-head">
+        <h2>How to Play</h2>
+        <a class="guide-more" href="/about">Full Rules &amp; About →</a>
       </div>
-      <div class="stats">
-        <div class="stat"><small>Today's Solved</small><strong id="completed">0 / 5</strong></div>
-        <div class="stat"><small>Current Streak</small><strong id="streak">0</strong></div>
-        <div class="stat"><small>Best Streak</small><strong id="bestStreak">0</strong></div>
-        <div class="stat"><small>Lifetime Solved</small><strong id="lifetimeSolved">0</strong></div>
-      </div>
-    </section>
-
-    <aside class="ad-slot ad-bottom" data-ad-slot="footer-banner" aria-label="Advertisement"></aside>
-
-    <section class="seo-guide" aria-label="How to Play Daily Arcade">
-      <h2>How to Play Daily Arcade on play.cofr.in</h2>
-      <p>Every day at <strong>00:00 UTC</strong>, <a href="https://play.cofr.in/" style="color:var(--accent);text-decoration:none">play.cofr.in</a> unlocks five original 60-second brain puzzles identical for players worldwide:</p>
+      <p>New challenges arrive every day at midnight across five quick games.</p>
       <ul>
-        <li><strong>01 · CHAIN:</strong> Morph the starting 4-letter word into the target word one letter at a time while avoiding today’s 3 poisoned letters.</li>
-        <li><strong>02 · FUSE:</strong> Combine two clues into one overlapping mashup word where the end of Word A forms the beginning of Word B.</li>
-        <li><strong>03 · SLICE:</strong> Rotate two scrambled 2×2 quadrants in 3 moves to align four valid 4-letter horizontal words.</li>
-        <li><strong>04 · ECHO:</strong> Start with 500 points and buy progressive trivia clues only when needed to deduce today’s mystery concept.</li>
-        <li><strong>05 · PULSE:</strong> Lock your tap onto the shrinking ring across 5 beats—including 2 blind rounds where the ring vanishes mid-beat.</li>
+        <li><strong>CHAIN:</strong> Change one letter per step from the start word to the target word without using today’s three poisoned letters.</li>
+        <li><strong>FUSE:</strong> Combine two clue words into a single mashup where the end of Word A starts Word B.</li>
+        <li><strong>SLICE:</strong> Rotate two scrambled 2×2 quadrants clockwise in 3 moves or fewer to form four 4-letter rows.</li>
+        <li><strong>ECHO:</strong> Start with 500 points and unlock extra clues only when you need them to name today’s mystery concept.</li>
+        <li><strong>PULSE:</strong> Tap or press <code>Space</code> when the contracting ring hits the target circle across five rounds, including two blind rounds.</li>
       </ul>
     </section>
 
-    <footer>
-      <a href="https://play.cofr.in/">play.cofr.in</a> · <a href="/about.html">About</a> · 5-Year UTC Schedule (2026–2030) · 100% browser storage · Part of the <a href="https://cofr.in/" rel="noopener">cofr.in</a> family.<br>
-      © 2026 Coffer (<a href="https://cofr.in/" rel="noopener">cofr.in</a>). All rights reserved.
-    </footer>
-  </main>
+    <div class="ad-slot ad-banner" id="adBottomBanner" aria-label="Advertisement" style="margin-top:14px"></div>
 
-  <aside class="ad-slot ad-rail" data-ad-slot="desktop-right-rail" aria-label="Advertisement"></aside>
+    <footer>
+      <a href="/about">About &amp; Rules</a><br>
+      © 2026 Coffer (cofr.in). All rights reserved.
+    </footer>
+  </div>
+
+  <aside class="ad-slot ad-rail" id="adRailRight" aria-label="Advertisement"></aside>
 </div>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true">
+<div class="modal" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="dialog">
-    <h3 id="winTitle">Daily Result</h3>
-    <p id="winText">Copy your spoiler-free score card and challenge a friend.</p>
-    <div class="share" id="shareText"></div>
-    <div class="actions">
-      <button class="btn" id="modalClose">Close</button>
-      <button class="btn primary" id="shareBtn">Copy Result ↗</button>
+    <h3 id="modalTitle">Daily Scorecard</h3>
+    <p id="modalSub">Copy or share today’s results.</p>
+    <div class="share-box tabular" id="sharePreview"></div>
+    <div class="actions" style="margin-top:0">
+      <button type="button" class="btn" id="closeModalBtn">Close</button>
+      <button type="button" class="btn primary" id="copyShareBtn">Copy Result</button>
     </div>
   </div>
 </div>
 
 <script>
-(()=>{'use strict';
+(()=>{
+'use strict';
 
-const SITE_ORIGIN = 'https://play.cofr.in';
-const GAME_SLUGS = ['chain', 'fuse', 'slice', 'echo', 'pulse'];
+const THEME_KEY = 'cofr-arcade-theme';
+const savedTheme = localStorage.getItem(THEME_KEY);
+if(savedTheme === 'light' || savedTheme === 'dark'){
+  document.documentElement.setAttribute('data-theme', savedTheme);
+}
+document.getElementById('themeBtn').onclick = ()=>{
+  const cur = document.documentElement.getAttribute('data-theme');
+  const sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const next = (cur ? cur === 'dark' : sysDark) ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem(THEME_KEY, next);
+};
 
 const GAMES = [
-  ['CHAIN', 'Morph the start word into the target word one letter at a time — avoiding 3 poison letters.'],
-  ['FUSE',  'Merge two overlapping words where the end of Word A is the start of Word B.'],
-  ['SLICE', 'Unscramble 4 horizontal words by rotating two 2×2 quadrants in 3 moves.'],
-  ['ECHO',  'Guess today’s secret concept starting with 500 pts. Buy clues only if you dare.'],
-  ['PULSE', 'Lock onto the shrinking ring — including 2 blind rounds where the ring vanishes mid-beat.']
-];
-
-const $=id=>document.getElementById(id);
-
-function syncSeoAndUrl(idx, pushState=true){
-  const slug = GAME_SLUGS[idx] || 'chain';
-  const gameName = GAMES[idx][0];
-  const gameDesc = GAMES[idx][1];
-  const pageUrl = idx === 0 ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}/?game=${slug}`;
-  const fullTitle = `${gameName} — Daily Arcade (play.cofr.in)`;
-
-  document.title = fullTitle;
-  const metaDesc = document.querySelector('meta[name="description"]');
-  if(metaDesc) metaDesc.setAttribute('content', `Play ${gameName} on play.cofr.in: ${gameDesc}`);
-  if($('canonicalLink')) $('canonicalLink').setAttribute('href', pageUrl);
-  if($('ogTitle')) $('ogTitle').setAttribute('content', fullTitle);
-  if($('ogDesc')) $('ogDesc').setAttribute('content', gameDesc);
-  if($('ogUrl')) $('ogUrl').setAttribute('content', pageUrl);
-  if($('twTitle')) $('twTitle').setAttribute('content', fullTitle);
-  if($('twDesc')) $('twDesc').setAttribute('content', `${gameDesc} Play daily at play.cofr.in`);
-
-  if(pushState && window.history && window.location.protocol.startsWith('http')){
-    try{
-      const targetSearch = idx === 0 ? '' : `?game=${slug}`;
-      if(window.location.search !== targetSearch){
-        window.history.replaceState({ game: idx }, '', window.location.pathname + targetSearch);
-      }
-    }catch{}
+  {
+    id: 'chain',
+    name: 'CHAIN',
+    desc: 'Morph the start word to the target word, 1 letter per step, avoiding poisoned letters.',
+    seoTitle: 'CHAIN — Daily Word Ladder Game | play.cofr.in',
+    seoDesc: 'Play today’s CHAIN word ladder puzzle on play.cofr.in. Change one letter at a time without touching today’s poisoned letters.'
+  },
+  {
+    id: 'fuse',
+    name: 'FUSE',
+    desc: 'Combine two clue words where the end of Word A overlaps with the start of Word B.',
+    seoTitle: 'FUSE — Daily Word Mashup Game | play.cofr.in',
+    seoDesc: 'Play today’s FUSE overlap word game on play.cofr.in. Blend two clue words into a single overlapping mashup.'
+  },
+  {
+    id: 'slice',
+    name: 'SLICE',
+    desc: 'Rotate 2×2 quadrants clockwise in 3 moves or fewer to form four 4-letter rows.',
+    seoTitle: 'SLICE — Daily Grid Rotation Puzzle | play.cofr.in',
+    seoDesc: 'Play today’s SLICE 4×4 word grid rotation puzzle on play.cofr.in.'
+  },
+  {
+    id: 'echo',
+    name: 'ECHO',
+    desc: 'Start with 500 points and unlock clues only when needed to name today’s mystery concept.',
+    seoTitle: 'ECHO — Daily Mystery Clue Game | play.cofr.in',
+    seoDesc: 'Play today’s ECHO clue deduction puzzle on play.cofr.in.'
+  },
+  {
+    id: 'pulse',
+    name: 'PULSE',
+    desc: 'Lock the contracting ring onto the target circle across 5 rounds, including 2 blind rounds.',
+    seoTitle: 'PULSE — Daily Rhythm Precision Game | play.cofr.in',
+    seoDesc: 'Play today’s PULSE rhythm timing challenge on play.cofr.in.'
   }
-}
+];
 
 function getInitialGameIndex(){
   try{
-    const params = new URLSearchParams(window.location.search);
-    const q = (params.get('game') || '').toLowerCase().trim();
-    const found = GAME_SLUGS.indexOf(q);
-    if(found >= 0) return found;
+    const param = new URLSearchParams(location.search).get('game');
+    if(param){
+      const idx = GAMES.findIndex(g => g.id === param.toLowerCase());
+      if(idx >= 0) return idx;
+    }
   }catch{}
   return 0;
 }
 
-/* =========================================================
-   DETERMINISTIC 5-YEAR UTC SCHEDULE (EPOCH: 2026-01-01)
-   ========================================================= */
-const MS_PER_DAY = 86400000;
-const EPOCH_UTC = Date.UTC(2026, 0, 1);
-const FIVE_YEAR_DAYS = 1826;
+let activeGameIdx = getInitialGameIndex();
+let cleanupActiveGame = null;
 
-function getUtcDateKey(offsetDays = 0){
-  const d = new Date(Date.now() + offsetDays * MS_PER_DAY);
-  return d.toISOString().slice(0, 10);
+function syncSeoForGame(idx){
+  const g = GAMES[idx] || GAMES[0];
+  const url = idx === 0 ? 'https://play.cofr.in/' : `https://play.cofr.in/?game=${g.id}`;
+  document.title = g.seoTitle;
+  const metaDesc = document.getElementById('metaDesc');
+  if(metaDesc) metaDesc.setAttribute('content', g.seoDesc);
+  const canon = document.getElementById('canonicalLink');
+  if(canon) canon.setAttribute('href', url);
+  const ogTitle = document.getElementById('ogTitle');
+  if(ogTitle) ogTitle.setAttribute('content', g.seoTitle);
+  const ogDesc = document.getElementById('ogDesc');
+  if(ogDesc) ogDesc.setAttribute('content', g.seoDesc);
+  const ogUrl = document.getElementById('ogUrl');
+  if(ogUrl) ogUrl.setAttribute('content', url);
+  try{
+    const nextPath = idx === 0 ? location.pathname : `${location.pathname}?game=${g.id}`;
+    history.replaceState(null, '', nextPath);
+  }catch{}
 }
 
-function getDayIndexFromKey(key){
-  const [y, m, d] = key.split('-').map(Number);
-  const utc = Date.UTC(y, m - 1, d);
-  const raw = Math.floor((utc - EPOCH_UTC) / MS_PER_DAY);
-  return ((raw % FIVE_YEAR_DAYS) + FIVE_YEAR_DAYS) % FIVE_YEAR_DAYS;
+const EPOCH_LOCAL_MS = new Date(2026, 0, 1).getTime();
+const TOTAL_CYCLE_DAYS = 1826;
+const now = new Date();
+const localMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+const localMidnightMs = localMidnight.getTime();
+function formatLocalDateKey(d){
+  return [
+    d.getFullYear(),
+    String(d.getMonth() + 1).padStart(2, '0'),
+    String(d.getDate()).padStart(2, '0')
+  ].join('-');
 }
+const dateKey = formatLocalDateKey(localMidnight);
+const rawDayOffset = Math.round((localMidnightMs - EPOCH_LOCAL_MS) / 86400000);
+const dayIndex = ((rawDayOffset % TOTAL_CYCLE_DAYS) + TOTAL_CYCLE_DAYS) % TOTAL_CYCLE_DAYS;
 
-const dateKey = getUtcDateKey(0);
-const dayIndex = getDayIndexFromKey(dateKey);
-const displayDayNum = dayIndex + 1;
+document.getElementById('localDate').textContent = dateKey;
 
-$('date').textContent = `${dateKey} UTC`;
-$('dayCycle').textContent = `DAY #${displayDayNum}`;
-
-function updateUtcClock(){
-  const now = new Date();
-  const nextMidnight = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
-  const diff = Math.max(0, nextMidnight - now.getTime());
+function tickCountdown(){
+  const n = new Date();
+  const nextLocalMidnightMs = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1).getTime();
+  const diff = Math.max(0, nextLocalMidnightMs - n.getTime());
   const h = String(Math.floor(diff / 3600000)).padStart(2, '0');
   const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
   const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
-  if($('utcCountdown')) $('utcCountdown').textContent = `Next: ${h}:${m}:${s}`;
+  document.getElementById('localReset').textContent = `Next: ${h}:${m}:${s}`;
 }
-updateUtcClock();
-setInterval(updateUtcClock, 1000);
+tickCountdown();
+setInterval(tickCountdown, 1000);
 
-function hash(s){
-  let h = 2166136261;
-  for(let i = 0; i < s.length; i++){
-    h ^= s.charCodeAt(i);
-    h = Math.imul(h, 16777619);
+function hash32(str){
+  let h = 2166136261 >>> 0;
+  for(let i = 0; i < str.length; i++){
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619) >>> 0;
   }
   return h >>> 0;
 }
-
-function rng(seed){
+function createRng(seed){
+  let s = seed >>> 0;
   return ()=>{
-    let t = seed += 0x6D2B79F5;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    s = (s + 0x6D2B79F5) >>> 0;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-
-function scheduleIndex(dayIdx, bankLen, salt){
-  if(bankLen <= 1) return 0;
-  const cycle = Math.floor(dayIdx / bankLen);
-  const pos = dayIdx % bankLen;
-  const r = rng(hash(`5yr-cycle-${salt}-${cycle}`));
-  const order = Array.from({length: bankLen}, (_, i) => i);
-  for(let i = bankLen - 1; i > 0; i--){
-    const j = Math.floor(r() * (i + 1));
-    [order[i], order[j]] = [order[j], order[i]];
+function dailyPickIndex(salt, poolLength, idx = dayIndex){
+  const rng = createRng(hash32(`${salt}-epoch-2026`));
+  const cycle = [];
+  for(let i = 0; i < poolLength; i++) cycle.push(i);
+  for(let i = cycle.length - 1; i > 0; i--){
+    const j = Math.floor(rng() * (i + 1));
+    [cycle[i], cycle[j]] = [cycle[j], cycle[i]];
   }
-  return order[pos];
+  const pos = idx % cycle.length;
+  const pass = Math.floor(idx / cycle.length);
+  const offset = pass > 0 ? (hash32(`${salt}-pass-${pass}`) % cycle.length) : 0;
+  return cycle[(pos + offset) % cycle.length];
 }
 
-/* =========================================================
-   100% BROWSER LOCALSTORAGE PERSISTENCE & STREAKS
-   ========================================================= */
 const STORAGE_KEY = 'daily-arcade-play-cofr-v1';
-let current = 0, done = false, session = {}, cleanupFn = null, audioCtx = null;
 
-function readStore(){
+function loadStore(){
   try{
     const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
     return {
       days: raw.days && typeof raw.days === 'object' ? raw.days : {},
-      bestStreak: Number(raw.bestStreak) || 0
+      bestStreak: Number.isFinite(raw.bestStreak) ? raw.bestStreak : 0,
+      lifetimeWins: Number.isFinite(raw.lifetimeWins) ? raw.lifetimeWins : 0
     };
   }catch{
-    return { days: {}, bestStreak: 0 };
+    return { days:{}, bestStreak:0, lifetimeWins:0 };
   }
 }
 
-function writeStore(store){
-  try{
-    const keys = Object.keys(store.days).sort();
-    while(keys.length > 400){
-      delete store.days[keys.shift()];
-    }
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
-  }catch{}
+let store = loadStore();
+if(!store.days[dateKey]){
+  store.days[dateKey] = { games:{}, countedWins:{} };
 }
-
-function computeCurrentStreak(daysMap){
+function todayRecord(){
+  if(!store.days[dateKey]) store.days[dateKey] = { games:{}, countedWins:{} };
+  return store.days[dateKey];
+}
+function computeCurrentStreak(){
   let streak = 0;
-  let offset = 0;
-  const todayObj = daysMap[getUtcDateKey(0)] || {};
-  const todaySolvedAny = Object.values(todayObj).some(g => g && g.won);
-  if(!todaySolvedAny) offset = -1;
-  while(offset > -1830){
-    const key = getUtcDateKey(offset);
-    const dayObj = daysMap[key];
-    if(dayObj && Object.values(dayObj).some(g => g && g.won)){
+  let cursorDate = new Date(localMidnight.getFullYear(), localMidnight.getMonth(), localMidnight.getDate());
+  for(let guard = 0; guard < 1826; guard++){
+    const key = formatLocalDateKey(cursorDate);
+    const rec = store.days[key];
+    const solvedCount = rec && rec.games ? Object.values(rec.games).filter(g => g && g.solved).length : 0;
+    if(solvedCount > 0){
       streak++;
-      offset--;
+      cursorDate.setDate(cursorDate.getDate() - 1);
     }else{
+      if(guard === 0){
+        cursorDate.setDate(cursorDate.getDate() - 1);
+        continue;
+      }
       break;
     }
   }
   return streak;
 }
-
-function save(){
-  const store = readStore();
-  store.days[dateKey] = session;
-  const curStreak = computeCurrentStreak(store.days);
-  if(curStreak > store.bestStreak) store.bestStreak = curStreak;
-  writeStore(store);
-  updateStats();
-  nav();
-}
-
-function updateStats(){
-  const store = readStore();
-  const s = store.days[dateKey] || {};
-  const todayCount = [0,1,2,3,4].filter(k => s[k]?.won).length;
-  const curStreak = computeCurrentStreak(store.days);
-  if(curStreak > store.bestStreak){
-    store.bestStreak = curStreak;
-    writeStore(store);
-  }
-  let lifetime = 0;
+function persistStore(){
+  const cur = computeCurrentStreak();
+  if(cur > store.bestStreak) store.bestStreak = cur;
+  let total = 0;
   for(const d of Object.values(store.days)){
-    if(d && typeof d === 'object'){
-      lifetime += [0,1,2,3,4].filter(k => d[k]?.won).length;
+    if(d && d.games){
+      total += Object.values(d.games).filter(g => g && g.solved).length;
     }
   }
-  $('completed').textContent = `${todayCount} / 5`;
-  $('streak').textContent = `${curStreak}d`;
-  $('bestStreak').textContent = `${store.bestStreak}d`;
-  $('lifetimeSolved').textContent = String(lifetime);
-  const pips = [0,1,2,3,4].map(i => s[i]?.won ? '🟩' : (s[i]?.played ? '🟨' : '⬜')).join('');
-  $('dailyPips').textContent = `Today's Lineup: ${pips}`;
+  store.lifetimeWins = total;
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); }catch{}
+  renderStats();
 }
 
-function setupSession(){
-  const store = readStore();
-  session = store.days[dateKey] || {};
-  updateStats();
+function renderStats(){
+  const rec = todayRecord();
+  const solvedToday = Object.values(rec.games || {}).filter(g => g && g.solved).length;
+  document.getElementById('statToday').textContent = `${solvedToday} / 5`;
+  document.getElementById('statStreak').textContent = `${computeCurrentStreak()}d`;
+  document.getElementById('statBest').textContent = `${store.bestStreak}d`;
+  document.getElementById('statTotal').textContent = String(store.lifetimeWins);
+  renderNav();
 }
 
-function setMessage(t, kind=''){
-  $('message').textContent = t;
-  $('message').className = 'message ' + kind;
+const DICT4 = new Set([
+  'ABLE','ACHE','ACID','ACME','ACRE','ACTS','AGED','AIDS','AIMS','AIRS','AKIN','ALES','ALLY','ALMS','ALOE','ALSO','ALTO','AMID','AMMO','ANEW','ANKH','ANTS','APES','APEX','ARCH','AREA','ARID','ARMS','ARMY','ARTS','ASHY','ATOM','ATOP','AUNT','AUTO','AVID','AWAY','AWED','AXES','AXIS','AXLE',
+  'BABE','BABY','BACK','BADE','BAIL','BAIT','BAKE','BALD','BALE','BALL','BALM','BAND','BANE','BANG','BANK','BARB','BARD','BARE','BARK','BARN','BARS','BASE','BASH','BASK','BASS','BATH','BATS','BAWL','BEAD','BEAK','BEAM','BEAN','BEAR','BEAT','BEAU','BECK','BEEF','BEEN','BEEP','BEER','BEES','BEET','BELL','BELT','BEND','BENT','BERG','BERM','BEST','BETA','BETS','BIAS','BIDE','BIDS','BIKE','BILE','BILL','BIND','BINS','BIRD','BITE','BITS','BLAB','BLAH','BLAT','BLED','BLEW','BLOB','BLOC','BLOG','BLOT','BLOW','BLUE','BLUR','BOAR','BOAT','BOBS','BODE','BODY','BOGS','BOIL','BOLD','BOLE','BOLL','BOLT','BOMB','BOND','BONE','BONG','BONK','BONY','BOOK','BOOM','BOON','BOOR','BOOS','BOOT','BORE','BORN','BOSS','BOTH','BOUT','BOWL','BOWS','BOYS','BRAD','BRAG','BRAN','BRAS','BRAT','BRAY','BRED','BREW','BRIE','BRIG','BRIM','BRIO','BRIS','BROW','BUCK','BUDS','BUFF','BUGS','BULB','BULK','BULL','BUMP','BUMS','BUNK','BUNS','BUNT','BUOY','BURG','BURL','BURN','BURP','BURR','BURY','BUSH','BUSK','BUSS','BUST','BUSY','BUTS','BUTT','BUZZ','BYTE',
+  'CABS','CAFE','CAGE','CAKE','CALF','CALL','CALM','CAME','CAMP','CAMS','CANE','CANS','CANT','CAPE','CAPS','CARD','CARE','CARP','CARS','CART','CASE','CASH','CASK','CAST','CATS','CAVE','CELL','CENT','CHAD','CHAP','CHAR','CHAT','CHAW','CHEF','CHEW','CHIC','CHIN','CHIP','CHOP','CHOW','CHUG','CHUM','CITE','CITY','CLAD','CLAM','CLAN','CLAP','CLAW','CLAY','CLEF','CLEW','CLIP','CLOD','CLOG','CLOP','CLOT','CLOW','CLOY','CLUB','CLUE','COAL','COAT','COAX','COBS','COCK','COCO','CODA','CODE','CODS','COED','COGS','COIF','COIL','COIN','COKE','COLA','COLD','COLE','COLT','COMA','COMB','COME','CONE','CONK','CONS','COOK','COOL','COOP','COOT','COPE','COPS','COPY','CORD','CORE','CORK','CORN','CORP','COST','COSY','COTE','COTS','COUP','COVE','COWL','COWS','COZY','CRAB','CRAG','CRAM','CRAP','CRAW','CREW','CRIB','CROP','CROW','CRUD','CRUX','CUBE','CUBS','CUDS','CUFF','CUKE','CULL','CULT','CUPS','CURB','CURD','CURE','CURL','CURS','CURT','CUSP','CUSS','CUTE','CUTS','CYST',
+  'DABS','DADS','DAFT','DAIS','DALE','DAME','DAMP','DAMS','DANK','DARE','DARK','DARN','DART','DASH','DATA','DATE','DAUB','DAWN','DAYS','DAZE','DEAD','DEAF','DEAL','DEAN','DEAR','DEBT','DECK','DEED','DEEM','DEEP','DEER','DEFT','DEFY','DELI','DELL','DELT','DEMI','DEMO','DENS','DENT','DENY','DESK','DEWY','DIAL','DICE','DICK','DIED','DIES','DIET','DIGS','DIKE','DILL','DIME','DIMS','DINE','DING','DINK','DINO','DINT','DIPS','DIRE','DIRK','DIRT','DISC','DISH','DISK','DIVE','DOCK','DOCS','DOER','DOES','DOFF','DOGS','DOJO','DOLE','DOLL','DOLT','DOME','DONE','DONG','DONS','DOOM','DOOR','DOPE','DOPY','DORK','DORM','DORY','DOSE','DOTE','DOTS','DOUR','DOVE','DOWN','DOZE','DRAB','DRAG','DRAM','DRAT','DRAW','DRAY','DREG','DREW','DRIP','DROP','DRUB','DRUG','DRUM','DUAL','DUBS','DUCK','DUCT','DUDE','DUDS','DUEL','DUES','DUET','DUFF','DUKE','DULL','DULY','DUMB','DUMP','DUNE','DUNG','DUNK','DUNS','DUOS','DUPE','DUSK','DUST','DUTY','DYED','DYER','DYES',
+  'EACH','EARL','EARN','EARS','EASE','EAST','EASY','EATS','EAVE','EBON','ECHO','EDDY','EDGE','EDGY','EDIT','EELS','EGGS','EGOS','ELAN','ELKS','ELLS','ELMS','ELSE','EMIR','EMIT','EMMY','ENDS','ENVY','EONS','EPIC','ERAS','ERGO','ERGS','ERRS','ETCH','EURO','EVEN','EVER','EVES','EVIL','EWES','EXAM','EXEC','EXES','EXIT','EXPO','EYED','EYES',
+  'FACE','FACT','FADE','FADS','FAIL','FAIN','FAIR','FAKE','FALL','FAME','FANG','FANS','FARE','FARM','FARO','FAST','FATE','FATS','FAUN','FAUX','FAVE','FAWN','FAZE','FEAR','FEAT','FEDS','FEED','FEEL','FEES','FEET','FELL','FELT','FEND','FENS','FERN','FEST','FETE','FEUD','FIAT','FIBS','FIEF','FIFE','FIGS','FILE','FILL','FILM','FILO','FIND','FINE','FINK','FINS','FIRE','FIRM','FIRS','FISH','FIST','FITS','FIVE','FIZZ','FLAB','FLAG','FLAK','FLAN','FLAP','FLAT','FLAW','FLAX','FLAY','FLEA','FLED','FLEE','FLEW','FLEX','FLIP','FLIT','FLOE','FLOG','FLOP','FLOW','FLUB','FLUE','FLUG','FLUX','FOAL','FOAM','FOBS','FOCI','FOES','FOGS','FOGY','FOIL','FOLD','FOLK','FOND','FONT','FOOD','FOOL','FOOT','FOPS','FORD','FORE','FORK','FORM','FORT','FOUL','FOUR','FOWL','FOXY','FRAT','FRAY','FREE','FRET','FRIG','FRIT','FROG','FROM','FROW','FUEL','FULL','FUME','FUND','FUNK','FURL','FURS','FURY','FUSE','FUSS','FUZE','FUZZ',
+  'GABS','GADS','GAFF','GAGS','GAIN','GAIT','GALA','GALE','GALL','GALS','GAME','GAMS','GANG','GAOL','GAPE','GAPS','GARB','GASH','GASP','GATE','GAVE','GAWK','GAZE','GEAR','GEEK','GELS','GELT','GEMS','GENE','GENT','GERM','GETS','GIBE','GIFT','GIGS','GILD','GILL','GILT','GIMP','GINS','GIRD','GIRL','GIST','GIVE','GLAD','GLAM','GLEE','GLEN','GLIB','GLOB','GLOM','GLOP','GLOW','GLUE','GLUG','GLUM','GLUT','GNAR','GNAT','GNAW','GOAD','GOAL','GOAT','GOBS','GODS','GOER','GOES','GOGS','GOLD','GOLF','GONE','GONG','GOOD','GOOF','GOOK','GOON','GOOP','GORE','GORY','GOSH','GOTH','GOUT','GOWN','GRAB','GRAD','GRAM','GRAN','GRAY','GREE','GREW','GREY','GRID','GRIM','GRIN','GRIP','GRIT','GROG','GROK','GROW','GRUB','GRUE','GUFF','GULF','GULL','GULP','GUMS','GUNK','GUNS','GURU','GUSH','GUST','GUTS','GUYS','GYMS','GYRO',
+  'HACK','HAGS','HAIL','HAIR','HAKE','HALE','HALF','HALL','HALO','HALT','HAMS','HAND','HANG','HANK','HAPS','HARD','HARE','HARK','HARM','HARP','HART','HASH','HASP','HATE','HATH','HATS','HAUL','HAVE','HAWK','HAZE','HAZY','HEAD','HEAL','HEAP','HEAR','HEAT','HEED','HEEL','HEFT','HEIR','HELD','HELL','HELM','HELP','HEMP','HEMS','HENS','HERB','HERD','HERE','HERO','HERS','HICK','HIDE','HIGH','HIKE','HILL','HILT','HIMS','HIND','HINS','HINT','HIPS','HIRE','HISS','HITS','HIVE','HOAX','HOBS','HOCK','HOED','HOES','HOGS','HOLD','HOLE','HOLY','HOME','HOMY','HONE','HONG','HONK','HOOD','HOOF','HOOK','HOOP','HOOT','HOPE','HOPS','HORN','HOSE','HOST','HOTS','HOUR','HOVE','HOWL','HUBS','HUCK','HUED','HUES','HUFF','HUGE','HUGS','HULA','HULK','HULL','HUMS','HUNG','HUNK','HUNT','HURL','HURT','HUSH','HUSK','HUTS','HYMN','HYPE',
+  'IBEX','IBIS','ICED','ICES','ICON','IDEA','IDES','IDLE','IDLY','IDOL','ILLS','IMPS','INCH','INFO','INKS','INLY','INNS','IONS','IOTA','IRIS','IRKS','IRON','ISLE','ITCH','ITEM',
+  'JABS','JACK','JADE','JAGS','JAIL','JAKE','JAMB','JAMS','JANE','JAPE','JARS','JAWS','JAYS','JAZZ','JEAN','JEEZ','JELL','JERK','JEST','JETS','JIBE','JIGS','JILT','JINX','JIVE','JOBS','JOCK','JOEY','JOGS','JOHN','JOIN','JOKE','JOLT','JOSH','JOST','JOTS','JOWL','JOYS','JUDO','JUGS','JUJU','JUKE','JULY','JUMP','JUNK','JURY','JUST','JUTE',
+  'KALE','KAME','KEEL','KEEN','KEEP','KEGS','KELP','KENO','KEPT','KERN','KEYS','KHAN','KICK','KIDS','KILL','KILN','KILO','KILT','KIND','KINE','KING','KINK','KISS','KITE','KITH','KITS','KNAP','KNEE','KNEW','KNIT','KNOB','KNOT','KNOW','KNUR','KOAN','KOOK','KUDOS','KUDO',
+  'LABS','LACE','LACK','LACY','LADE','LADS','LADY','LAGS','LAID','LAIN','LAIR','LAKE','LAMA','LAMB','LAME','LAMP','LAMS','LAND','LANE','LANK','LAPS','LARD','LARK','LASH','LASS','LAST','LATE','LATH','LATS','LAUD','LAVA','LAVE','LAWN','LAWS','LAYS','LAZE','LAZY','LEAD','LEAF','LEAK','LEAN','LEAP','LEAR','LEAS','LECH','LEEK','LEER','LEES','LEFT','LEGS','LEIS','LEND','LENS','LENT','LESS','LEST','LETS','LEVY','LEWD','LIAR','LICE','LICK','LIDS','LIED','LIEN','LIES','LIEU','LIFE','LIFT','LIKE','LILT','LILY','LIMB','LIME','LIMN','LIMO','LIMP','LINE','LING','LINK','LINT','LION','LIPS','LISP','LIST','LITE','LIVE','LOAD','LOAF','LOAM','LOAN','LOBE','LOBS','LOCI','LOCK','LOCO','LODE','LOFT','LOGE','LOGO','LOGS','LOIN','LOLL','LONE','LONG','LOOK','LOOM','LOON','LOOP','LOOT','LOPE','LOPS','LORD','LORE','LOSE','LOSS','LOST','LOTS','LOUD','LOUT','LOVE','LOWS','LUBE','LUCK','LUGE','LUGS','LULL','LULU','LUMP','LUNA','LUNE','LUNG','LUNK','LUNT','LURE','LURK','LUSH','LUST','LUTE','LUXE','LYNX','LYRE',
+  'MACE','MACH','MACK','MADE','MADS','MAGE','MAGI','MAID','MAIL','MAIM','MAIN','MAKE','MALE','MALL','MALT','MAMA','MANE','MANO','MANS','MANY','MAPS','MARE','MARK','MARL','MARS','MART','MASH','MASK','MASS','MAST','MATE','MATH','MATS','MAUL','MAYO','MAZE','MAZY','MEAD','MEAL','MEAN','MEAT','MEEK','MEET','MELD','MELT','MEMO','MEND','MENO','MENU','MEOW','MERE','MESA','MESH','MESS','META','METH','METE','MEWL','MEWS','MICA','MICE','MICK','MIEN','MIFF','MIKE','MILD','MILE','MILK','MILL','MILS','MIME','MIND','MINE','MINI','MINK','MINT','MINX','MIRE','MIRK','MIRO','MISS','MIST','MITE','MITT','MOAN','MOAT','MOBS','MOCK','MODE','MODS','MOGUL','MOJO','MOLD','MOLE','MOLL','MOLT','MOMS','MONK','MONO','MOOD','MOON','MOOR','MOOS','MOOT','MOPE','MOPS','MORE','MORN','MOTH','MOVE','MOWN','MOWS','MUCH','MUCK','MUDS','MUFF','MUGS','MULE','MULL','MUMS','MUNI','MUNK','MURK','MUSE','MUSH','MUSK','MUSS','MUST','MUTE','MUTT','MYTH',
+  'NABS','NAGS','NAIF','NAIL','NAME','NAPE','NAPS','NARC','NARD','NARK','NARY','NAVE','NAVY','NEAP','NEAR','NEAT','NECK','NEED','NEEM','NEON','NERD','NEST','NETS','NEWS','NEWT','NEXT','NIBS','NICE','NICK','NIGH','NILL','NILS','NINE','NIPS','NITE','NITS','NODE','NODS','NOEL','NOES','NOIR','NOISE','NOPE','NORM','NOSE','NOSY','NOTE','NOUN','NOUS','NOVA','NOWS','NUKE','NULL','NUMB','NUNS','NUTS',
+  'OAFS','OAKS','OARS','OATH','OATS','OBEY','OBIT','OBOE','ODDS','ODOR','OGRE','OHIO','OILS','OILY','OINK','OKAY','OKRA','OLDE','OLDS','OLIO','OMEN','OMIT','ONCE','ONES','ONLY','ONTO','ONUS','OOZE','OOZY','OPAL','OPEN','OPPS','OPTS','OPUS','ORAL','ORBS','ORCA','ORES','ORGY','OSSA','OTIC','OTTO','OUCH','OURS','OUST','OUTS','OVAL','OVEN','OVER','OVUM','OWED','OWES','OWLS','OWNS','OXEN','OXES',
+  'PACE','PACK','PACT','PADS','PAGE','PAID','PAIL','PAIN','PAIR','PALE','PALL','PALM','PALS','PANE','PANG','PANS','PANT','PAPA','PAPS','PARA','PARD','PARE','PARK','PARR','PARS','PART','PASS','PAST','PATE','PATH','PATS','PAVE','PAWL','PAWN','PAWS','PAYS','PEAK','PEAL','PEAR','PEAS','PEAT','PECK','PECS','PEED','PEEK','PEEL','PEEN','PEEP','PEER','PEES','PEGS','PELT','PEND','PENS','PENT','PEON','PEPE','PEPS','PERK','PERM','PERT','PERV','PEST','PETS','PEWS','PHAT','PHEW','PHIL','PHIZ','PHON','PHOO','PHOT','PIAN','PIAS','PICA','PICE','PICK','PICS','PIED','PIER','PIES','PIGS','PIKE','PILE','PILL','PIMP','PINE','PING','PINK','PINS','PINT','PINY','PION','PIPE','PIPS','PIQUE','PITA','PITH','PITS','PITY','PIXY','PLAN','PLAT','PLAY','PLEA','PLEB','PLED','PLEW','PLEX','PLIE','PLOD','PLOP','PLOT','PLOW','PLOY','PLUG','PLUM','PLUS','POCK','PODS','POEM','POET','POGO','POIS','POKE','POKY','POLE','POLL','POLO','POLS','POMP','POND','PONE','PONG','PONY','POOD','POOF','POOH','POOL','POOP','POOR','POPE','POPS','PORE','PORK','PORN','PORT','POSE','POSH','POST','POSY','POTS','POUF','POUR','POUT','POXY','PRAM','PRAT','PRAY','PREP','PREX','PREY','PRIG','PRIM','PROD','PROF','PROG','PROM','PROP','PROS','PROW','PRUDE','PSST','PUCE','PUCK','PUDS','PUFF','PUGS','PUKE','PULE','PULL','PULP','PUMA','PUMP','PUNK','PUNS','PUNT','PUNY','PUPA','PUPS','PURE','PURL','PURR','PURS','PUSH','PUSS','PUTS','PUTT','PYRE',
+  'QUAD','QUAG','QUAI','QUAY','QUEP','QUID','QUIN','QUIP','QUIT','QUIZ','QUOD',
+  'RACE','RACK','RACY','RADS','RAFT','RAGA','RAGE','RAGS','RAID','RAIL','RAIN','RAKE','RAMA','RAME','RAMP','RAMS','RANG','RANK','RANT','RAPE','RAPS','RAPT','RARE','RASH','RASP','RATE','RATS','RAVE','RAWS','RAYS','RAZE','RAZZ','READ','REAL','REAM','REAP','REAR','REBS','REDO','REDS','REED','REEF','REEK','REEL','REFS','REGS','REIN','RELY','REMS','REND','RENT','REOS','REPS','REST','RETE','RETS','REVS','RHEA','RHOS','RHUS','RIAL','RIBS','RICE','RICH','RICK','RIDE','RIDS','RIFE','RIFF','RIFT','RIGS','RILE','RILL','RIME','RIMS','RIMY','RIND','RING','RINK','RIOT','RIPE','RIPS','RISE','RISK','RITE','RITZ','RIVAL','ROAD','ROAM','ROAN','ROAR','ROBE','ROBS','ROCK','RODE','RODS','ROES','ROIL','ROLE','ROLL','ROMP','ROOF','ROOK','ROOM','ROOT','ROPE','ROPY','ROSE','ROSY','ROTS','ROUE','ROUT','ROUX','ROVE','ROWS','RUBE','RUBS','RUBY','RUCK','RUDE','RUED','RUER','RUES','RUFF','RUGS','RUIN','RULE','RULY','RUMP','RUMS','RUNE','RUNG','RUNS','RUNT','RUSE','RUSH','RUSK','RUST','RUTS',
+  'SABS','SACK','SACS','SAFE','SAGA','SAGE','SAGO','SAGS','SAGY','SAID','SAIL','SAKE','SAKI','SALE','SALL','SALM','SALT','SAME','SAMP','SAND','SANE','SANG','SANK','SANS','SAPS','SARI','SARK','SASH','SASS','SATE','SATI','SAVE','SAWN','SAWS','SAYS','SCAB','SCAD','SCAG','SCAM','SCAN','SCAR','SCAT','SCOP','SCOT','SCOW','SCRIM','SCUD','SCUM','SCUP','SEAL','SEAM','SEAR','SEAS','SEAT','SECS','SECT','SEED','SEEK','SEEM','SEEN','SEEP','SEER','SEES','SELF','SELL','SEMI','SEND','SENT','SEPT','SERA','SERF','SETA','SETS','SEWN','SEWS','SEXT','SEXY','SHAD','SHAG','SHAH','SHAM','SHAT','SHAW','SHAY','SHEA','SHED','SHES','SHEW','SHIM','SHIN','SHIP','SHIV','SHOE','SHOG','SHOO','SHOP','SHOT','SHOW','SHRED','SHREW','SHRUB','SHUD','SHUL','SHUN','SHUT','SIBS','SICK','SIDE','SIFT','SIGH','SIGN','SIKS','SILK','SILL','SILO','SILT','SIMP','SIMS','SINE','SING','SINH','SINK','SINS','SIRE','SIRS','SITE','SITS','SIZE','SKEG','SKEW','SKID','SKIM','SKIN','SKIP','SKIS','SKIT','SKUA','SLAB','SLAG','SLAM','SLAP','SLAT','SLAW','SLAY','SLED','SLEW','SLID','SLIM','SLIP','SLIT','SLOB','SLOE','SLOG','SLOP','SLOT','SLOW','SLUB','SLUE','SLUG','SLUM','SLUR','SLUT','SMEW','SMIT','SMOG','SMUG','SMUT','SNAG','SNAP','SNAW','SNED','SNIB','SNIP','SNIT','SNOB','SNOG','SNOT','SNOW','SNUB','SNUG','SOAK','SOAP','SOAR','SOBS','SOCK','SODA','SODS','SOFA','SOFT','SOIL','SOJA','SOLD','SOLE','SOLI','SOLO','SOMA','SOME','SONG','SONS','SOON','SOOT','SOPH','SOPS','SORA','SORD','SORE','SORT','SOUL','SOUP','SOUR','SOWN','SOWS','SOYA','SOYS','SPAD','SPAE','SPAM','SPAN','SPAR','SPAS','SPAT','SPAW','SPAY','SPAZ','SPEC','SPED','SPEW','SPIN','SPIT','SPOT','SPRY','SPUD','SPUE','SPUN','SPUR','STAB','STAG','STAR','STAT','STAW','STAY','STEM','STEP','STEW','STIR','STOA','STOB','STOP','STOT','STOW','STUB','STUD','STUN','STYE','SUBA','SUBS','SUCH','SUCK','SUDS','SUED','SUER','SUES','SUET','SUI','SUIT','SULK','SULU','SUMO','SUMP','SUMS','SUNG','SUNK','SUNN','SUNS','SUPE','SUPS','SUQS','SURA','SURD','SURE','SURF','SWAB','SWAG','SWAM','SWAN','SWAP','SWAT','SWAY','SWIG','SWIM','SWIZ','SWOB','SWOP','SWOT','SWUM','SYCE','SYKE','SYNE','SYPH',
+  'TABS','TABU','TACE','TACH','TACK','TACO','TACT','TADS','TAGS','TAIL','TAIN','TAKE','TAKS','TALA','TALC','TALE','TALL','TAME','TAMP','TAMS','TANG','TANK','TANS','TAOS','TAPA','TAPE','TAPS','TARE','TARN','TARO','TARP','TARS','TART','TASK','TASS','TATE','TATS','TAUS','TAUT','TAVS','TAWS','TAXA','TAXI','TEAK','TEAL','TEAM','TEAR','TEAS','TEAT','TECH','TECS','TEDY','TEES','TEFF','TEGG','TEGS','TEGU','TEIL','TELL','TEMP','TEND','TENS','TENT','TERM','TERN','TEST','TETH','TETS','TEWS','TEXT','THAE','THAN','THAT','THAW','THEE','THEM','THEN','THEW','THEY','THIN','THIO','THIS','THOU','THRO','THRU','THUD','THUG','THUS','TICK','TICS','TIDE','TIDY','TIED','TIER','TIES','TIFF','TIKE','TIKI','TILE','TILL','TILS','TILT','TIME','TINE','TING','TINS','TINT','TINY','TIPI','TIPS','TIRE','TIRL','TIRO','TITI','TITS','TIVY','TOAD','TOBY','TOCK','TODA','TODD','TODS','TODY','TOEA','TOED','TOES','TOFF','TOFT','TOFU','TOGA','TOGS','TOIL','TOIT','TOKE','TOLA','TOLD','TOLE','TOLL','TOLT','TOLU','TOMB','TOME','TOMO','TOMS','TONE','TONG','TONK','TONS','TONY','TOOK','TOOL','TOOM','TOON','TOOT','TOPE','TOPH','TOPI','TOPO','TOPS','TORA','TORC','TORE','TORI','TORN','TORO','TORR','TORS','TORT','TORY','TOSH','TOSS','TOST','TOTE','TOTS','TOUK','TOUN','TOUR','TOUT','TOWN','TOWS','TOWY','TOYO','TOYS','TRAD','TRAM','TRAP','TRAY','TREE','TREF','TREK','TRES','TRET','TREW','TREY','TRIE','TRIG','TRIM','TRIO','TRIP','TROD','TROG','TROP','TROT','TROW','TROY','TRUE','TRUG','TSAR','TSKS','TUBA','TUBE','TUBS','TUCK','TUFA','TUFF','TUFT','TUGS','TUIS','TULE','TUMP','TUMS','TUNA','TUND','TUNE','TUNG','TUNS','TUNY','TUPS','TURD','TURF','TURK','TURN','TUSH','TUSK','TUTS','TUTU','TWAE','TWAS','TWAT','TWEE','TWIG','TWIN','TWIT','TWOS','TYEE','TYER','TYES','TYIN','TYKE','TYMP','TYNE','TYPE','TYPO','TYPP','TYPY','TYRE','TYRO',
+  'UGLY','ULAN','ULNA','ULUS','ULVA','UMBO','UMPS','UNAI','UNAU','UNBE','UNCE','UNCI','UNCO','UNDE','UNDO','UNDY','UNIT','UNTO','UPAS','UPBY','UPDO','UPGO','UPON','URBS','URDS','UREA','URGE','URIC','URNS','URPS','URSA','URUS','USED','USER','USES','UTAS','UTES','UTIS',
+  'VACS','VAGI','VAIL','VAIN','VAIR','VALE','VAMP','VANE','VANG','VANS','VARA','VARS','VARY','VASE','VAST','VATS','VATU','VAUS','VAVS','VAWS','VEAL','VEEP','VEER','VEES','VEGA','VEIL','VEIN','VELA','VELD','VELL','VENA','VEND','VENT','VERA','VERB','VERD','VERS','VERT','VERY','VEST','VETO','VETS','VEXT','VIAL','VIAS','VIBE','VIBS','VICE','VIDE','VIDS','VIED','VIER','VIES','VIEW','VIGS','VILE','VILL','VIMS','VINA','VINE','VINO','VINS','VINT','VINY','VIOL','VIRE','VIRL','VISA','VISE','VITA','VITE','VIVA','VIVE','VOES','VOID','VOLE','VOLK','VOLT','VOTE','VOWS','VRIL','VROU','VROW','VUGG','VUGH','VUGS','VULN',
+  'WABS','WACK','WADE','WADI','WADS','WADY','WAES','WAFF','WAFT','WAGE','WAGS','WAIF','WAIL','WAIN','WAIR','WAIT','WAKE','WALE','WALI','WALK','WALL','WALY','WAME','WAND','WANE','WANG','WANK','WANS','WANT','WANY','WAPS','WARD','WARE','WARK','WARM','WARN','WARP','WARS','WART','WARY','WASH','WASP','WAST','WATS','WATT','WAUK','WAUL','WAUR','WAVE','WAVY','WAWA','WAWE','WAWL','WAWS','WAXY','WAYS','WEAK','WEAL','WEAN','WEAR','WEBS','WEDS','WEED','WEEK','WEEL','WEEN','WEEP','WEER','WEES','WEET','WEFT','WEIR','WEKA','WELD','WELL','WELT','WEND','WENS','WENT','WEPT','WERE','WERT','WEST','WETS','WHAM','WHAP','WHAT','WHEE','WHEN','WHET','WHEW','WHEY','WHID','WHIG','WHIM','WHIN','WHIP','WHIR','WHIT','WHIZ','WHOA','WHOM','WHOP','WHUP','WHYS','WICE','WICH','WICK','WIDE','WIFE','WIGS','WILD','WILE','WILL','WILT','WILY','WIMP','WIND','WINE','WING','WINK','WINO','WINS','WINY','WIPE','WIRE','WIRY','WISE','WISH','WISP','WISS','WIST','WITE','WITH','WITS','WIVE','WOAD','WOES','WOGS','WOKE','WOKS','WOLD','WOLF','WOMB','WONK','WONS','WONT','WOOD','WOOF','WOOL','WOON','WOOS','WOOT','WOPS','WORD','WORE','WORK','WORM','WORN','WORT','WOST','WOTS','WOVE','WOWF','WOWS','WRAP','WREN','WRIT','WUSS','WYCH','WYES','WYLE','WYND','WYNN','WYNS','WYTE',
+  'XRAY','XYST',
+  'YACK','YAFF','YAGI','YAGS','YAHS','YAKS','YALD','YALE','YAMS','YANG','YANK','YAPS','YARD','YARE','YARN','YAWL','YAWN','YAWP','YAWS','YAWY','YAYS','YEAD','YEAH','YEAN','YEAR','YEAS','YEBO','YECH','YEDE','YEGG','YELD','YELK','YELL','YELP','YENS','YEPS','YESK','YEST','YETI','YETT','YEUK','YEWS','YIDS','YIKE','YILL','YINS','YIPE','YIPS','YIRD','YIRK','YIRR','YITE','YLEM','YOBS','YOCK','YODH','YODS','YOGA','YOGH','YOGI','YOKE','YOKS','YOLD','YOLK','YOMP','YOND','YONI','YONT','YOOF','YOOP','YORE','YORK','YORP','YOUK','YOUR','YOUS','YOWE','YOWL','YOWS','YUAN','YUCA','YUCH','YUCK','YUFT','YUGA','YUGS','YUKE','YUKO','YUKS','YUKY','YULE','YUMP','YUPS','YURT','YUTZ','YUZU',
+  'ZANY','ZAPS','ZARF','ZEAL','ZEBU','ZEDS','ZEES','ZEIN','ZEKS','ZELS','ZEPS','ZERK','ZERO','ZEST','ZETA','ZEZE','ZHOS','ZIGS','ZILL','ZINC','ZINE','ZING','ZINS','ZIPS','ZITE','ZITI','ZITS','ZIZZ','ZOBO','ZOBU','ZOEA','ZOIC','ZOLS','ZONA','ZONE','ZONG','ZONK','ZOOM','ZOON','ZOOS','ZORI','ZOUK','ZULU','ZUPA','ZURF','ZYME'
+]);
+
+function isValid4Word(w){
+  return typeof w === 'string' && w.length === 4 && DICT4.has(w.toUpperCase());
 }
-
-function setActions(buttons){
-  $('actions').innerHTML = '';
-  buttons.forEach(([label, fn, primary=false, disabled=false])=>{
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'btn' + (primary ? ' primary' : '');
-    b.textContent = label;
-    b.disabled = disabled;
-    b.onclick = fn;
-    $('actions').append(b);
-  });
-}
-
-function nav(){
-  $('nav').innerHTML = '';
-  GAMES.forEach((g, i)=>{
-    const b = document.createElement('button');
-    b.type = 'button';
-    const isWon = Boolean(session[i]?.won);
-    b.textContent = `${isWon ? '✓' : '0' + (i + 1)} ${g[0]}`;
-    b.className = (i === current ? 'active ' : '') + (isWon ? 'solved-tab' : '');
-    b.onclick = ()=>openGame(i);
-    $('nav').append(b);
-  });
-}
-
-function openGame(i){
-  if(cleanupFn){cleanupFn();cleanupFn=null;}
-  current = i;
-  done = false;
-  syncSeoAndUrl(i, true);
-  nav();
-  $('gameTitle').textContent = GAMES[i][0];
-  $('gameDesc').textContent = GAMES[i][1];
-  $('gameNumber').textContent = `GAME 0${i+1} / 05`;
-  $('playarea').innerHTML = '';
-  $('actions').innerHTML = '';
-  setMessage('');
-  if(session[i]?.won){
-    renderCompleted();
-    return;
-  }
-  markPlayed();
-  switch(i){
-    case 0: chainGame(); break;
-    case 1: fuseGame(); break;
-    case 2: sliceGame(); break;
-    case 3: echoGame(); break;
-    case 4: pulseGame(); break;
-  }
-}
-
-function area(html){ $('playarea').innerHTML = html; }
-
-function win(scoreLabel, shareSummary){
-  if(done) return;
-  done = true;
-  session[current] = {
-    ...(session[current] || {}),
-    played: true,
-    won: true,
-    score: scoreLabel,
-    shareText: shareSummary
-  };
-  save();
-  tone(523.25, .12);
-  setTimeout(()=>tone(659.25, .18), 90);
-  setMessage(`Solved! ${scoreLabel}`, 'good');
-  const nextIdx = [0,1,2,3,4].find(idx => !session[idx]?.won);
-  const btns = [['Share Result ↗', share, true]];
-  if(nextIdx !== undefined) btns.push([`Next: ${GAMES[nextIdx][0]} →`, ()=>openGame(nextIdx)]);
-  setActions(btns);
-}
-
-function renderCompleted(){
-  const info = session[current];
-  area(`
-    <div style="font-size:44px;line-height:1;color:var(--accent)">✓</div>
-    <div class="prompt">You completed today's <strong>${GAMES[current][0]}</strong> puzzle.<br>Result: <strong>${info.score || 'Solved'}</strong></div>
-  `);
-  setMessage('Come back after 00:00 UTC for tomorrow’s challenge.', 'good');
-  const nextIdx = [0,1,2,3,4].find(idx => !session[idx]?.won);
-  const btns = [['Share Result ↗', share, true]];
-  if(nextIdx !== undefined) btns.push([`Play ${GAMES[nextIdx][0]} →`, ()=>openGame(nextIdx)]);
-  setActions(btns);
-}
-
-function copyTextFallback(txt){
-  try{
-    if(navigator.clipboard && window.isSecureContext){
-      navigator.clipboard.writeText(txt).catch(()=>{});
-    }else{
-      const ta = document.createElement('textarea');
-      ta.value = txt;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      ta.remove();
-    }
-  }catch{}
-}
-
-function share(){
-  const slug = GAME_SLUGS[current] || 'chain';
-  const shareLink = current === 0 ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}/?game=${slug}`;
-  const baseTxt = session[current]?.shareText || `DAILY ARCADE · Day #${displayDayNum} (${dateKey})\n${GAMES[current][0]}: ${session[current]?.score||'Solved'}`;
-  const txt = baseTxt.includes('play.cofr.in') ? baseTxt : `${baseTxt}\n${shareLink}`;
-  $('winTitle').textContent = `${GAMES[current][0]} · Day #${displayDayNum}`;
-  $('shareText').textContent = txt;
-  $('modal').classList.add('show');
-  copyTextFallback(txt);
-  setMessage('Result copied to clipboard!', 'good');
-}
-
-function shareAllDaily(){
-  const store = readStore();
-  const s = store.days[dateKey] || {};
-  const lines = GAMES.map((g, idx) => {
-    const item = s[idx];
-    if(item?.won) return `🟩 ${g[0]}: ${item.score || 'Solved'}`;
-    if(item?.played) return `🟨 ${g[0]}: In progress`;
-    return `⬜ ${g[0]}: Unplayed`;
-  });
-  const streak = computeCurrentStreak(store.days);
-  const fullCard = `DAILY ARCADE · Day #${displayDayNum} (${dateKey})\nStreak: ${streak} day${streak===1?'':'s'}\n\n${lines.join('\n')}\n\n${SITE_ORIGIN}`;
-  $('winTitle').textContent = `Daily Scorecard · Day #${displayDayNum}`;
-  $('shareText').textContent = fullCard;
-  $('modal').classList.add('show');
-  copyTextFallback(fullCard);
-  setMessage('Full 5-game scorecard copied!', 'good');
-}
-
-function markPlayed(){
-  session[current] = { ...(session[current] || {}), played: true };
-  save();
-}
-
-function tone(freq, dur=.18){
-  try{
-    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-    if(audioCtx.state === 'suspended') audioCtx.resume();
-    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-    o.frequency.value = freq;
-    o.type = 'sine';
-    g.gain.setValueAtTime(.0001, audioCtx.currentTime);
-    g.gain.exponentialRampToValueAtTime(.14, audioCtx.currentTime + .02);
-    g.gain.exponentialRampToValueAtTime(.0001, audioCtx.currentTime + dur);
-    o.connect(g);
-    g.connect(audioCtx.destination);
-    o.start();
-    o.stop(audioCtx.currentTime + dur);
-  }catch{}
-}
-
-/* =========================================================
-   GAME 1: CHAIN (One-Letter Morph Ladder + Poison Letters)
-   ========================================================= */
-const DICT4 = new Set((
-  'ABLE ACHE ACID ACME ACRE ACTS ADDS AGED AGES AIDE AIDS AIMS AIRS AIRY AJAR AKIN ALAS ALLY ALMS ALOE ALSO ALTO AMID ANEW ANTS APEX ARCH AREA ARID ARMY ARTS ASHY ATOM AUNT AUTO AVID AWAY AXIS BABY BACK BADE BAGS BAIL BAIT BAKE BALD BALE BALL BAND BANE BANG BANK BARE BARK BARN BARS BASE BASH BATH BATS BEAD BEAK BEAM BEAN BEAR BEAT BEDS BEEF BEEN BEER BEES BEET BELL BELT BEND BENT BEST BETS BIAS BIKE BILL BIND BIRD BITE BITS BLEW BLOB BLOC BLOT BLOW BLUE BLUR BOAR BOAT BODY BOIL BOLD BOLT BOMB BOND BONE BOOK BOOM BOOT BORE BORN BOSS BOTH BOWL BOYS BRAY BREW BRIM BROW BULK BULL BUMP BURN BURY BUSH BUSY BUYS CAGE CAKE CALL CALM CAME CAMP CANE CAPE CARD CARE CARS CART CASE CASH CAST CAVE CELL CHAT CHEF CHIN CHIP CHOP CITY CLAD CLAM CLAP CLAW CLAY CLIP CLOD CLOG CLOT CLUB CLUE COAL COAT CODE COIL COIN COLD COME CONE COOK COOL COPE COPY CORD CORE CORK CORN COST COZY CRAB CRAM CREW CROP CROW CUBE CULT CURB CURE CURL CUTE DAME DAMP DARE DARK DART DASH DATA DATE DAWN DAYS DEAD DEAF DEAL DEAR DEBT DECK DEED DEEP DEER DEMO DENT DESK DIAL DICE DIED DIET DIME DINE DIRT DISH DISK DIVE DOCK DOES DOGS DOLL DOME DONE DOOM DOOR DOSE DOTE DOVE DOWN DRAB DRAG DRAW DREW DRIP DROP DRUM DUAL DUCK DUEL DUET DULL DUMB DUMP DUNE DUSK DUST DUTY EACH EARL EARN EARS EASE EAST EASY EATS ECHO EDGE EDIT EGGS ELSE ENDS EVEN EVER EVIL EXAM EXIT EYES FACE FACT FADE FAIL FAIR FAKE FALL FAME FANS FARE FARM FAST FATE FEAR FEED FEEL FEES FEET FELL FELT FERN FILE FILL FILM FIND FINE FIRE FIRM FISH FIST FIVE FLAG FLAP FLAT FLAW FLEA FLED FLEW FLIP FLOW FLUE FOAM FOIL FOLD FOLK FOND FOOD FOOL FOOT FORD FORE FORK FORM FORT FOUL FOUR FREE FROG FROM FUEL FULL FUME FUND FURY FUSE GAIN GALE GAME GANG GATE GAVE GAZE GEAR GEMS GENE GIFT GIRL GIVE GLAD GLEE GLEN GLOW GLUE GOAL GOAT GODS GOLD GOLF GONE GOOD GORE GOWN GRAB GRAY GREW GRID GRIM GRIN GRIP GROW GRUE GULF GULL GUMS GUST GUYS HAIL HAIR HALF HALL HALT HAND HANG HARD HARE HARM HARP HATE HAVE HAWK HAZE HEAD HEAL HEAP HEAR HEAT HEEL HELD HELL HELP HERB HERD HERE HERO HIDE HIGH HIKE HILL HINT HIRE HITS HOLD HOLE HOLY HOME HOOD HOOK HOPE HORN HOSE HOST HOUR HUGE HULL HUNG HUNT HURT HUSK HYMN ICED IDEA IDLE IDOL INCH INTO IRON ITEM JACK JAIL JANE JARS JAWS JAZZ JEEP JEST JETS JOIN JOKE JOLT JUMP JUNE JURY JUST KEEN KEEP KEYS KICK KIDS KILL KIND KING KITE KNEE KNEW KNIT KNOT KNOW LACE LACK LADS LADY LAID LAKE LAMB LAMP LAND LANE LAST LATE LAVA LAWN LAWS LEAD LEAF LEAK LEAN LEAP LEFT LEND LENS LESS LIAR LICK LIED LIES LIFE LIFT LIKE LIMB LIME LINE LINK LION LIPS LIST LIVE LOAD LOAF LOAN LOCK LOFT LOGS LONE LONG LOOK LOOP LORD LORE LOSE LOSS LOST LOUD LOVE LUCK LUMP LUNG LURE LURK MADE MAID MAIL MAIN MAKE MALE MALL MALT MANE MANY MAPS MARK MARS MASK MASS MAST MATE MATH MAZE MEAL MEAN MEAT MEET MELT MEMO MEND MENU MERE MESH MICE MILD MILE MILK MILL MIND MINE MINT MISS MIST MOAN MOAT MOCK MODE MOLD MOLE MOOD MOON MOOR MORE MOST MOTH MOVE MUCH MULE MUST MYTH NAIL NAME NEAR NEAT NECK NEED NEST NEWS NEXT NICE NINE NODE NONE NOON NORM NOSE NOTE NOUN OATH OBEY ODDS OILS OKAY ONCE ONLY ONTO OPEN ORAL ORCA OVEN OVER PACE PACK PAGE PAID PAIN PAIR PALE PALM PANE PARK PART PASS PAST PATH PEAK PEAR PEAS PEEL PEER PEST PICK PIER PILE PILL PINE PINK PIPE PLAN PLAY PLOT PLOW PLUG PLUS POEM POET POLE POLL POND POOL POOR PORK PORT POSE POST POUR PRAY PREY PROP PULL PUMP PURE PUSH QUIT RACE RACK RAGE RAIL RAIN RAKE RAMP RANG RANK RARE RATE RAYS READ REAL REAM REAR REED REEF REEL RELY RENT REST RICE RICH RIDE RIFE RING RIPE RISE RISK ROAD ROAM ROAR ROBE ROCK RODE ROLE ROLL ROOF ROOM ROOT ROPE ROSE RUIN RULE RUNG RUSH RUST SAFE SAGE SAID SAIL SAKE SALE SALT SAME SAND SANE SANG SANK SAVE SEAL SEAM SEAT SEED SEEK SEEM SEEN SELF SELL SEND SENT SHED SHIN SHIP SHOE SHOP SHOT SHOW SHUT SICK SIDE SIGH SIGN SILK SING SINK SITE SIZE SKIN SLAM SLAP SLED SLID SLIM SLIP SLOT SLOW SLUE SLUG SNAP SNOW SOAK SOAP SOAR SOCK SOFT SOIL SOLD SOLE SOME SONG SOON SORE SORT SOUL SOUP SOUR SPAN SPIN SPOT STAR STAY STEM STEP STEW STOP SUCH SUIT SUNG SUNK SURE SWAM SWAN SWIM TAIL TAKE TALE TALK TALL TAME TANK TAPE TASK TEAM TEAR TELL TEND TENT TERM TEST TEXT THAN THAT THEM THEN THEY THIN THIS THUS TIDE TIED TILE TILL TIME TINY TIRE TOAD TOLD TOLL TONE TOOK TOOL TOPS TORN TOSS TOUR TOWN TRAP TRAY TREE TRIM TRIP TRUE TUBE TUNE TURN TWIN TYPE UNIT UPON USED USER VAIN VAST VEIL VEIN VERY VEST VIEW VINE VOID VOTE WADE WAGE WAIT WAKE WALK WALL WANT WARD WARM WARN WASH WAVE WEAK WEAR WEED WEEK WELL WENT WERE WEST WHAT WHEN WHOM WIDE WIFE WILD WILL WIND WINE WING WIRE WISE WISH WITH WOOD WOOL WORD WORE WORK WORM WORN WRAP YARD YARN YEAR YOUR ZERO ZONE'
-).split(' '));
 
 const CHAIN_SEEDS = [
-  ['COLD','WARM'],['HEAD','TAIL'],['DARK','DAWN'],['SEED','TREE'],['SHIP','DOCK'],
-  ['SLOW','FAST'],['HARD','EASY'],['WORK','PLAY'],['MOON','STAR'],['RAIN','SNOW'],
-  ['LAKE','POND'],['BOOK','PAGE'],['GOLD','COIN'],['ROAD','PATH'],['FIRE','HEAT'],
-  ['SALT','SAND'],['WIND','GALE'],['BIRD','NEST'],['HAND','FOOT'],['MIND','SOUL'],
-  ['KING','LORD'],['IRON','RUST'],['WAVE','TIDE'],['WOLF','BEAR'],['DAWN','DUSK'],
-  ['TIME','YEAR'],['ROSE','LILY'],['BLUE','GRAY'],['WIDE','THIN'],['SOFT','FIRM']
+  ['COLD','WARM'],['BLUE','GRAY'],['DARK','LIGHT'],['HAND','FOOT'],['WORD','BOOK'],
+  ['SHIP','BOAT'],['KING','DUKE'],['COAT','VEST'],['STAR','MOON'],['FIRE','WIND'],
+  ['TREE','LEAF'],['HILL','VALE'],['GOLD','IRON'],['WOLF','DEER'],['FROG','TOAD'],
+  ['FISH','CRAB'],['BEAR','LION'],['BIRD','DUCK'],['CROW','HAWK'],['LAMB','GOAT'],
+  ['CAKE','TART'],['MILK','WINE'],['SOUP','STEW'],['PLUM','PEAR'],['BEAN','PEAS'],
+  ['CORN','OATS'],['RICE','RYE'],['SALT','LIME'],['SAND','CLAY'],['ROCK','RUBY'],
+  ['SNOW','RAIN'],['HAIL','MIST'],['DAWN','DUSK'],['TIME','YEAR'],['MIND','SOUL'],
+  ['FACE','NOSE'],['HAIR','BEARD'],['SKIN','BONE'],['HEAR','TALK'],['WALK','RUNS'],
+  ['READ','SING'],['PLAY','DRAW'],['OPEN','SHUT'],['PUSH','PULL'],['RISE','FALL'],
+  ['LOST','FIND'],['GIVE','TAKE'],['SEND','BRING'],['KEEP','HOLD'],['GROW','FADE'],
+  ['HARD','SOFT'],['FAST','SLOW'],['HIGH','LOWS'],['DEEP','SHALLOW'],['WIDE','THIN']
+].filter(([a, b]) => a.length === 4 && b.length === 4);
+
+const FUSE_PUZZLES = [
+  { a:'SNOW', b:'OWL', clueA:'Frozen winter precipitation', clueB:'Nocturnal bird of prey' },
+  { a:'PINE', b:'NEEDLE', clueA:'Evergreen conifer tree', clueB:'Sharp sewing or fir tip' },
+  { a:'STAR', b:'LIGHT', clueA:'Twinkling night-sky body', clueB:'Illumination or brightness' },
+  { a:'BOOK', b:'KEEPER', clueA:'Bound pages of reading', clueB:'Guardian or custodian' },
+  { a:'SUN', b:'FLOWER', clueA:'Bright daytime star', clueB:'Blooming garden plant' },
+  { a:'RAIN', b:'BOW', clueA:'Falling storm droplets', clueB:'Archery weapon or ribbon knot' },
+  { a:'FIRE', b:'PLACE', clueA:'Warmth and flames', clueB:'Specific spot or hearth' },
+  { a:'MOON', b:'BEAM', clueA:'Lunar night orb', clueB:'Ray of light or timber' },
+  { a:'GOLD', b:'FISH', clueA:'Precious yellow metal', clueB:'Aquatic finned creature' },
+  { a:'BLUE', b:'BERRY', clueA:'Sky-colored hue', clueB:'Small sweet fruit' },
+  { a:'BLACK', b:'BERRY', clueA:'Darkest shade', clueB:'Juicy bramble fruit' },
+  { a:'SAND', b:'STONE', clueA:'Beach or desert grains', clueB:'Solid rock or mineral' },
+  { a:'WATER', b:'FALL', clueA:'Clear liquid H2O', clueB:'Cascading drop or autumn' },
+  { a:'WIND', b:'MILL', clueA:'Moving air current', clueB:'Grinding structure or factory' },
+  { a:'KEY', b:'BOARD', clueA:'Lock opener or musical note', clueB:'Wooden plank or panel' },
+  { a:'FOOT', b:'BALL', clueA:'Lower limb extremity', clueB:'Round game sphere' },
+  { a:'HEART', b:'BEAT', clueA:'Vital pumping organ', clueB:'Rhythmic pulse or throb' },
+  { a:'NORTH', b:'STAR', clueA:'Compass direction upward', clueB:'Celestial point of light' },
+  { a:'THORN', b:'BUSH', clueA:'Sharp plant prickle', clueB:'Woody garden shrub' },
+  { a:'STORM', b:'CLOUD', clueA:'Thunderous weather event', clueB:'Fluffy sky vapor mass' }
 ];
 
-function findChainPath(start, end, bannedSet){
-  if(start === end) return [start];
-  const queue = [[start]];
-  const seen = new Set([start]);
-  const alpha = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  while(queue.length){
-    const path = queue.shift();
-    const cur = path[path.length - 1];
-    for(let i = 0; i < 4; i++){
-      for(let c = 0; c < 26; c++){
-        const ch = alpha[c];
-        if(ch === cur[i] || bannedSet.has(ch)) continue;
-        const next = cur.slice(0, i) + ch + cur.slice(i + 1);
-        if(next === end) return [...path, next];
-        if(DICT4.has(next) && !seen.has(next)){
-          seen.add(next);
-          queue.push([...path, next]);
+const SLICE_PUZZLES = [
+  ['STAR','MOON','WIND','FIRE'],
+  ['BOOK','PAGE','READ','WORD'],
+  ['GOLD','COIN','BANK','RICH'],
+  ['TREE','LEAF','BARK','ROOT'],
+  ['SHIP','SAIL','PORT','WAVE'],
+  ['KING','CROWN','GOLD','DUKE'],
+  ['COLD','SNOW','MIST','FROST'],
+  ['TIME','HOUR','DAYS','YEAR'],
+  ['BIRD','NEST','WING','SONG'],
+  ['FISH','POND','SWIM','FINS'],
+  ['ROCK','CAVE','HILL','DUST'],
+  ['CAKE','OVEN','BAKE','SWEET'],
+  ['WOLF','DEER','BEAR','HAWK'],
+  ['LAMP','GLOW','BEAM','DARK'],
+  ['PLAY','GAME','TEAM','GOAL'],
+  ['HAND','FIST','PALM','WRIST']
+].filter(rows => rows.every(w => w.length === 4));
+
+const ECHO_PUZZLES = [
+  {
+    answer:'COMPASS',
+    aliases:['COMPASS','MAGNETIC COMPASS'],
+    clues:[
+      { text:'Its needle aligns with Earth’s magnetic field rather than true north.', cost:100 },
+      { text:'Sailors and hikers rely on it when landmarks disappear.', cost:90 },
+      { text:'It features cardinal points like N, E, S, and W.', cost:80 },
+      { text:'Often paired with a map on outdoor expeditions.', cost:70 },
+      { text:'The needle points north to help you find direction.', cost:60 }
+    ]
+  },
+  {
+    answer:'HOURGLASS',
+    aliases:['HOURGLASS','SANDGLASS'],
+    clues:[
+      { text:'Time measurement governed by granular flow and gravity.', cost:100 },
+      { text:'Flipping it over resets the countdown immediately.', cost:90 },
+      { text:'Two glass bulbs joined by a narrow waist.', cost:80 },
+      { text:'Fine sand trickles steadily from top to bottom.', cost:70 },
+      { text:'A classic desk symbol of passing time.', cost:60 }
+    ]
+  },
+  {
+    answer:'LIGHTHOUSE',
+    aliases:['LIGHTHOUSE','PHAROS'],
+    clues:[
+      { text:'Coastal navigation tower built on rocky headlands or reefs.', cost:100 },
+      { text:'Rotating lenses project flashes visible miles offshore.', cost:90 },
+      { text:'Warns ships away from shallow shoals in fog.', cost:80 },
+      { text:'Tall striped or stone structure overlooking the sea.', cost:70 },
+      { text:'A bright beacon guiding boats safely to harbor.', cost:60 }
+    ]
+  },
+  {
+    answer:'ECLIPSE',
+    aliases:['ECLIPSE','SOLAR ECLIPSE','LUNAR ECLIPSE'],
+    clues:[
+      { text:'Syzygy alignment where one celestial body casts shadow on another.', cost:100 },
+      { text:'Can be total, annular, or partial depending on orbital distance.', cost:90 },
+      { text:'Temporarily darkens daytime skies or dims the full moon.', cost:80 },
+      { text:'Requires exact orbital alignment of sun, moon, and Earth.', cost:70 },
+      { text:'A dramatic sky event when the sun or moon is covered.', cost:60 }
+    ]
+  },
+  {
+    answer:'PENDULUM',
+    aliases:['PENDULUM'],
+    clues:[
+      { text:'Period depends primarily on length and gravity rather than bob mass.', cost:100 },
+      { text:'Galileo studied its steady rhythmic swing.', cost:90 },
+      { text:'Regulates traditional grandfather clocks.', cost:80 },
+      { text:'A weight suspended from a pivot swinging back and forth.', cost:70 },
+      { text:'Swings rhythmically side to side in a clock.', cost:60 }
+    ]
+  },
+  {
+    answer:'GLACIER',
+    aliases:['GLACIER'],
+    clues:[
+      { text:'Dense ice mass deformed under its own weight over centuries.', cost:100 },
+      { text:'Carves U-shaped valleys and moraines across mountain ranges.', cost:90 },
+      { text:'Formed from compressed snow accumulating faster than it melts.', cost:80 },
+      { text:'Slow-moving river of ancient ice in cold regions.', cost:70 },
+      { text:'A massive sheet or river of frozen ice.', cost:60 }
+    ]
+  }
+];
+
+function getDailyChainPuzzle(){
+  const idx = dailyPickIndex('chain-v2', CHAIN_SEEDS.length);
+  const [start, target] = CHAIN_SEEDS[idx];
+  const rng = createRng(hash32(`chain-poison-${dateKey}-${idx}`));
+  const forbidden = new Set([
+    ...start.split(''),
+    ...target.split('')
+  ]);
+  const alpha = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').filter(ch => !forbidden.has(ch));
+  const poisons = [];
+  while(poisons.length < 3 && alpha.length > 0){
+    const pickIdx = Math.floor(rng() * alpha.length);
+    poisons.push(alpha.splice(pickIdx, 1)[0]);
+  }
+  return { start, target, poisons: poisons.sort() };
+}
+
+function getDailyFusePuzzle(){
+  const idx = dailyPickIndex('fuse-v1', FUSE_PUZZLES.length);
+  const p = FUSE_PUZZLES[idx];
+  let ovLen = 0;
+  const maxOv = Math.min(p.a.length, p.b.length) - 1;
+  for(let k = maxOv; k >= 1; k--){
+    if(p.a.slice(-k) === p.b.slice(0, k)){
+      ovLen = k;
+      break;
+    }
+  }
+  const merged = p.a + p.b.slice(ovLen);
+  return { ...p, overlapLen: ovLen, merged };
+}
+
+function rotateGridQuadrant(grid, quad){
+  const next = grid.slice();
+  const r0 = quad === 2 || quad === 3 ? 2 : 0;
+  const c0 = quad === 1 || quad === 3 ? 2 : 0;
+  const tl = next[r0 * 4 + c0];
+  const tr = next[r0 * 4 + c0 + 1];
+  const bl = next[(r0 + 1) * 4 + c0];
+  const br = next[(r0 + 1) * 4 + c0 + 1];
+  next[r0 * 4 + c0] = bl;
+  next[r0 * 4 + c0 + 1] = tl;
+  next[(r0 + 1) * 4 + c0] = br;
+  next[(r0 + 1) * 4 + c0 + 1] = tr;
+  return next;
+}
+
+function getDailySlicePuzzle(){
+  const idx = dailyPickIndex('slice-v1', SLICE_PUZZLES.length);
+  const solvedGrid = SLICE_PUZZLES[idx].join('').split('');
+  const rng = createRng(hash32(`slice-rot-${dateKey}-${idx}`));
+  let board = solvedGrid.slice();
+  const quads = [0, 1, 2, 3];
+  const q1 = quads.splice(Math.floor(rng() * quads.length), 1)[0];
+  const q2 = quads.splice(Math.floor(rng() * quads.length), 1)[0];
+  const turns1 = 1 + Math.floor(rng() * 3);
+  const turns2 = 1 + Math.floor(rng() * 3);
+  for(let t = 0; t < turns1; t++) board = rotateGridQuadrant(board, q1);
+  for(let t = 0; t < turns2; t++) board = rotateGridQuadrant(board, q2);
+  if(board.join('') === solvedGrid.join('')){
+    board = rotateGridQuadrant(board, q1);
+  }
+  return { initial: board, targetWords: SLICE_PUZZLES[idx], maxMoves: 3 };
+}
+
+function getDailyEchoPuzzle(){
+  const idx = dailyPickIndex('echo-v1', ECHO_PUZZLES.length);
+  return ECHO_PUZZLES[idx];
+}
+
+function getDailyPulseConfig(){
+  const rng = createRng(hash32(`pulse-v1-${dateKey}`));
+  return [1, 2, 3, 4, 5].map(round => ({
+    round,
+    durationMs: Math.round(1350 + rng() * 550),
+    blind: round >= 4
+  }));
+}
+
+function trackGameMetric(eventName, gameId, extra = {}){
+  const payload = {
+    event: eventName,
+    game: gameId,
+    day: dateKey,
+    ...extra
+  };
+  try{
+    if(window.cfBeacon && typeof window.cfBeacon.sendEvent === 'function'){
+      window.cfBeacon.sendEvent(payload);
+    }
+    if(navigator.sendBeacon){
+      const body = JSON.stringify({ ...payload, path: location.pathname + location.search, ts: Date.now() });
+      navigator.sendBeacon('/cdn-cgi/rum', new Blob([body], { type: 'application/json' }));
+    }
+  }catch{}
+}
+
+function renderNav(){
+  const nav = document.getElementById('gameNav');
+  const rec = todayRecord();
+  nav.innerHTML = '';
+  GAMES.forEach((g, idx)=>{
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    const isSolved = Boolean(rec.games && rec.games[g.id] && rec.games[g.id].solved);
+    btn.className = `${idx === activeGameIdx ? 'active ' : ''}${isSolved ? 'solved' : ''}`.trim();
+    btn.innerHTML = `<span class="tabular">0${idx + 1}</span><span>${g.name}</span>${isSolved ? '<span>✓</span>' : ''}`;
+    btn.onclick = ()=> selectGame(idx);
+    nav.appendChild(btn);
+  });
+}
+
+function setMessage(text, type=''){
+  const el = document.getElementById('message');
+  el.textContent = text || '';
+  el.className = `message ${type}`.trim();
+}
+function setActions(buttons){
+  const box = document.getElementById('actions');
+  box.innerHTML = '';
+  (buttons || []).forEach(([label, onClick, primary, disabled])=>{
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = `btn${primary ? ' primary' : ''}`;
+    b.textContent = label;
+    b.disabled = Boolean(disabled);
+    b.onclick = onClick;
+    box.appendChild(b);
+  });
+}
+
+function markSolved(gameId, summary, detailLine){
+  const rec = todayRecord();
+  if(!rec.games) rec.games = {};
+  const alreadySolved = Boolean(rec.games[gameId] && rec.games[gameId].solved);
+  rec.games[gameId] = { ...(rec.games[gameId] || {}), solved:true, summary, detailLine, at: Date.now() };
+  persistStore();
+  if(!alreadySolved){
+    trackGameMetric('game_solved', gameId, { summary });
+  }
+}
+
+function getGameSaved(gameId){
+  const rec = todayRecord();
+  return rec.games && rec.games[gameId] ? rec.games[gameId] : null;
+}
+
+function buildScorecardText(){
+  const rec = todayRecord();
+  const lines = [`DAILY ARCADE · play.cofr.in · ${dateKey}`, ''];
+  GAMES.forEach((g, i)=>{
+    const entry = rec.games && rec.games[g.id];
+    if(entry && entry.solved){
+      lines.push(`0${i + 1} ${g.name.padEnd(5, ' ')} 🟩 ${entry.summary}`);
+    }else{
+      lines.push(`0${i + 1} ${g.name.padEnd(5, ' ')} ⬜ Unsolved`);
+    }
+  });
+  lines.push('', `Streak: ${computeCurrentStreak()}d · Best: ${store.bestStreak}d`);
+  return lines.join('\n');
+}
+
+function openScorecardModal(){
+  document.getElementById('sharePreview').textContent = buildScorecardText();
+  document.getElementById('shareModal').classList.add('show');
+}
+document.getElementById('closeModalBtn').onclick = ()=>{
+  document.getElementById('shareModal').classList.remove('show');
+};
+document.getElementById('shareModal').onclick = (e)=>{
+  if(e.target.id === 'shareModal') e.currentTarget.classList.remove('show');
+};
+document.getElementById('copyShareBtn').onclick = async ()=>{
+  const text = buildScorecardText();
+  try{
+    await navigator.clipboard.writeText(text);
+    setMessage('Scorecard copied to clipboard.', 'good');
+  }catch{
+    setMessage('Select and copy the scorecard text above.', 'warn');
+  }
+  document.getElementById('shareModal').classList.remove('show');
+};
+
+function renderChain(){
+  const puzzle = getDailyChainPuzzle();
+  const poisonSet = new Set(puzzle.poisons);
+  const saved = getGameSaved('chain');
+
+  let chain = [puzzle.start];
+  let draft = '';
+  let solved = Boolean(saved && saved.solved);
+
+  if(saved && Array.isArray(saved.chain) && saved.chain.length >= 1){
+    chain = saved.chain.slice();
+  }
+
+  function saveChainProgress(){
+    const rec = todayRecord();
+    if(!rec.games) rec.games = {};
+    const prev = rec.games.chain || {};
+    rec.games.chain = {
+      ...prev,
+      chain: chain.slice(),
+      solved,
+      summary: solved ? `${chain.length - 1} steps` : (prev.summary || ''),
+      detailLine: solved ? chain.join(' → ') : (prev.detailLine || '')
+    };
+    persistStore();
+  }
+
+  function diffCount(a, b){
+    let d = 0;
+    for(let i = 0; i < 4; i++) if(a[i] !== b[i]) d++;
+    return d;
+  }
+
+  function draw(){
+    const area = document.getElementById('playarea');
+    const curWord = chain[chain.length - 1];
+    area.innerHTML = '';
+
+    const meta = document.createElement('div');
+    meta.className = 'chain-meta';
+    meta.innerHTML = `
+      <span class="poison-pill">☠ Poison: ${puzzle.poisons.join(' · ')}</span>
+      <span class="par-pill tabular">Target: <strong>${puzzle.target}</strong></span>
+      <span class="par-pill tabular">Steps: <strong>${chain.length - 1}</strong></span>
+    `;
+    area.appendChild(meta);
+
+    const ladder = document.createElement('div');
+    ladder.className = 'chain-ladder';
+    chain.forEach((w, idx)=>{
+      if(idx > 0){
+        const arr = document.createElement('div');
+        arr.className = 'chain-arrow';
+        arr.textContent = '↓ 1 LETTER';
+        ladder.appendChild(arr);
+      }
+      const row = document.createElement('div');
+      row.className = 'chain-step';
+      const prev = idx > 0 ? chain[idx - 1] : null;
+      for(let i = 0; i < 4; i++){
+        const cell = document.createElement('div');
+        const isChanged = prev && w[i] !== prev[i];
+        cell.className = `chain-cell${isChanged ? ' changed' : ''}${w === puzzle.target ? ' target' : ''}`;
+        cell.textContent = w[i];
+        row.appendChild(cell);
+      }
+      ladder.appendChild(row);
+    });
+
+    if(!solved){
+      const arr = document.createElement('div');
+      arr.className = 'chain-arrow';
+      arr.textContent = `NEXT STEP (FROM ${curWord})`;
+      ladder.appendChild(arr);
+
+      const draftRow = document.createElement('div');
+      draftRow.className = 'chain-step';
+      for(let i = 0; i < 4; i++){
+        const cell = document.createElement('div');
+        const ch = draft[i] || '';
+        cell.className = `chain-cell${ch ? ' active' : ''}`;
+        cell.textContent = ch;
+        draftRow.appendChild(cell);
+      }
+      ladder.appendChild(draftRow);
+    }
+
+    area.appendChild(ladder);
+    ladder.scrollTop = ladder.scrollHeight;
+
+    if(!solved){
+      const kb = document.createElement('div');
+      kb.className = 'kb';
+      const rows = ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'];
+      rows.forEach((rStr, rIdx)=>{
+        const rDiv = document.createElement('div');
+        rDiv.className = 'kb-row';
+        if(rIdx === 2){
+          const bk = document.createElement('button');
+          bk.type = 'button';
+          bk.className = 'kb-key wide';
+          bk.textContent = '⌫';
+          bk.onclick = ()=>{
+            if(draft.length > 0){
+              draft = draft.slice(0, -1);
+              setMessage('');
+              draw();
+            }
+          };
+          rDiv.appendChild(bk);
         }
+        for(const ch of rStr){
+          const keyBtn = document.createElement('button');
+          keyBtn.type = 'button';
+          const isPoison = poisonSet.has(ch);
+          keyBtn.className = `kb-key${isPoison ? ' poison' : ''}`;
+          keyBtn.textContent = ch;
+          keyBtn.disabled = isPoison;
+          keyBtn.onclick = ()=>{
+            if(isPoison || draft.length >= 4) return;
+            draft += ch;
+            setMessage('');
+            draw();
+          };
+          rDiv.appendChild(keyBtn);
+        }
+        if(rIdx === 2){
+          const en = document.createElement('button');
+          en.type = 'button';
+          en.className = 'kb-key wide enter';
+          en.textContent = 'STEP';
+          en.onclick = submitStep;
+          rDiv.appendChild(en);
+        }
+        kb.appendChild(rDiv);
+      });
+      area.appendChild(kb);
+    }
+
+    setActions([
+      ['↶ Undo Step', ()=>{
+        if(solved || chain.length <= 1) return;
+        chain.pop();
+        draft = '';
+        saveChainProgress();
+        setMessage('Stepped back one word.', 'warn');
+        draw();
+      }, false, solved || chain.length <= 1],
+      ['Clear Draft', ()=>{
+        draft = '';
+        setMessage('');
+        draw();
+      }, false, solved || draft.length === 0],
+      ['Share Scorecard', openScorecardModal, solved, false]
+    ]);
+  }
+
+  function submitStep(){
+    if(solved) return;
+    const candidate = draft.toUpperCase();
+    const prevWord = chain[chain.length - 1];
+    if(candidate.length !== 4){
+      setMessage('Enter a 4-letter word first.', 'bad');
+      return;
+    }
+    for(const ch of candidate){
+      if(poisonSet.has(ch)){
+        setMessage(`"${ch}" is a poisoned letter today!`, 'bad');
+        return;
       }
     }
+    if(candidate === prevWord){
+      setMessage('Must differ by one letter from your current word.', 'bad');
+      return;
+    }
+    if(diffCount(prevWord, candidate) !== 1){
+      setMessage(`Change exactly 1 letter from ${prevWord}.`, 'bad');
+      return;
+    }
+    if(!isValid4Word(candidate)){
+      setMessage(`"${candidate}" is not in the word list.`, 'bad');
+      return;
+    }
+    chain.push(candidate);
+    draft = '';
+    if(candidate === puzzle.target){
+      solved = true;
+      saveChainProgress();
+      markSolved('chain', `${chain.length - 1} steps`, chain.join(' → '));
+      setMessage(`Solved in ${chain.length - 1} steps! (${chain.join(' → ')})`, 'good');
+    }else{
+      saveChainProgress();
+      setMessage(`Added ${candidate}. Keep going toward ${puzzle.target}.`, '');
+    }
+    draw();
+  }
+
+  function onKeyDown(e){
+    if(activeGameIdx !== 0 || solved) return;
+    if(e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key.toUpperCase();
+    if(/^[A-Z]$/.test(k)){
+      e.preventDefault();
+      if(poisonSet.has(k)){
+        setMessage(`"${k}" is poisoned today.`, 'bad');
+        return;
+      }
+      if(draft.length < 4){
+        draft += k;
+        setMessage('');
+        draw();
+      }
+    }else if(e.key === 'Backspace'){
+      e.preventDefault();
+      if(draft.length > 0){
+        draft = draft.slice(0, -1);
+        setMessage('');
+        draw();
+      }
+    }else if(e.key === 'Enter'){
+      e.preventDefault();
+      submitStep();
+    }
+  }
+
+  document.addEventListener('keydown', onKeyDown);
+  draw();
+  if(solved){
+    setMessage(`Completed in ${chain.length - 1} steps (${chain.join(' → ')}).`, 'good');
+  }else{
+    setMessage(`Morph ${puzzle.start} → ${puzzle.target} changing 1 letter per step.`);
+  }
+  return ()=> document.removeEventListener('keydown', onKeyDown);
+}
+
+function renderFuse(){
+  const p = getDailyFusePuzzle();
+  const saved = getGameSaved('fuse');
+  let solved = Boolean(saved && saved.solved);
+  let attempts = (saved && saved.attempts) || 0;
+  let guess = solved ? p.merged : '';
+
+  const area = document.getElementById('playarea');
+  area.innerHTML = `
+    <div class="fuse-cards">
+      <div class="fuse-clue">
+        <small>Clue A · Starts word</small>
+        <strong>${p.clueA}</strong>
+      </div>
+      <div class="fuse-clue">
+        <small>Clue B · Ends word</small>
+        <strong>${p.clueB}</strong>
+      </div>
+    </div>
+    <div class="prompt">Merge the two words so the end of Word A overlaps with the start of Word B (<strong>${p.merged.length} letters</strong>).</div>
+    <div class="fuse-slots" id="fuseSlots"></div>
+    <input type="text" class="fuse-input" id="fuseInput" maxlength="${p.merged.length}" placeholder="TYPE MASHUP" autocomplete="off" spellcheck="false" ${solved ? 'disabled' : ''}>
+  `;
+
+  const input = document.getElementById('fuseInput');
+  const slotsBox = document.getElementById('fuseSlots');
+  if(solved) input.value = p.merged;
+
+  const ovStart = p.a.length - p.overlapLen;
+  const ovEnd = p.a.length;
+
+  function renderSlots(val){
+    slotsBox.innerHTML = '';
+    for(let i = 0; i < p.merged.length; i++){
+      const slot = document.createElement('div');
+      const isOv = p.overlapLen > 0 && i >= ovStart && i < ovEnd;
+      slot.className = `fuse-slot${isOv ? ' overlap' : ''}`;
+      slot.textContent = val[i] || '';
+      slot.title = isOv ? 'Shared overlap letter' : `Position ${i + 1}`;
+      slotsBox.appendChild(slot);
+    }
+  }
+
+  function checkFuse(){
+    if(solved) return;
+    const val = input.value.trim().toUpperCase();
+    attempts++;
+    if(val === p.merged){
+      solved = true;
+      input.disabled = true;
+      const summary = `${attempts} ${attempts === 1 ? 'try' : 'tries'}`;
+      const rec = todayRecord();
+      if(!rec.games) rec.games = {};
+      rec.games.fuse = { ...(rec.games.fuse || {}), attempts };
+      markSolved('fuse', summary, p.merged);
+      setMessage(`Fused! ${p.a} + ${p.b} → ${p.merged}`, 'good');
+      setActions([['Share Scorecard', openScorecardModal, true]]);
+    }else{
+      const rec = todayRecord();
+      if(!rec.games) rec.games = {};
+      rec.games.fuse = { ...(rec.games.fuse || {}), solved:false, attempts };
+      persistStore();
+      setMessage(`Not quite (${val.length}/${p.merged.length} letters). Highlighted slots mark the overlap.`, 'bad');
+    }
+  }
+
+  input.oninput = ()=>{
+    input.value = input.value.toUpperCase().replace(/[^A-Z]/g, '');
+    guess = input.value;
+    renderSlots(guess);
+  };
+  input.onkeydown = (e)=>{
+    if(e.key === 'Enter') checkFuse();
+  };
+
+  renderSlots(guess);
+  setActions(
+    solved
+      ? [['Share Scorecard', openScorecardModal, true]]
+      : [['Check Mashup', checkFuse, true]]
+  );
+  if(solved){
+    setMessage(`Fused! ${p.a} + ${p.b} → ${p.merged}`, 'good');
+  }else{
+    setMessage(`Target length: ${p.merged.length} letters${p.overlapLen ? ` (${p.overlapLen} shared overlap letters)` : ''}.`);
   }
   return null;
 }
 
-function getDailyChain(){
-  const idx = scheduleIndex(dayIndex, CHAIN_SEEDS.length, 'chain');
-  const [start, end] = CHAIN_SEEDS[idx];
-  const r = rng(hash(`chain-poison-${dayIndex}`));
-  const protectedChars = new Set([...start, ...end]);
-  const candidates = 'BCDFGHJKLMNPQRSTVWXYZ'.split('').filter(ch => !protectedChars.has(ch));
-  for(let i = candidates.length - 1; i > 0; i--){
-    const j = Math.floor(r() * (i + 1));
-    [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
-  }
-  let chosenPoison = [];
-  let shortest = null;
-  for(let k = 0; k < candidates.length - 2; k++){
-    const trySet = new Set([candidates[k], candidates[k+1], candidates[k+2]]);
-    const path = findChainPath(start, end, trySet);
-    if(path && path.length >= 4){
-      chosenPoison = [...trySet];
-      shortest = path;
-      break;
-    }
-  }
-  if(!shortest){
-    shortest = findChainPath(start, end, new Set()) || [start, end];
-    chosenPoison = [];
-  }
-  return {
-    start,
-    end,
-    poison: chosenPoison,
-    par: shortest.length - 1,
-    hintPath: shortest
-  };
-}
-
-function chainGame(){
-  const puzzle = getDailyChain();
-  const saved = session[0]?.state;
-  let ladder = Array.isArray(saved?.ladder) && saved.ladder[0] === puzzle.start ? [...saved.ladder] : [puzzle.start];
-  let draft = '';
-  let hintUsed = Number(saved?.hintUsed) || 0;
-
-  function persist(){
-    session[0] = { ...(session[0] || {}), played: true, state: { ladder, hintUsed } };
-    save();
-  }
-
-  function buildShare(){
-    const steps = ladder.length - 1;
-    const badge = steps <= puzzle.par ? '⚡ PAR OR BETTER' : `+${steps - puzzle.par} OVER PAR`;
-    return `CHAIN · Day #${displayDayNum} (${dateKey})\n${puzzle.start} → ${puzzle.end}\n${steps} steps (Par ${puzzle.par}) · ${badge}\n🚫 Poison: ${puzzle.poison.join(' ')}\nhttps://play.cofr.in/?game=chain`;
-  }
-
-  function submitStep(){
-    if(done) return;
-    const word = draft.toUpperCase();
-    if(word.length !== 4){
-      setMessage('Enter a 4-letter word.', 'bad');
-      return;
-    }
-    const prev = ladder[ladder.length - 1];
-    if(word === prev){
-      setMessage('Change one letter from the previous word.', 'bad');
-      return;
-    }
-    for(const ch of word){
-      if(puzzle.poison.includes(ch)){
-        setMessage(`Letter "${ch}" is poisoned today!`, 'bad');
-        return;
-      }
-    }
-    let diffs = 0;
-    for(let i = 0; i < 4; i++) if(word[i] !== prev[i]) diffs++;
-    if(diffs !== 1){
-      setMessage('You can only change ONE letter per step.', 'bad');
-      return;
-    }
-    if(!DICT4.has(word) && word !== puzzle.end){
-      setMessage(`"${word}" is not in today's 4-letter dictionary.`, 'bad');
-      return;
-    }
-    ladder.push(word);
-    draft = '';
-    tone(440, .1);
-    persist();
-    render();
-    if(word === puzzle.end){
-      const steps = ladder.length - 1;
-      win(`${steps} steps (Par ${puzzle.par})`, buildShare());
-    }else{
-      setMessage(`Step ${ladder.length - 1} locked in. Keep morphing toward ${puzzle.end}!`);
-    }
-  }
-
-  function pressKey(k){
-    if(done) return;
-    if(k === 'BACK'){
-      draft = draft.slice(0, -1);
-      render();
-    }else if(k === 'ENTER'){
-      submitStep();
-    }else if(/^[A-Z]$/.test(k) && draft.length < 4){
-      if(puzzle.poison.includes(k)){
-        setMessage(`"${k}" is poisoned today.`, 'bad');
-        return;
-      }
-      draft += k;
-      render();
-    }
-  }
-
-  function render(){
-    const ladderHtml = ladder.map((w, idx)=>{
-      const prev = idx > 0 ? ladder[idx - 1] : null;
-      const cells = w.split('').map((ch, ci)=>{
-        const changed = prev && prev[ci] !== ch ? ' changed' : '';
-        return `<div class="chain-cell${changed}">${ch}</div>`;
-      }).join('');
-      return `<div class="chain-step">${cells}</div>`;
-    }).join('');
-
-    const draftCells = [0,1,2,3].map(i=>`<div class="chain-cell active">${draft[i] || ''}</div>`).join('');
-    const targetCells = puzzle.end.split('').map(ch=>`<div class="chain-cell target">${ch}</div>`).join('');
-
-    const rows = ['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'];
-    const kbHtml = rows.map((row, ri)=>{
-      let keys = row.split('').map(ch=>{
-        const isPoison = puzzle.poison.includes(ch);
-        return `<button type="button" class="kb-key${isPoison ? ' poison' : ''}" data-k="${ch}" ${isPoison ? 'disabled' : ''}>${ch}</button>`;
-      }).join('');
-      if(ri === 2){
-        keys = `<button type="button" class="kb-key wide enter" data-k="ENTER">GO</button>` + keys + `<button type="button" class="kb-key wide" data-k="BACK">⌫</button>`;
-      }
-      return `<div class="kb-row">${keys}</div>`;
-    }).join('');
-
-    area(`
-      <div class="chain-meta">
-        <span class="poison-pill">🚫 Poison: ${puzzle.poison.length ? puzzle.poison.join(' · ') : 'NONE'}</span>
-        <span class="par-pill">Par: ${puzzle.par} steps · Current: ${ladder.length - 1}</span>
-      </div>
-      <div class="chain-ladder" id="chainScroll">
-        ${ladderHtml}
-        <div class="chain-step">${draftCells}</div>
-        <div class="chain-arrow">▼ TARGET ▼</div>
-        <div class="chain-step">${targetCells}</div>
-      </div>
-      <div class="kb" id="chainKb">${kbHtml}</div>
-    `);
-
-    const sc = $('chainScroll');
-    if(sc) sc.scrollTop = sc.scrollHeight;
-
-    $('chainKb').querySelectorAll('button[data-k]').forEach(btn=>{
-      btn.onclick = ()=>pressKey(btn.dataset.k);
-    });
-
-    setActions([
-      ['↶ Undo Step', ()=>{
-        if(ladder.length > 1){
-          ladder.pop();
-          draft = '';
-          persist();
-          render();
-          setMessage('Last step removed.');
-        }
-      }, false, ladder.length <= 1],
-      ['💡 Nudge', ()=>{
-        const banned = new Set(puzzle.poison);
-        let cur = ladder[ladder.length - 1];
-        let path = findChainPath(cur, puzzle.end, banned);
-        let rewound = 0;
-        while((!path || path.length <= 1) && ladder.length > 1){
-          ladder.pop();
-          rewound++;
-          cur = ladder[ladder.length - 1];
-          path = findChainPath(cur, puzzle.end, banned);
-        }
-        if(path && path.length > 1){
-          hintUsed++;
-          draft = '';
-          persist();
-          render();
-          const prefix = rewound > 0 ? `Rewound ${rewound} dead-end step${rewound>1?'s':''} to ${cur}. ` : '';
-          setMessage(`${prefix}Next step: try "${path[1]}" (${path.length - 1} step${path.length - 1 === 1 ? '' : 's'} to ${puzzle.end})!`, 'good');
-        }else{
-          setMessage('No valid path found — tap Undo Step.', 'bad');
-        }
-      }]
-    ]);
-  }
-
-  const onKeyDown = e => {
-    if(current !== 0 || done || e.metaKey || e.ctrlKey || e.altKey) return;
-    if(e.key === 'Backspace'){ e.preventDefault(); pressKey('BACK'); }
-    else if(e.key === 'Enter'){ e.preventDefault(); pressKey('ENTER'); }
-    else if(/^[a-zA-Z]$/.test(e.key)){ e.preventDefault(); pressKey(e.key.toUpperCase()); }
-  };
-  window.addEventListener('keydown', onKeyDown);
-  cleanupFn = ()=>window.removeEventListener('keydown', onKeyDown);
-
-  render();
-  setMessage(`Morph ${puzzle.start} into ${puzzle.end}, one letter at a time.`);
-}
-
-/* =========================================================
-   GAME 2: FUSE (Overlapping Word Mashup)
-   ========================================================= */
-const FUSE_BANK = [
-  ['SNOW','OWL','Winter precipitation','Nocturnal bird of prey'],
-  ['PINE','NEEDLE','Evergreen tree','Sharp sewing tool'],
-  ['STAR','ARTIST','Glowing ball of gas in space','Painter or sculptor'],
-  ['FIRE','ESCAPE','Blazing flames','Break free from confinement'],
-  ['MOON','NIGHT','Earth’s natural satellite','Hours between sunset and sunrise'],
-  ['SAND','DRAGON','Tiny grains on a beach','Mythical fire-breathing reptile'],
-  ['GOLD','DISH','Precious yellow metal','Plate or bowl for food'],
-  ['BLUE','EAGLE','Color of a clear sky','Large soaring bird of prey'],
-  ['BOOK','KEEPER','Bound pages to read','One who guards or holds'],
-  ['RAIN','INSECT','Water falling from clouds','Six-legged creature'],
-  ['TIME','MELON','Measured in hours and minutes','Juicy summer fruit'],
-  ['WIND','INDEX','Moving air outdoors','Alphabetical guide at back of a book'],
-  ['LION','ONION','King of the savanna','Layered bulb that makes you cry'],
-  ['CAKE','KETTLE','Sweet frosted birthday dessert','Pot used to boil water for tea'],
-  ['SHIP','HIPPO','Large ocean-going vessel','Heavy African river mammal'],
-  ['LAMP','AMPERE','Desk light fixture','Unit of electric current'],
-  ['HAND','ANDROID','Body part with five fingers','Human-like robot'],
-  ['WOLF','OFFICE','Wild pack canine','Room with desks and computers'],
-  ['BEAR','EARTH','Heavy forest mammal','Third planet from the Sun'],
-  ['RING','GINGER','Circular finger jewelry','Spicy aromatic root'],
-  ['CARD','ARDOR','Greeting sent in an envelope','Intense enthusiasm or passion'],
-  ['SALT','ALTAR','White seasoning crystals','Sacred table in a temple'],
-  ['TENT','ENTRY','Portable camping shelter','Doorway or way inside'],
-  ['FORK','ORCHID','Three- or four-pronged utensil','Exotic tropical flower'],
-  ['CORN','ORNATE','Yellow cob vegetable','Elaborately decorated'],
-  ['FARM','ARMOR','Land for crops and livestock','Protective metal suit'],
-  ['PALM','ALMOND','Tropical tree or inner hand','Oval edible tree nut'],
-  ['SILK','KITTEN','Smooth fabric spun by worms','Baby cat'],
-  ['GHOST','OSTRICH','Spooky spectral apparition','Large flightless bird'],
-  ['CLOUD','UDDER','Fluffy white sky formation','Milk-producing organ on a cow'],
-  ['FROST','OSTRICH','Ice crystals on a cold morning','Fastest two-legged bird'],
-  ['STORM','ORBIT','Thunder and lightning weather','Curved path around a planet'],
-  ['PLANET','NETTLE','World orbiting a star','Stinging wild plant'],
-  ['SILVER','VERMIN','Shiny gray precious metal','Troublesome small pests'],
-  ['CANDLE','LEMON','Wax stick with a wick','Sour yellow citrus fruit'],
-  ['BRIDGE','GEM','Structure spanning a river','Cut and polished precious stone'],
-  ['ROCKET','KETCHUP','Spacecraft propelled by thrust','Red tomato condiment'],
-  ['CASTLE','LEOPARD','Fortified medieval stronghold','Spotted big cat'],
-  ['ANCHOR','HORNET','Heavy iron hook that holds a boat','Large stinging wasp'],
-  ['COBALT','ALBATROSS','Deep blue metallic element','Giant ocean-soaring seabird']
-];
-
-function getDailyFuse(){
-  const idx = scheduleIndex(dayIndex, FUSE_BANK.length, 'fuse');
-  const [wordA, wordB, clueA, clueB] = FUSE_BANK[idx];
-  let overlapLen = 1;
-  for(let len = Math.min(wordA.length, wordB.length) - 1; len >= 1; len--){
-    if(wordA.endsWith(wordB.slice(0, len))){
-      overlapLen = len;
-      break;
-    }
-  }
-  const merged = wordA + wordB.slice(overlapLen);
-  const overlapStart = wordA.length - overlapLen;
-  return { wordA, wordB, clueA, clueB, merged, overlapStart, overlapLen };
-}
-
-function fuseGame(){
-  const puzzle = getDailyFuse();
-  const saved = session[1]?.state;
-  let hintsUsed = Number(saved?.hintsUsed) || 0;
-  let revealed = Array.isArray(saved?.revealed) ? [...saved.revealed] : Array(puzzle.merged.length).fill(false);
-
-  function persist(){
-    session[1] = { ...(session[1] || {}), played: true, state: { hintsUsed, revealed } };
-    save();
-  }
-
-  function buildShare(){
-    const blocks = puzzle.merged.split('').map((_, i)=>
-      (i >= puzzle.overlapStart && i < puzzle.overlapStart + puzzle.overlapLen) ? '🟨' : '🟩'
-    ).join('');
-    return `FUSE · Day #${displayDayNum} (${dateKey})\n${blocks} (${puzzle.merged.length} letters)\nHints used: ${hintsUsed}/2\nhttps://play.cofr.in/?game=fuse`;
-  }
-
-  function revealHint(){
-    if(done || hintsUsed >= 2) return;
-    hintsUsed++;
-    if(hintsUsed === 1){
-      revealed[0] = true;
-      revealed[puzzle.merged.length - 1] = true;
-      setMessage('Hint 1: First and last letters revealed!', 'good');
-    }else{
-      for(let i = puzzle.overlapStart; i < puzzle.overlapStart + puzzle.overlapLen; i++){
-        revealed[i] = true;
-      }
-      setMessage('Hint 2: Golden overlap bridge revealed!', 'good');
-    }
-    persist();
-    render();
-  }
-
-  function checkGuess(rawVal){
-    if(done) return;
-    const guess = rawVal.replace(/[^A-Za-z]/g, '').toUpperCase();
-    if(guess.length !== puzzle.merged.length){
-      setMessage(`Your mashup must be exactly ${puzzle.merged.length} letters long.`, 'bad');
-      return;
-    }
-    if(guess === puzzle.merged){
-      revealed = Array(puzzle.merged.length).fill(true);
-      render(true);
-      win(`${puzzle.wordA} + ${puzzle.wordB} → ${puzzle.merged}`, buildShare());
-    }else{
-      const inp = $('fuseInput');
-      if(inp){
-        inp.classList.remove('shake');
-        void inp.offsetWidth;
-        inp.classList.add('shake');
-      }
-      setMessage(`Not "${guess}" — check how Word A's ending overlaps Word B's start.`, 'bad');
-    }
-  }
-
-  function render(isSolved = false){
-    const boxes = puzzle.merged.split('').map((ch, i)=>{
-      const isOv = i >= puzzle.overlapStart && i < puzzle.overlapStart + puzzle.overlapLen;
-      const cls = isSolved ? 'fuse-box solved' : (isOv ? 'fuse-box overlap' : 'fuse-box');
-      return `<div class="${cls}">${(isSolved || revealed[i]) ? ch : ''}</div>`;
-    }).join('');
-
-    area(`
-      <div class="fuse-cards">
-        <div class="fuse-clue"><small>Word A · ${puzzle.wordA.length} letters</small><p>${puzzle.clueA}</p></div>
-        <div class="fuse-clue"><small>Word B · ${puzzle.wordB.length} letters</small><p>${puzzle.clueB}</p></div>
-      </div>
-      <div class="prompt">Gold boxes mark the <strong>${puzzle.overlapLen}-letter shared overlap</strong> (${puzzle.merged.length} total letters):</div>
-      <div class="fuse-slots">${boxes}</div>
-      ${isSolved ? '' : `<input id="fuseInput" class="fuse-input" maxlength="${puzzle.merged.length}" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TYPE ${puzzle.merged.length}-LETTER MASHUP">`}
-    `);
-
-    if(!isSolved){
-      const inp = $('fuseInput');
-      if(inp){
-        inp.onkeydown = e => { if(e.key === 'Enter') checkGuess(inp.value); };
-        setTimeout(()=>inp.focus(), 40);
-      }
-      setActions([
-        ['Fuse Words', ()=>{ const el = $('fuseInput'); if(el) checkGuess(el.value); }, true],
-        [`💡 Hint (${2 - hintsUsed} left)`, revealHint, false, hintsUsed >= 2]
-      ]);
-    }
-  }
-
-  render(false);
-  setMessage('Overlap the end of Word A with the start of Word B.');
-}
-
-/* =========================================================
-   GAME 3: SLICE (4×4 Quadrant Rotation Puzzle)
-   ========================================================= */
-const SLICE_BANK = [
-  ['STAR','MOON','WIND','WAVE'],['FIRE','COAL','ASHY','GLOW'],['GOLD','COIN','MINT','RICH'],
-  ['BOOK','PAGE','READ','TEXT'],['SHIP','SAIL','PORT','DOCK'],['SEED','ROOT','LEAF','TREE'],
-  ['RAIN','DROP','MIST','COLD'],['KING','RULE','CROWN'.slice(0,4),'HEIR'],['TIME','HOUR','WEEK','YEAR'],
-  ['SNOW','SLED','HILL','FAST'],['BIRD','WING','NEST','SONG'],['LAMP','BULB','DARK','ROOM'],
-  ['CAKE','BAKE','OVEN','WARM'],['WOLF','PACK','HOWL','WILD'],['IRON','RUST','HARD','MINE'],
-  ['SAND','DUNE','HEAT','ARID'],['BLUE','TEAL','NAVY','CYAN'],['JAZZ','BAND','DRUM','TUNE'],
-  ['ROAD','MILE','TRIP','MAPS'],['CHEF','SOUP','SALT','BOWL'],['LION','MANE','ROAR','PREY'],
-  ['BELL','RING','TOLL','LOUD'],['LOCK','KEYS','DOOR','OPEN'],['SHIP','CREW','HELM','MAST'],
-  ['FARM','BARN','CORN','PLOW'],['WAVE','SURF','TIDE','FOAM'],['MINT','HERB','TEA S'.replace(' ',''),'BREW'],
-  ['PEAK','HIKE','CAMP','TENT'],['CODE','BYTE','DATA','LINK'],['STAR','VOID','ATOM','DUST']
-];
-
-function rotateQuad(grid, quadIdx, clockwise = true){
-  const next = [...grid];
-  const starts = [0, 2, 8, 10];
-  const s = starts[quadIdx];
-  const tl = s, tr = s + 1, bl = s + 4, br = s + 5;
-  if(clockwise){
-    next[tr] = grid[tl];
-    next[br] = grid[tr];
-    next[bl] = grid[br];
-    next[tl] = grid[bl];
-  }else{
-    next[bl] = grid[tl];
-    next[br] = grid[bl];
-    next[tr] = grid[br];
-    next[tl] = grid[tr];
-  }
-  return next;
-}
-
-function getDailySlice(){
-  const idx = scheduleIndex(dayIndex, SLICE_BANK.length, 'slice');
-  const words = SLICE_BANK[idx];
-  const targetGrid = words.join('').split('');
-  const r = rng(hash(`slice-scramble-${dayIndex}`));
-  const q1 = Math.floor(r() * 4);
-  let q2 = Math.floor(r() * 3);
-  if(q2 >= q1) q2++;
-  const dir1 = r() < .5;
-  const dir2 = r() < .5;
-  let scrambled = rotateQuad(targetGrid, q1, dir1);
-  scrambled = rotateQuad(scrambled, q2, dir2);
-  if(scrambled.join('') === targetGrid.join('')){
-    scrambled = rotateQuad(scrambled, (q2 + 1) % 4, true);
-  }
-  return { words, targetGrid, initialGrid: scrambled };
-}
-
-function sliceGame(){
-  const puzzle = getDailySlice();
-  const MAX_MOVES = 3;
-  const saved = session[2]?.state;
-  let grid = Array.isArray(saved?.grid) && saved.grid.length === 16 ? [...saved.grid] : [...puzzle.initialGrid];
-  let movesLeft = typeof saved?.movesLeft === 'number' ? saved.movesLeft : MAX_MOVES;
+function renderSlice(){
+  const p = getDailySlicePuzzle();
+  const saved = getGameSaved('slice');
+  let solved = Boolean(saved && saved.solved);
+  let board = solved ? p.targetWords.join('').split('') : p.initial.slice();
+  let moves = solved ? ((saved && saved.moves) || 1) : 0;
   let history = [];
 
-  function persist(){
-    session[2] = { ...(session[2] || {}), played: true, state: { grid, movesLeft } };
-    save();
+  function rowWord(b, r){
+    return b.slice(r * 4, r * 4 + 4).join('');
+  }
+  function isRowValid(b, r){
+    const w = rowWord(b, r);
+    return isValid4Word(w) || p.targetWords.includes(w);
   }
 
-  function evaluateRows(){
-    return [0,1,2,3].map(r=>{
-      const rowStr = grid.slice(r * 4, r * 4 + 4).join('');
-      return rowStr === puzzle.words[r] || DICT4.has(rowStr);
-    });
-  }
-
-  function buildShare(rowValid){
-    const movesUsed = MAX_MOVES - movesLeft;
-    const map = rowValid.map(ok => ok ? '🟩🟩🟩🟩' : '⬛⬛⬛⬛').join('\n');
-    return `SLICE · Day #${displayDayNum} (${dateKey})\nSolved in ${movesUsed}/${MAX_MOVES} rotations\n${map}\nhttps://play.cofr.in/?game=slice`;
-  }
-
-  function applyRotation(q, dir){
-    if(done || movesLeft <= 0) return;
-    history.push({ grid: [...grid], movesLeft });
-    grid = rotateQuad(grid, q, dir === 'CW');
-    movesLeft--;
-    tone(392, .09);
-    persist();
-    const rowValid = evaluateRows();
-    render(rowValid);
-    if(rowValid.every(Boolean)){
-      win(`${MAX_MOVES - movesLeft}/${MAX_MOVES} moves`, buildShare(rowValid));
-    }else if(movesLeft === 0){
-      setMessage('Out of moves! Tap Undo or Reset Board to try again.', 'bad');
+  function persistSlice(winNow){
+    const rec = todayRecord();
+    if(!rec.games) rec.games = {};
+    const summary = winNow ? `${moves}/${p.maxMoves} moves` : '';
+    const detailLine = p.targetWords.join(' · ');
+    rec.games.slice = {
+      ...(rec.games.slice || {}),
+      moves
+    };
+    if(winNow){
+      markSolved('slice', summary, detailLine);
     }else{
-      setMessage(`${movesLeft} rotation${movesLeft === 1 ? '' : 's'} remaining.`);
+      rec.games.slice.solved = false;
+      persistStore();
     }
   }
 
-  function render(rowValid = evaluateRows()){
-    const quadNames = ['Top-Left', 'Top-Right', 'Bottom-Left', 'Bottom-Right'];
-    const cells = grid.map((ch, idx)=>{
-      const r = Math.floor(idx / 4);
-      return `<div class="slice-cell${rowValid[r] ? ' row-ok' : ''}">${ch}</div>`;
-    }).join('');
-
-    const ctrls = quadNames.map((name, q)=>`
-      <div class="quad-btn">
-        <span>${name}</span>
-        <div style="display:flex;gap:6px">
-          <button type="button" class="btn" style="min-height:36px;padding:4px 10px" data-q="${q}" data-dir="CCW" ${movesLeft<=0?'disabled':''}>↺</button>
-          <button type="button" class="btn" style="min-height:36px;padding:4px 10px" data-q="${q}" data-dir="CW" ${movesLeft<=0?'disabled':''}>↻</button>
+  function draw(){
+    const area = document.getElementById('playarea');
+    area.innerHTML = `
+      <div class="prompt">Rotate 2×2 quadrants clockwise to form 4 valid 4-letter rows. Moves left: <strong class="tabular">${Math.max(0, p.maxMoves - moves)}</strong> / ${p.maxMoves}</div>
+      <div class="slice-wrap">
+        <div class="slice-grid" id="sliceGrid"></div>
+        <div class="quad-btns">
+          <button type="button" class="btn" id="q0" ${solved || moves >= p.maxMoves ? 'disabled' : ''}>↻ Top-Left</button>
+          <button type="button" class="btn" id="q1" ${solved || moves >= p.maxMoves ? 'disabled' : ''}>↻ Top-Right</button>
+          <button type="button" class="btn" id="q2" ${solved || moves >= p.maxMoves ? 'disabled' : ''}>↻ Bottom-Left</button>
+          <button type="button" class="btn" id="q3" ${solved || moves >= p.maxMoves ? 'disabled' : ''}>↻ Bottom-Right</button>
         </div>
       </div>
-    `).join('');
+    `;
 
-    area(`
-      <div class="par-pill">Rotations Remaining: <strong>${movesLeft} / ${MAX_MOVES}</strong></div>
-      <div class="slice-stage"><div class="slice-grid">${cells}</div></div>
-      <div class="slice-controls" id="sliceCtrls">${ctrls}</div>
-    `);
+    const gridEl = document.getElementById('sliceGrid');
+    for(let i = 0; i < 16; i++){
+      const r = Math.floor(i / 4);
+      const cell = document.createElement('div');
+      cell.className = `slice-cell${isRowValid(board, r) ? ' word-ok' : ''}`;
+      cell.textContent = board[i];
+      gridEl.appendChild(cell);
+    }
 
-    $('sliceCtrls').querySelectorAll('button[data-q]').forEach(btn=>{
-      btn.onclick = ()=>applyRotation(Number(btn.dataset.q), btn.dataset.dir);
+    [0, 1, 2, 3].forEach(q =>{
+      document.getElementById(`q${q}`).onclick = ()=> rotateQuad(q);
     });
 
-    setActions([
-      ['↶ Undo', ()=>{
-        if(history.length){
-          const prev = history.pop();
-          grid = prev.grid;
-          movesLeft = prev.movesLeft;
-          persist();
-          render();
-          setMessage('Rotation undone.');
-        }
-      }, false, history.length === 0],
-      ['↻ Reset Board', ()=>{
-        grid = [...puzzle.initialGrid];
-        movesLeft = MAX_MOVES;
-        history = [];
-        persist();
-        render();
-        setMessage('Board reset to starting scramble.');
-      }]
-    ]);
+    setActions(
+      solved
+        ? [['Share Scorecard', openScorecardModal, true]]
+        : [
+            ['↶ Undo', ()=>{
+              if(history.length > 0){
+                board = history.pop();
+                moves = Math.max(0, moves - 1);
+                setMessage('Move undone.', '');
+                draw();
+              }
+            }, false, history.length === 0],
+            ['Reset', ()=>{
+              board = p.initial.slice();
+              moves = 0;
+              history = [];
+              setMessage('Board reset.', '');
+              draw();
+            }, false, moves === 0 && history.length === 0]
+          ]
+    );
   }
 
-  render();
-  setMessage('Form 4 valid horizontal words in 3 rotations or fewer.');
+  function rotateQuad(q){
+    if(solved || moves >= p.maxMoves) return;
+    history.push(board.slice());
+    board = rotateGridQuadrant(board, q);
+    moves++;
+    const allOk = [0, 1, 2, 3].every(r => isRowValid(board, r));
+    if(allOk){
+      solved = true;
+      persistSlice(true);
+      setMessage(`Aligned in ${moves} ${moves === 1 ? 'move' : 'moves'}! (${[0,1,2,3].map(r => rowWord(board, r)).join(' · ')})`, 'good');
+    }else if(moves >= p.maxMoves){
+      setMessage('Out of moves for this attempt — tap Undo or Reset to try again.', 'bad');
+    }else{
+      setMessage(`Move ${moves}/${p.maxMoves} used. Keep aligning rows.`, '');
+    }
+    draw();
+  }
+
+  draw();
+  if(solved){
+    setMessage(`Aligned in ${moves} ${moves === 1 ? 'move' : 'moves'}! (${p.targetWords.join(' · ')})`, 'good');
+  }else{
+    setMessage('Green rows are valid 4-letter words.');
+  }
+  return null;
 }
 
-/* =========================================================
-   GAME 4: ECHO (Reverse Clue Auction — 500 pts)
-   ========================================================= */
-const ECHO_BANK = [
-  { answer:'LIGHTHOUSE', aliases:['LIGHT HOUSE'], clues:['I stand alone where land meets danger.','I speak without a voice using rotating beams.','Sailors rely on my rhythm during fog and storms.','I have a spiral staircase inside a tall striped tower.','Coastal beacon guiding ships safely to shore.']},
-  { answer:'COMPASS', aliases:[], clues:['I always point toward an invisible pull.','Explorers kept me safe inside brass pocket cases.','My needle dances when placed near a magnet.','I show North, South, East, and West.','Handheld navigation instrument with a magnetic needle.']},
-  { answer:'VOLCANO', aliases:[], clues:['I sleep for centuries before waking violently.','I build new islands out of molten rock.','Ash clouds from my throat can cool global weather.','Magma becomes lava the moment it exits my crater.','Mountain vent that erupts with molten lava.']},
-  { answer:'HOURGLASS', aliases:['HOUR GLASS','SAND TIMER'], clues:['Flipping me upside down gives me new life.','Gravity is the only engine I ever need.','Two glass bulbs joined by a narrow waist.','Fine grains measure a fixed span of time.','Classic sand-filled timer used before mechanical clocks.']},
-  { answer:'ORIGAMI', aliases:[], clues:['No scissors or glue are allowed in my craft.','A single square holds hundreds of hidden creases.','Cranes and frogs are my most famous forms.','My name comes from Japanese words for fold and paper.','Traditional Japanese art of paper folding.']},
-  { answer:'AURORA', aliases:['NORTHERN LIGHTS','AURORA BOREALIS'], clues:['I paint curtains across polar midnight skies.','Solar wind colliding with Earth’s atmosphere creates me.','Green and violet ribbons shimmer without a sound.','Travelers fly to Iceland and Norway hoping to see me.','Natural light display known as the Northern Lights.']},
-  { answer:'CHAMELEON', aliases:[], clues:['My eyes can look in two directions at once.','My tongue launches faster than a fighter jet accelerates.','I grip branches with mitten-like fused toes.','Mood, temperature, and light shift my skin pigments.','Color-changing tree-dwelling lizard.']},
-  { answer:'ESPRESSO', aliases:[], clues:['I am born in roughly 25 seconds under 9 bars of pressure.','A golden layer called crema crowns my surface.','I serve as the base for lattes and cappuccinos.','My name means "pressed out" in Italian.','Concentrated shot of Italian coffee.']},
-  { answer:'PENDULUM', aliases:[], clues:['Galileo timed my swing using his own pulse.','I trade potential energy for kinetic energy endlessly.','Foucault used a giant version of me to prove Earth rotates.','I regulate the steady tick-tock of grandfather clocks.','Swinging weight suspended from a fixed pivot.']},
-  { answer:'ECLIPSE', aliases:['SOLAR ECLIPSE','LUNAR ECLIPSE'], clues:['I turn midday into twilight for a few eerie minutes.','Ancient civilizations thought a dragon was devouring the sky.','Three celestial bodies must align in a straight line.','Special protective glasses are required to watch my solar form.','Astronomical event when the Moon or Earth blocks sunlight.']},
-  { answer:'CACTUS', aliases:['CACTI'], clues:['I breathe mostly at night to save precious water.','My leaves evolved into sharp defensive needles.','I store gallons of moisture inside ribbed green stems.','Saguaro and prickly pear are famous members of my family.','Spiny desert succulent plant.']},
-  { answer:'SUBMARINE', aliases:[], clues:['I dive by flooding ballast tanks with seawater.','Sonar replaces windows in the pitch-black deep.','A periscope lets me peek above the waves unseen.','Jules Verne imagined an electric one called the Nautilus.','Underwater naval vessel.']},
-  { answer:'BOOMERANG', aliases:[], clues:['My airfoil wings generate lift as I spin through the air.','Skilled throwers catch me without taking a step.','Indigenous Australians crafted me for hunting and sport.','Thrown properly, I curve in a wide circle back to you.','Curved wooden throwing stick that returns.']},
-  { answer:'GLACIER', aliases:[], clues:['I carve U-shaped valleys over thousands of years.','Compressed snow turns my deep core an electric blue.','I move inches a day like a frozen river.','Icebergs calve off my front edge into the sea.','Massive slow-moving river of ancient ice.']},
-  { answer:'TYPEWRITER', aliases:['TYPE WRITER'], clues:['Before backspace existed, typists used correction fluid.','Pressing a key swings a metal hammer onto an inked ribbon.','A crisp bell chimes when you reach the end of a line.','Mark Twain was among the first authors to submit a manuscript on me.','Mechanical machine with keys that prints directly onto paper.']},
-  { answer:'OCTOPUS', aliases:[], clues:['I have three hearts and blue copper-based blood.','I can squeeze through any opening larger than my beak.','Two-thirds of my neurons live inside my eight arms.','I squirt dark ink to vanish from predators.','Eight-armed intelligent sea creature.']},
-  { answer:'MIRAGE', aliases:[], clues:['I look like shimmering water on a scorching highway.','Cameras can photograph me because I am real bent light.','Hot air near the ground refracts light upward from the sky.','Thirsty desert travelers have chased me for centuries.','Optical illusion of water caused by heat refraction.']},
-  { answer:'METRONOME', aliases:[], clues:['Beethoven was one of the first composers to use my markings.','Sliding my brass weight changes my tempo in BPM.','I click steadily to keep musicians from rushing.','My inverted pendulum swings left and right in an A-frame box.','Tempo-keeping ticking device for musicians.']},
-  { answer:'SAFFRON', aliases:[], clues:['Worth more per gram than gold, I am harvested by hand at dawn.','Each purple crocus flower yields only three crimson threads.','I turn paella and risotto a vibrant golden-yellow.','Iran produces most of the world’s supply of me.','World’s most expensive spice, derived from crocus stigmas.']},
-  { answer:'TSUNAMI', aliases:[], clues:['In deep ocean water, I travel as fast as a jet airliner.','Unlike wind waves, my energy moves the entire water column.','Coastal water often recedes dramatically before I arrive.','Undersea earthquakes and landslides trigger me.','Giant harbor wave caused by underwater seismic activity.']}
-];
+function renderEcho(){
+  const p = getDailyEchoPuzzle();
+  const saved = getGameSaved('echo');
+  let solved = Boolean(saved && saved.solved);
+  let revealed = solved ? p.clues.length : Math.min(p.clues.length, Math.max(1, (saved && saved.revealed) || 1));
 
-const CLUE_COSTS = [0, 50, 75, 100, 125];
-
-function getDailyEcho(){
-  const idx = scheduleIndex(dayIndex, ECHO_BANK.length, 'echo');
-  return ECHO_BANK[idx];
-}
-
-function echoGame(){
-  const puzzle = getDailyEcho();
-  const saved = session[3]?.state;
-  let unlocked = typeof saved?.unlocked === 'number' ? saved.unlocked : 1;
-  let guesses = Array.isArray(saved?.guesses) ? [...saved.guesses] : [];
-
-  function calcPoints(){
+  function currentPoints(){
     let spent = 0;
-    for(let i = 1; i < unlocked; i++) spent += CLUE_COSTS[i];
-    return Math.max(50, 500 - spent - guesses.length * 25);
+    for(let i = 0; i < revealed; i++) spent += p.clues[i].cost;
+    return Math.max(50, 500 - spent);
   }
 
-  function persist(){
-    session[3] = { ...(session[3] || {}), played: true, state: { unlocked, guesses } };
-    save();
-  }
-
-  function buildShare(){
-    const pts = calcPoints();
-    const pips = [0,1,2,3,4].map(i => i < unlocked ? '🟨' : '⬛').join('');
-    return `ECHO · Day #${displayDayNum} (${dateKey})\nScore: ${pts} / 500 pts\nClues used: ${unlocked}/5 ${pips}\nhttps://play.cofr.in/?game=echo`;
-  }
-
-  function buyNextClue(){
-    if(done || unlocked >= 5) return;
-    unlocked++;
-    tone(330, .1);
-    persist();
-    render();
-    setMessage(`Clue #${unlocked} unlocked (-${CLUE_COSTS[unlocked - 1]} pts).`);
-  }
-
-  function submitGuess(raw){
-    if(done) return;
-    const clean = raw.trim().toUpperCase().replace(/[^A-Z0-9 ]/g, '');
-    if(!clean) return;
-    const validAnswers = [puzzle.answer, ...(puzzle.aliases || [])].map(s => s.replace(/\s+/g, ''));
-    const normalized = clean.replace(/\s+/g, '');
-    if(validAnswers.includes(normalized)){
-      unlocked = 5;
-      render(true);
-      win(`${calcPoints()} / 500 pts (${puzzle.answer})`, buildShare());
-    }else{
-      guesses.push(clean);
-      persist();
-      render();
-      setMessage(`"${clean}" is not it (-25 pts penalty). Try again or buy another clue!`, 'bad');
-    }
-  }
-
-  function render(isSolved = false){
-    const pts = calcPoints();
-    const cluesHtml = puzzle.clues.map((txt, idx)=>{
-      if(idx < unlocked || isSolved){
-        return `<div class="echo-clue"><div><strong>Clue ${idx + 1}:</strong>${txt}</div></div>`;
-      }
-      return `<div class="echo-clue locked"><span>🔒 Clue #${idx + 1} locked</span><span class="echo-clue-tag">-${CLUE_COSTS[idx]} pts</span></div>`;
-    }).join('');
-
-    area(`
-      <div class="echo-hud">
-        <div>
-          <div style="font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--muted);text-transform:uppercase">Potential Score</div>
-          <div class="echo-pts">${pts} pts</div>
-        </div>
-        <div class="pill">Clues: ${unlocked} / 5 · Wrong guesses: ${guesses.length}</div>
-      </div>
-      <div class="echo-clues">${cluesHtml}</div>
-      ${isSolved ? '' : `
-        <div class="echo-form">
-          <input id="echoInput" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TYPE YOUR GUESS...">
-          <button type="button" class="btn primary" id="echoSubmitBtn">Lock In</button>
-        </div>
+  function draw(){
+    const pts = currentPoints();
+    const area = document.getElementById('playarea');
+    area.innerHTML = `
+      <div class="echo-score tabular">Potential Score: ${pts} pts · Clues Unlocked: ${revealed}/${p.clues.length}</div>
+      <div class="echo-clues" id="echoClues"></div>
+      ${solved ? '' : `
+        <form class="echo-form" id="echoForm">
+          <input type="text" class="echo-input" id="echoInput" placeholder="Name today’s mystery concept…" autocomplete="off">
+          <button type="submit" class="btn primary">Guess</button>
+        </form>
       `}
-    `);
+    `;
 
-    if(!isSolved){
-      const inp = $('echoInput');
-      const btn = $('echoSubmitBtn');
-      if(inp && btn){
-        btn.onclick = ()=>submitGuess(inp.value);
-        inp.onkeydown = e => { if(e.key === 'Enter') submitGuess(inp.value); };
-        setTimeout(()=>inp.focus(), 40);
-      }
-      setActions([
-        [`Buy Clue #${unlocked + 1} (-${CLUE_COSTS[unlocked] || 0} pts)`, buyNextClue, false, unlocked >= 5]
-      ]);
+    const cluesBox = document.getElementById('echoClues');
+    for(let i = 0; i < revealed; i++){
+      const row = document.createElement('div');
+      row.className = 'echo-clue';
+      row.innerHTML = `<span><strong>Clue ${i + 1}:</strong> ${p.clues[i].text}</span><span class="cost tabular">-${p.clues[i].cost} pts</span>`;
+      cluesBox.appendChild(row);
     }
+
+    if(!solved){
+      const form = document.getElementById('echoForm');
+      const input = document.getElementById('echoInput');
+      form.onsubmit = (e)=>{
+        e.preventDefault();
+        const norm = input.value.trim().toUpperCase().replace(/[^A-Z0-9\s]/g, '');
+        if(!norm) return;
+        const ok = p.aliases.some(a => norm === a || (norm.length >= 4 && a.includes(norm) && norm.length >= a.length - 2));
+        if(ok){
+          solved = true;
+          const finalPts = currentPoints();
+          const rec = todayRecord();
+          if(!rec.games) rec.games = {};
+          rec.games.echo = { ...(rec.games.echo || {}), revealed, points:finalPts };
+          markSolved('echo', `${finalPts} pts`, p.answer);
+          setMessage(`Correct! Today’s answer is ${p.answer} (+${finalPts} pts).`, 'good');
+          draw();
+        }else{
+          if(revealed < p.clues.length){
+            revealed++;
+            const rec = todayRecord();
+            if(!rec.games) rec.games = {};
+            rec.games.echo = { ...(rec.games.echo || {}), solved:false, revealed };
+            persistStore();
+            setMessage(`Not "${norm}" — unlocked Clue ${revealed} automatically.`, 'bad');
+          }else{
+            setMessage('All clues revealed — look closely at the wording and try again!', 'bad');
+          }
+          draw();
+        }
+      };
+    }
+
+    setActions(
+      solved
+        ? [['Share Scorecard', openScorecardModal, true]]
+        : [[
+            revealed < p.clues.length ? `Unlock Next Clue (-${p.clues[revealed].cost} pts)` : 'All Clues Shown',
+            ()=>{
+              if(revealed < p.clues.length){
+                revealed++;
+                const rec = todayRecord();
+                if(!rec.games) rec.games = {};
+                rec.games.echo = { ...(rec.games.echo || {}), solved:false, revealed };
+                persistStore();
+                setMessage(`Unlocked Clue ${revealed}.`, '');
+                draw();
+              }
+            },
+            false,
+            revealed >= p.clues.length
+          ]]
+    );
   }
 
-  render(false);
-  setMessage('Fewer clues = higher score. Wrong guesses cost 25 pts.');
+  draw();
+  if(solved){
+    setMessage(`Solved for ${saved.points || currentPoints()} pts (${p.answer}).`, 'good');
+  }else{
+    setMessage('Guess early for maximum points or unlock another clue.');
+  }
+  return null;
 }
 
-/* =========================================================
-   GAME 5: PULSE (5-Beat Precision + Blind Rounds 4 & 5)
-   ========================================================= */
-function getDailyPulseRounds(){
-  const r = rng(hash(`pulse-beats-${dayIndex}`));
-  return [0,1,2,3,4].map(idx => ({
-    round: idx + 1,
-    targetDiameter: Math.round(76 + r() * 44),
-    durationMs: Math.round(1650 + r() * 650),
-    blind: idx >= 3
-  }));
-}
-
-function pulseGame(){
-  const rounds = getDailyPulseRounds();
-  const MAX_DIAM = 210;
-  let roundIdx = 0;
-  let scores = [];
-  let state = 'IDLE'; // IDLE | RUNNING | RESULT
-  let startTime = 0;
+function renderPulse(){
+  const rounds = getDailyPulseConfig();
+  const saved = getGameSaved('pulse');
+  let solved = Boolean(saved && saved.solved);
+  let roundIdx = solved ? rounds.length : 0;
+  let scores = solved && Array.isArray(saved.scores) ? saved.scores.slice() : [];
   let rafId = null;
+  let startTime = 0;
 
-  function buildShare(){
-    const avg = (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1);
-    const bars = scores.map((s, i) => `R${i+1}${i>=3?'🕶️':''}: ${s.toFixed(0)}%`).join(' · ');
-    return `PULSE · Day #${displayDayNum} (${dateKey})\nAverage Precision: ${avg}%\n${bars}\nhttps://play.cofr.in/?game=pulse`;
+  function avgAccuracy(){
+    if(scores.length === 0) return 0;
+    return Math.round((scores.reduce((a, b) => a + b, 0) / scores.length) * 10) / 10;
   }
 
-  function stopLoop(){
-    if(rafId){ cancelAnimationFrame(rafId); rafId = null; }
-  }
-
-  function tick(now){
-    if(state !== 'RUNNING' || current !== 4) return;
-    const cfg = rounds[roundIdx];
-    const elapsed = now - startTime;
-    const progress = elapsed / cfg.durationMs;
-    const curDiam = MAX_DIAM * (1 - progress * 0.88);
-    const ringEl = $('pulseRing');
-    if(ringEl){
-      const scale = Math.max(0.05, curDiam / MAX_DIAM);
-      ringEl.style.transform = `scale(${scale.toFixed(4)})`;
-      if(cfg.blind){
-        if(progress < 0.38) ringEl.style.opacity = '1';
-        else if(progress < 0.52) ringEl.style.opacity = String(Math.max(0, 1 - (progress - 0.38) / 0.14));
-        else ringEl.style.opacity = '0';
-      }else{
-        ringEl.style.opacity = '1';
-      }
+  function stopAnim(){
+    if(rafId !== null){
+      cancelAnimationFrame(rafId);
+      rafId = null;
     }
-    if(curDiam <= 18){
-      lockBeat(18);
+  }
+
+  function draw(){
+    stopAnim();
+    const area = document.getElementById('playarea');
+    const cfg = rounds[Math.min(roundIdx, rounds.length - 1)];
+
+    area.innerHTML = `
+      <div class="pulse-rounds" id="pulsePips"></div>
+      <div class="pulse-arena" id="pulseArena" role="button" tabindex="0" aria-label="Tap when contracting ring meets target circle">
+        <div class="pulse-target"></div>
+        <div class="pulse-ring" id="pulseRing"></div>
+        <div class="pulse-center">
+          <strong class="tabular">${solved ? `${avgAccuracy()}%` : `R${cfg.round}/5`}</strong>
+          <small>${solved ? 'Completed' : (cfg.blind ? 'BLIND BEAT' : 'Tap on target')}</small>
+        </div>
+      </div>
+      <div class="prompt">${solved ? `5-round average precision: <strong>${avgAccuracy()}%</strong>` : (cfg.blind ? 'Blind round: ring fades out after 45%—count the rhythm and tap!' : 'Tap the circle or press Space when the ring shrinks onto the green ring.')}</div>
+    `;
+
+    const pips = document.getElementById('pulsePips');
+    for(let i = 0; i < 5; i++){
+      const pip = document.createElement('div');
+      pip.className = `pulse-pip${i < scores.length ? ' done' : ''}`;
+      pips.appendChild(pip);
+    }
+
+    const ring = document.getElementById('pulseRing');
+    const arena = document.getElementById('pulseArena');
+
+    if(solved){
+      ring.style.opacity = '0';
+      setActions([['Share Scorecard', openScorecardModal, true]]);
       return;
     }
-    rafId = requestAnimationFrame(tick);
-  }
 
-  function startRound(){
-    if(done || state === 'RUNNING') return;
-    state = 'RUNNING';
     startTime = performance.now();
-    tone(330, .08);
-    render();
-    rafId = requestAnimationFrame(tick);
-  }
+    const targetScale = 128 / 210;
 
-  function lockBeat(forcedDiam = null){
-    if(state !== 'RUNNING') return;
-    stopLoop();
-    state = 'RESULT';
-    const cfg = rounds[roundIdx];
-    const elapsed = performance.now() - startTime;
-    const progress = elapsed / cfg.durationMs;
-    const curDiam = forcedDiam !== null ? forcedDiam : Math.max(18, MAX_DIAM * (1 - progress * 0.88));
-    const errorPx = Math.abs(curDiam - cfg.targetDiameter);
-    const acc = Math.max(0, Math.min(100, 100 - errorPx * 1.45));
-    scores.push(acc);
-    tone(acc >= 85 ? 587.33 : 293.66, .14);
-
-    if(scores.length === 5){
-      const avg = (scores.reduce((a, b) => a + b, 0) / 5).toFixed(1);
-      render(curDiam, acc);
-      win(`${avg}% avg precision`, buildShare());
-    }else{
-      render(curDiam, acc);
-      setMessage(`Round ${roundIdx + 1}: ${acc.toFixed(1)}% precision! Tap arena or press Space for Round ${roundIdx + 2}.`, acc >= 80 ? 'good' : '');
-    }
-  }
-
-  function handleArenaTrigger(){
-    if(done) return;
-    if(state === 'IDLE'){
-      startRound();
-    }else if(state === 'RUNNING'){
-      lockBeat();
-    }else if(state === 'RESULT' && scores.length < 5){
-      roundIdx++;
-      state = 'IDLE';
-      startRound();
-    }
-  }
-
-  function render(frozenDiam = null, lastAcc = null){
-    const cfg = rounds[Math.min(roundIdx, 4)];
-    const chips = rounds.map((r, i)=>{
-      const sc = scores[i];
-      const label = sc !== undefined ? `R${i+1}${r.blind?'🕶️':''}: ${sc.toFixed(0)}%` : `R${i+1}${r.blind?'🕶️':''}`;
-      return `<span class="pulse-chip${sc !== undefined ? ' done' : ''}">${label}</span>`;
-    }).join('');
-
-    let centerTitle = `ROUND ${cfg.round} / 5`;
-    let centerSub = cfg.blind ? '🕶️ BLIND MODE — Tap to Start' : 'Tap Arena to Start';
-    if(state === 'RUNNING'){
-      centerTitle = cfg.blind ? 'COUNT THE BEAT!' : 'TAP ON TARGET!';
-      centerSub = 'Tap or press Space';
-    }else if(state === 'RESULT' && lastAcc !== null){
-      centerTitle = `${lastAcc.toFixed(1)}%`;
-      centerSub = scores.length < 5 ? 'Tap for Next Round' : 'All 5 Beats Complete';
+    function getPulseState(nowMs){
+      const elapsed = nowMs - startTime;
+      const cyclePos = (elapsed % cfg.durationMs) / cfg.durationMs;
+      const phase = cyclePos < 0.5 ? cyclePos * 2 : (1 - cyclePos) * 2;
+      const scale = 1 - phase * 0.72;
+      return { phase, scale };
     }
 
-    const ringScale = frozenDiam !== null ? (frozenDiam / MAX_DIAM).toFixed(4) : '1';
-    const ringVis = (state === 'RUNNING' || state === 'RESULT') ? 'block' : 'none';
-
-    area(`
-      <div class="pulse-scores">${chips}</div>
-      <div class="pulse-arena" id="pulseArena" role="button" tabindex="0" aria-label="Pulse timing target">
-        <div class="pulse-target" style="width:${cfg.targetDiameter}px;height:${cfg.targetDiameter}px"></div>
-        <div class="pulse-ring" id="pulseRing" style="display:${ringVis};transform:scale(${ringScale});opacity:1"></div>
-        <div class="pulse-center">
-          <strong>${centerTitle}</strong>
-          <span>${centerSub}</span>
-        </div>
-      </div>
-    `);
-
-    const arena = $('pulseArena');
-    if(arena){
-      arena.onpointerdown = e => { e.preventDefault(); handleArenaTrigger(); };
+    function frame(nowMs){
+      const { phase, scale } = getPulseState(nowMs);
+      ring.style.transform = `scale(${scale.toFixed(3)})`;
+      if(cfg.blind && phase > 0.45){
+        ring.style.opacity = '0';
+      }else{
+        ring.style.opacity = '0.9';
+      }
+      rafId = requestAnimationFrame(frame);
     }
+    rafId = requestAnimationFrame(frame);
+
+    function handleTap(){
+      if(solved) return;
+      const { scale } = getPulseState(performance.now());
+      const delta = Math.abs(scale - targetScale);
+      const acc = Math.max(0, Math.min(100, Math.round((1 - delta / 0.42) * 1000) / 10));
+
+      scores.push(acc);
+      if(scores.length >= rounds.length){
+        solved = true;
+        const avg = avgAccuracy();
+        const rec = todayRecord();
+        if(!rec.games) rec.games = {};
+        rec.games.pulse = { ...(rec.games.pulse || {}), scores };
+        markSolved('pulse', `${avg}% avg`, scores.map(s => `${s}%`).join(' · '));
+        setMessage(`All 5 rounds complete! Average accuracy: ${avg}%`, 'good');
+        draw();
+      }else{
+        roundIdx = scores.length;
+        setMessage(`Round ${roundIdx} locked: ${acc}% accuracy.`, acc >= 75 ? 'good' : '');
+        draw();
+      }
+    }
+
+    arena.onclick = handleTap;
+    arena.onkeydown = (e)=>{
+      if(e.key === ' ' || e.key === 'Enter'){
+        e.preventDefault();
+        handleTap();
+      }
+    };
+
     setActions([
-      [state === 'RUNNING' ? '🎯 LOCK BEAT (Space)' : (scores.length ? '▶ Next Beat' : '▶ Start Beat 1'), handleArenaTrigger, true, done]
+      ['Tap Lock', handleTap, true],
+      ['Restart Rounds', ()=>{
+        scores = [];
+        roundIdx = 0;
+        setMessage('Restarted from Round 1.', '');
+        draw();
+      }, false]
     ]);
   }
 
-  const onKeyDown = e => {
-    if(current !== 4 || done) return;
-    if(e.code === 'Space' || e.key === 'Enter'){
+  function onSpace(e){
+    if(activeGameIdx === 4 && !solved && e.code === 'Space'){
       e.preventDefault();
-      handleArenaTrigger();
+      const arena = document.getElementById('pulseArena');
+      if(arena) arena.click();
     }
-  };
-  window.addEventListener('keydown', onKeyDown);
-  cleanupFn = ()=>{ stopLoop(); window.removeEventListener('keydown', onKeyDown); };
+  }
 
-  render();
-  setMessage('Rounds 1–3 are visible. Rounds 4–5 turn invisible mid-shrink!');
+  document.addEventListener('keydown', onSpace);
+  draw();
+  if(solved){
+    setMessage(`Completed with ${avgAccuracy()}% average accuracy.`, 'good');
+  }
+  return ()=>{
+    stopAnim();
+    document.removeEventListener('keydown', onSpace);
+  };
 }
 
-/* =========================================================
-   BOOT & MODAL HANDLERS
-   ========================================================= */
-(function initTheme(){
-  const THEME_KEY = 'cofr-arcade-theme';
-  const savedTheme = localStorage.getItem(THEME_KEY);
-  if(savedTheme === 'light' || savedTheme === 'dark'){
-    document.documentElement.setAttribute('data-theme', savedTheme);
-  }
-  const btn = $('themeToggle');
-  if(btn){
-    btn.onclick = ()=>{
-      const cur = document.documentElement.getAttribute('data-theme');
-      const sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      const effectiveDark = cur ? cur === 'dark' : sysDark;
-      const next = effectiveDark ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem(THEME_KEY, next);
-    };
-  }
-})();
+const GAME_RENDERERS = [renderChain, renderFuse, renderSlice, renderEcho, renderPulse];
 
-$('modalClose').onclick = ()=>$('modal').classList.remove('show');
-$('modal').onclick = e => { if(e.target === $('modal')) $('modal').classList.remove('show'); };
-$('shareBtn').onclick = ()=>{
-  copyTextFallback($('shareText').textContent);
-  setMessage('Copied to clipboard!', 'good');
-};
-$('shareAllBtn').onclick = shareAllDaily;
+function selectGame(idx){
+  if(typeof cleanupActiveGame === 'function'){
+    cleanupActiveGame();
+    cleanupActiveGame = null;
+  }
+  activeGameIdx = ((idx % GAMES.length) + GAMES.length) % GAMES.length;
+  const g = GAMES[activeGameIdx];
+  document.getElementById('gameTitle').textContent = g.name;
+  document.getElementById('gameDesc').textContent = g.desc;
+  document.getElementById('gameBadge').textContent = `GAME 0${activeGameIdx + 1} / 05`;
+  setMessage('');
+  setActions([]);
+  renderNav();
+  syncSeoForGame(activeGameIdx);
+  trackGameMetric('game_played', g.id, { gameIndex: activeGameIdx + 1 });
+  cleanupActiveGame = GAME_RENDERERS[activeGameIdx]();
+}
 
-setupSession();
-nav();
-openGame(getInitialGameIndex());
+renderStats();
+selectGame(activeGameIdx);
 })();
 </script>
 </body>

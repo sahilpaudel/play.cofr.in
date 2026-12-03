@@ -1,4 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
+import { AdSlot } from './components/AdSlot';
 import { DailySummaryModal } from './components/DailySummaryModal';
 import { GameNav } from './components/GameNav';
 import { Header } from './components/Header';
@@ -175,13 +176,13 @@ export function App({ initialPage = 'arcade', initialGameIdx }: AppProps) {
   return (
     <>
       <div className="page-frame">
-        <aside className="ad-slot ad-rail" id="adRailLeft" aria-label="Advertisement" />
+        <AdSlot id="adRailLeft" variant="rail" slotId={import.meta.env.VITE_ADSENSE_SLOT_LEFT} />
 
         <div className="main-col">
-          <div
-            className="ad-slot ad-banner"
+          <AdSlot
             id="adTopBanner"
-            aria-label="Advertisement"
+            variant="banner"
+            slotId={import.meta.env.VITE_ADSENSE_SLOT_TOP}
             style={{ marginBottom: 12 }}
           />
 
@@ -333,10 +334,10 @@ export function App({ initialPage = 'arcade', initialGameIdx }: AppProps) {
             </>
           )}
 
-          <div
-            className="ad-slot ad-banner"
+          <AdSlot
             id="adBottomBanner"
-            aria-label="Advertisement"
+            variant="banner"
+            slotId={import.meta.env.VITE_ADSENSE_SLOT_BOTTOM}
             style={{ marginTop: 14 }}
           />
 
@@ -366,7 +367,7 @@ export function App({ initialPage = 'arcade', initialGameIdx }: AppProps) {
           </footer>
         </div>
 
-        <aside className="ad-slot ad-rail" id="adRailRight" aria-label="Advertisement" />
+        <AdSlot id="adRailRight" variant="rail" slotId={import.meta.env.VITE_ADSENSE_SLOT_RIGHT} />
       </div>
 
       <ShareModal

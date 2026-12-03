@@ -37,8 +37,7 @@ export function AboutPage({ onPlayGame }: AboutPageProps) {
     <main className="about-card">
       <h1>About &amp; How to Play</h1>
       <p className="about-lead">
-        Five quick daily brain challenges that reset automatically every day at 12:00 AM local
-        time—built to run continuously without accounts or sign-ups.
+        Five quick daily challenges that reset every day at 12:00 AM local time.
       </p>
 
       {FULL_RULES.map((rule, idx) => (

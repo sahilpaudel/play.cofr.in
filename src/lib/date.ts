@@ -1,5 +1,5 @@
 export const EPOCH_UTC_DAY_MS = Date.UTC(2026, 0, 1);
-export const TOTAL_CYCLE_DAYS = 1826; // 5 full years (2026–2030 incl. 2028 leap day)
+export const TOTAL_CYCLE_DAYS = 1826;
 
 export function formatLocalDateKey(d: Date): string {
   return [

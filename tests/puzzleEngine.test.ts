@@ -7,7 +7,7 @@ import { computePulseAccuracy, getDailyPulseConfig, PULSE_TARGET_SCALE } from '.
 import { getDailySlicePuzzle, isSliceSolved, rotateGridQuadrant } from '../src/games/slice/engine';
 import { TOTAL_CYCLE_DAYS, formatLocalDateKey, getDayIndexForDate } from '../src/lib/date';
 
-describe('5-Year Autonomous Daily Arcade Verification (1,826 days)', () => {
+describe('Daily Arcade Puzzle Engine Verification', () => {
   it('DICT4 contains only strict 4-letter uppercase words', () => {
     expect(DICT4.size).toBeGreaterThan(1500);
     for (const w of DICT4) {
@@ -15,7 +15,7 @@ describe('5-Year Autonomous Daily Arcade Verification (1,826 days)', () => {
     }
   });
 
-  it('CHAIN: every single day 0..1825 is guaranteed solvable without poisoned letters', () => {
+  it('CHAIN: every cycle day is guaranteed solvable without poisoned letters', () => {
     const uniquePairs = new Set<string>();
     for (let day = 0; day < TOTAL_CYCLE_DAYS; day++) {
       const p = getDailyChainPuzzle(day);
@@ -39,7 +39,7 @@ describe('5-Year Autonomous Daily Arcade Verification (1,826 days)', () => {
     expect(uniquePairs.size).toBeGreaterThan(1400);
   });
 
-  it('FUSE: builds >= 1,826 unique genuine overlapping mashups with zero fake letters', () => {
+  it('FUSE: builds unique genuine overlapping mashups across the full cycle', () => {
     expect(FUSE_PUZZLES.length).toBeGreaterThanOrEqual(TOTAL_CYCLE_DAYS);
     const seenMerged = new Set<string>();
     for (let day = 0; day < TOTAL_CYCLE_DAYS; day++) {
@@ -55,7 +55,7 @@ describe('5-Year Autonomous Daily Arcade Verification (1,826 days)', () => {
     }
   });
 
-  it('SLICE: every day 0..1825 is not pre-solved and solvable in <= 3 clockwise moves', () => {
+  it('SLICE: every cycle day is not pre-solved and solvable in <= 3 clockwise moves', () => {
     const uniqueBoards = new Set<string>();
     for (let day = 0; day < TOTAL_CYCLE_DAYS; day++) {
       const p = getDailySlicePuzzle(day);
@@ -67,10 +67,8 @@ describe('5-Year Autonomous Daily Arcade Verification (1,826 days)', () => {
         expect(isValid4Word(w)).toBe(true);
       }
 
-      // Must NOT start pre-solved
       expect(isSliceSolved(p.initial, p.targetWords)).toBe(false);
 
-      // BFS over <= 3 clockwise quadrant rotations must find a valid solution
       let solvedIn3 = false;
       const q: Array<{ board: string[]; moves: number }> = [{ board: p.initial, moves: 0 }];
       while (q.length > 0 && !solvedIn3) {
@@ -93,7 +91,7 @@ describe('5-Year Autonomous Daily Arcade Verification (1,826 days)', () => {
     expect(uniqueBoards.size).toBeGreaterThan(1750);
   });
 
-  it('ECHO: rich deduplicated bank with strict matching and valid 5-year rotation', () => {
+  it('ECHO: deduplicated bank with strict matching and non-repeating daily rotation', () => {
     expect(ECHO_PUZZLES.length).toBeGreaterThanOrEqual(350);
     const seen = new Set<string>();
     for (const p of ECHO_PUZZLES) {
@@ -103,12 +101,10 @@ describe('5-Year Autonomous Daily Arcade Verification (1,826 days)', () => {
       expect(isEchoGuessCorrect(p.answer, p)).toBe(true);
     }
 
-    // Ensure partial unrelated words do NOT falsely match (regression check)
     const compass = ECHO_PUZZLES.find((e) => e.answer === 'COMPASS')!;
     expect(isEchoGuessCorrect('PASS', compass)).toBe(false);
     expect(isEchoGuessCorrect('THE COMPASS', compass)).toBe(true);
 
-    // Ensure all 1,826 days resolve cleanly and never repeat back-to-back
     let prev = '';
     for (let day = 0; day < TOTAL_CYCLE_DAYS; day++) {
       const p = getDailyEchoPuzzle(day);
@@ -117,7 +113,7 @@ describe('5-Year Autonomous Daily Arcade Verification (1,826 days)', () => {
     }
   });
 
-  it('PULSE: deterministic 5-round daily config with 2 blind rounds across 5 years', () => {
+  it('PULSE: deterministic 5-round daily config with 2 blind rounds across the cycle', () => {
     for (let day = 0; day < TOTAL_CYCLE_DAYS; day++) {
       const d = new Date(2026, 0, 1 + day);
       const key = formatLocalDateKey(d);
@@ -134,10 +130,10 @@ describe('5-Year Autonomous Daily Arcade Verification (1,826 days)', () => {
     expect(computePulseAccuracy(PULSE_TARGET_SCALE)).toBe(100);
   });
 
-  it('Date indexing handles DST & leap years accurately for 1,826 days', () => {
+  it('Date indexing handles DST & leap years accurately across the full cycle', () => {
     const start = new Date(2026, 0, 1);
-    const end5Yr = new Date(2030, 11, 31);
+    const end = new Date(2026, 0, TOTAL_CYCLE_DAYS);
     expect(getDayIndexForDate(start)).toBe(0);
-    expect(getDayIndexForDate(end5Yr)).toBe(1825);
+    expect(getDayIndexForDate(end)).toBe(TOTAL_CYCLE_DAYS - 1);
   });
 });

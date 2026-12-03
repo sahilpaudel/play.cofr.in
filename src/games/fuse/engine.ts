@@ -11,11 +11,10 @@ export interface FusePuzzle {
 }
 
 /**
- * Builds >= 1,826 genuine natural overlapping word pairs where the end of Word A
- * matches the start of Word B (a.slice(-k) === b.slice(0, k) for k >= 1),
- * with zero synthetic letter mutations.
+ * Builds genuine natural overlapping word pairs where the end of Word A
+ * matches the start of Word B (a.slice(-k) === b.slice(0, k) for k >= 1).
  */
-export function buildFiveYearFusePuzzles(targetCount = 1826): FusePuzzle[] {
+export function buildFusePuzzles(targetCount = 1826): FusePuzzle[] {
   const list: FusePuzzle[] = [];
   const seen = new Set<string>();
 
@@ -47,7 +46,7 @@ export function buildFiveYearFusePuzzles(targetCount = 1826): FusePuzzle[] {
   return list.length > targetCount ? list.slice(0, targetCount) : list;
 }
 
-export const FUSE_PUZZLES: FusePuzzle[] = buildFiveYearFusePuzzles(2500);
+export const FUSE_PUZZLES: FusePuzzle[] = buildFusePuzzles(2500);
 
 export function getDailyFusePuzzle(dayIndex: number): FusePuzzle {
   const idx = dailyPickIndex('fuse-5yr-v2', FUSE_PUZZLES.length, dayIndex);

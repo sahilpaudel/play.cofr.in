@@ -34,7 +34,7 @@ export const FUSE_PARTS_A: FusePartTuple[] = [
   ['KEY', 'Lock-turning metal'], ['LOCK', 'Security fastener'], ['MAP', 'Geographic chart'],
   ['COMPASS', 'Direction needle tool'], ['DRUM', 'Percussion instrument'], ['BELL', 'Hollow ringing metal'],
   ['SONG', 'Sung musical piece'], ['DRIFT', 'Slow pushed movement'], ['GLOW', 'Steady soft light'],
-  // Extended A pool for 5+ years of natural overlaps
+  // Extended A pool
   ['AMBER', 'Fossilized golden resin'], ['APPLE', 'Crisp orchard fruit'], ['ARROW', 'Feathered bow projectile'],
   ['ATLAS', 'Bound collection of maps'], ['BADGE', 'Emblem pinned to clothing'], ['BAKER', 'Oven bread maker'],
   ['BEACH', 'Sandy shoreline'], ['BEAST', 'Large wild creature'], ['BENCH', 'Long park seat'],
@@ -157,7 +157,7 @@ export const FUSE_PARTS_B: FusePartTuple[] = [
   ['WORD', 'Unit of language'], ['BOOK', 'Bound pages'], ['PAGE', 'Single sheet in a book'],
   ['NOTE', 'Brief written record'], ['CARD', 'Stiff paper slip'], ['STAMP', 'Postage or impression'],
   ['COIN', 'Stamped metal money'], ['BANK', 'Financial institution'], ['GOLD', 'Yellow precious metal'],
-  // Extended B pool for 5+ years of natural overlaps
+  // Extended B pool
   ['ACORN', 'Oak tree nut'], ['ANCHOR', 'Ship mooring weight'], ['ANGEL', 'Winged celestial messenger'],
   ['ARCH', 'Curved stone doorway'], ['ARMOR', 'Protective metal suit'], ['ARROW', 'Pointed bow shaft'],
   ['ASHES', 'Gray fireplace powder'], ['ATLAS', 'Book of world maps'], ['BADGE', 'Pinned identity emblem'],

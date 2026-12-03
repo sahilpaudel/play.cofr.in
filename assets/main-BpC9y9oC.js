@@ -1,0 +1,1 @@
+import{c as r,j as t,r as e}from"./react-vendor-CI6SGl1L.js";import{A as o}from"./arcade-Br_ie_sL.js";r.createRoot(document.getElementById("root")).render(t.jsx(e.StrictMode,{children:t.jsx(o,{initialPage:"arcade"})}));

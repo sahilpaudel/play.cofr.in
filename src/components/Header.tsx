@@ -1,9 +1,12 @@
 import type { ThemeMode } from '../hooks/useTheme';
 
 interface HeaderProps {
+  dayNumber: number;
   dateKey: string;
   countdown: string;
   theme: ThemeMode;
+  soundEnabled: boolean;
+  onToggleSound: () => void;
   onToggleTheme: () => void;
   isAboutPage?: boolean;
   onNavigateAbout: () => void;
@@ -11,9 +14,12 @@ interface HeaderProps {
 }
 
 export function Header({
+  dayNumber,
   dateKey,
   countdown,
   theme,
+  soundEnabled,
+  onToggleSound,
   onToggleTheme,
   isAboutPage = false,
   onNavigateAbout,
@@ -34,6 +40,7 @@ export function Header({
         <span className="brand-sub">play.cofr.in</span>
       </a>
       <div className="header-right">
+        <span className="meta-pill tabular">Game #{dayNumber}</span>
         <span className="meta-pill tabular">{dateKey}</span>
         <span className="meta-pill tabular">Next: {countdown}</span>
         {isAboutPage ? (
@@ -59,6 +66,15 @@ export function Header({
             About
           </a>
         )}
+        <button
+          type="button"
+          className="theme-btn"
+          onClick={onToggleSound}
+          aria-label={soundEnabled ? 'Mute sound effects' : 'Enable sound effects'}
+          title={soundEnabled ? 'Sound On' : 'Sound Off'}
+        >
+          {soundEnabled ? '🔊' : '🔇'}
+        </button>
         <button
           type="button"
           className="theme-btn"

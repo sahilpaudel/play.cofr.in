@@ -6,7 +6,7 @@ export type QuadrantId = 0 | 1 | 2 | 3;
 export interface SlicePuzzle {
   initial: string[];
   targetWords: [string, string, string, string];
-  maxMoves: number;
+  parMoves: number;
 }
 
 const CURATED_SLICE_QUARTETS: ReadonlyArray<readonly [string, string, string, string]> = [
@@ -74,15 +74,11 @@ function pickFourDistinctWords(rng: () => number): [string, string, string, stri
 }
 
 /**
- * Generates a deterministic daily SLICE 4x4 puzzle for any dayIndex (0..1825+).
- * Always guarantees:
- * - Four valid 4-letter everyday words
- * - Not already solved at move 0
- * - Solvable in at most 3 clockwise quadrant rotations (2 or 3 moves)
+ * Generates a deterministic daily SLICE 4x4 puzzle for any dayIndex.
+ * Guarantees 4 valid 4-letter everyday words, a non-solved start state,
+ * and an optimal clockwise solution in 2 or 3 rotations (players may use any number of rotations).
  */
 export function getDailySlicePuzzle(dayIndex: number): SlicePuzzle {
-  const maxMoves = 3;
-
   for (let attempt = 0; attempt < 30; attempt++) {
     const rng = createRng(hash32(`slice-v3-${dayIndex}-${attempt}`));
     const targetWords: [string, string, string, string] =
@@ -98,7 +94,7 @@ export function getDailySlicePuzzle(dayIndex: number): SlicePuzzle {
     const q2 = quads.splice(Math.floor(rng() * quads.length), 1)[0];
 
     const solveTurns1 = 1 + Math.floor(rng() * 2); // 1 or 2 CW turns
-    const solveTurns2 = 1; // 1 CW turn -> total 2 or 3 CW turns
+    const solveTurns2 = 1; // 1 CW turn
 
     const scramble1 = (4 - solveTurns1) % 4;
     const scramble2 = (4 - solveTurns2) % 4;
@@ -110,15 +106,14 @@ export function getDailySlicePuzzle(dayIndex: number): SlicePuzzle {
       return {
         initial: board,
         targetWords,
-        maxMoves,
+        parMoves: solveTurns1 + solveTurns2,
       };
     }
   }
 
-  // Fallback guaranteed un-solved board (solvable in 2 moves: q0 once, q3 once)
   const fallbackWords: [string, string, string, string] = ['STAR', 'MOON', 'WIND', 'FIRE'];
   let fallback = fallbackWords.join('').split('');
   for (let t = 0; t < 3; t++) fallback = rotateGridQuadrant(fallback, 0);
   for (let t = 0; t < 3; t++) fallback = rotateGridQuadrant(fallback, 3);
-  return { initial: fallback, targetWords: fallbackWords, maxMoves };
+  return { initial: fallback, targetWords: fallbackWords, parMoves: 2 };
 }

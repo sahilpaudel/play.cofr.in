@@ -16,6 +16,9 @@
       content="daily word game, word ladder game, chain puzzle, fuse word mashup, daily brain games, play.cofr.in, cofr.in"
     />
     <meta name="robots" content="index, follow" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <link id="canonicalLink" rel="canonical" href="https://play.cofr.in/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Daily Arcade · play.cofr.in" />
@@ -26,6 +29,17 @@
       content="Five daily puzzles every day. Jump in, beat your streak, and share your score."
     />
     <meta id="ogUrl" property="og:url" content="https://play.cofr.in/" />
+    <meta property="og:image" content="https://play.cofr.in/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta id="twTitle" name="twitter:title" content="Daily Arcade — Daily Brain Games | play.cofr.in" />
+    <meta
+      id="twDesc"
+      name="twitter:description"
+      content="Five daily puzzles every day. Jump in, beat your streak, and share your score."
+    />
+    <meta name="twitter:image" content="https://play.cofr.in/og-image.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -35,13 +49,46 @@
     <script type="application/ld+json" id="jsonLd">
       {
         "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "Daily Arcade",
-        "url": "https://play.cofr.in/",
-        "applicationCategory": "GameApplication",
-        "operatingSystem": "Any",
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "publisher": { "@type": "Organization", "name": "Daily Arcade", "url": "https://play.cofr.in/" }
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Daily Arcade",
+            "url": "https://play.cofr.in/",
+            "applicationCategory": "GameApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Requires JavaScript",
+            "featureList": [
+              "CHAIN daily word ladder",
+              "FUSE overlapping word mashup",
+              "SLICE 4x4 quadrant word grid",
+              "ECHO mystery concept clues",
+              "PULSE rhythm timing challenge"
+            ],
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "publisher": { "@type": "Organization", "name": "Daily Arcade", "url": "https://play.cofr.in/" }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "When do Daily Arcade puzzles reset?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "All five daily games—CHAIN, FUSE, SLICE, ECHO, and PULSE—reset automatically every day at 12:00 AM local time."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I need an account to play on play.cofr.in?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No sign-ups or accounts are required. Your daily progress, streaks, and score averages are saved locally in your browser."
+                }
+              }
+            ]
+          }
+        ]
       }
     </script>
     <script>

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { playFeedback } from '../../lib/feedback';
 import { getDailyFusePuzzle } from './engine';
 import type { FuseSavedState, MessageTone } from '../../types/arcade';
 
@@ -59,11 +60,13 @@ export function FuseGame({
     setAttempts(nextAttempts);
 
     if (val === puzzle.merged) {
+      playFeedback('win');
       setSolved(true);
-      const summary = `${nextAttempts} ${nextAttempts === 1 ? 'try' : 'tries'}`;
+      const summary = `${nextAttempts} ${nextAttempts === 1 ? 'Try' : 'Tries'}`;
       onSolve(summary, puzzle.merged, nextAttempts);
       setMessage(`Fused! ${puzzle.a} + ${puzzle.b} → ${puzzle.merged}`, 'good');
     } else {
+      playFeedback('error');
       onSaveProgress({ solved: false, attempts: nextAttempts });
       setShakeSlots(false);
       window.requestAnimationFrame(() => setShakeSlots(true));

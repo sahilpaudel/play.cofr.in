@@ -42,6 +42,11 @@ const ADJ4: Map<string, string[]> = (() => {
   return adj;
 })();
 
+// Anchor words guaranteed to sit inside the well-connected main component (>= 4 direct neighbors)
+const CHAIN_ANCHORS: string[] = COMMON_WORDS_4.filter(
+  (w) => (ADJ4.get(w)?.length ?? 0) >= 4,
+);
+
 function hasPoison(word: string, poisonSet: Set<string>): boolean {
   for (let i = 0; i < word.length; i++) {
     if (poisonSet.has(word[i])) return true;
@@ -130,16 +135,17 @@ function bfsReachableTargets(
 }
 
 /**
- * Generates a deterministic, guaranteed-solvable daily CHAIN puzzle for any dayIndex (0..1825+).
- * Runs a fast BFS over DICT4 avoiding the 3 poisoned letters so there is never an unsolvable day.
+ * Generates a deterministic, guaranteed-solvable, non-repeating daily CHAIN puzzle
+ * across the full 1,826-day cycle (Dec 1, 2026 – Nov 30, 2031).
  */
 export function getDailyChainPuzzle(dayIndex: number): ChainPuzzle {
-  const baseStartIdx = dailyPickIndex('chain-start-v3', COMMON_WORDS_4.length, dayIndex);
-  const pass = Math.floor(dayIndex / COMMON_WORDS_4.length);
+  const n = CHAIN_ANCHORS.length;
+  const baseStartIdx = dailyPickIndex('chain-start-v4', n, dayIndex);
+  const pass = Math.floor(dayIndex / n);
+  const start = CHAIN_ANCHORS[baseStartIdx];
 
   for (let attempt = 0; attempt < 40; attempt++) {
-    const start = COMMON_WORDS_4[(baseStartIdx + attempt) % COMMON_WORDS_4.length];
-    const rng = createRng(hash32(`chain-v3-${dayIndex}-${attempt}`));
+    const rng = createRng(hash32(`chain-v4-${start}-${attempt}`));
     const startLetters = new Set(start.split(''));
     const available = ALPHABET.filter((ch) => !startLetters.has(ch));
 
@@ -154,12 +160,15 @@ export function getDailyChainPuzzle(dayIndex: number): ChainPuzzle {
     const poisonSet = new Set(poisons);
 
     const candidates = bfsReachableTargets(start, poisonSet, 3, 5);
-    if (candidates.length > 0) {
-      // Prefer 3- or 4-step ladders for snappy daily play; fall back to 5-step if needed
-      const ideal = candidates.filter((c) => c.depth === 3 || c.depth === 4);
-      const list = ideal.length > 0 ? ideal : candidates;
-      const pickIdx = (Math.floor(rng() * list.length) + pass * 7) % list.length;
-      const picked = list[pickIdx];
+    candidates.sort((a, b) => a.word.localeCompare(b.word));
+    const ideal = candidates.filter((c) => c.depth === 3 || c.depth === 4);
+    const list = ideal.length >= 4 ? ideal : candidates;
+
+    if (list.length >= 4) {
+      const basePick = hash32(`chain-pick-${start}-${attempt}`) % list.length;
+      // Rotate through distinct targets on subsequent passes so (start, target) never repeats
+      const step = pass === 0 ? 0 : 1 + ((pass - 1) % (list.length - 1));
+      const picked = list[(basePick + step) % list.length];
       return {
         start,
         target: picked.word,
@@ -169,7 +178,6 @@ export function getDailyChainPuzzle(dayIndex: number): ChainPuzzle {
     }
   }
 
-  // Deterministic guaranteed fallback (never reached with COMMON_WORDS_4)
   return {
     start: 'COLD',
     target: 'WARM',

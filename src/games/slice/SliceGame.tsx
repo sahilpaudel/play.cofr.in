@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { playFeedback } from '../../lib/feedback';
 import {
   getDailySlicePuzzle,
   getSliceRowWord,
@@ -13,7 +14,7 @@ interface SliceGameProps {
   dayIndex: number;
   saved?: SliceSavedState;
   onSaveProgress: (next: SliceSavedState) => void;
-  onSolve: (summary: string, detailLine: string, moves: number) => void;
+  onSolve: (summary: string, detailLine: string, moves: number, board: string[]) => void;
   onOpenShare: () => void;
   setMessage: (text: string, tone?: MessageTone) => void;
 }
@@ -34,6 +35,11 @@ function getCellQuadrant(index: number): QuadrantId {
   return 3;
 }
 
+function sameLetterMultiset(a: readonly string[], b: readonly string[]): boolean {
+  if (a.length !== b.length) return false;
+  return a.slice().sort().join('') === b.slice().sort().join('');
+}
+
 export function SliceGame({
   dayIndex,
   saved,
@@ -45,28 +51,40 @@ export function SliceGame({
   const puzzle = useMemo(() => getDailySlicePuzzle(dayIndex), [dayIndex]);
 
   const [solved, setSolved] = useState<boolean>(Boolean(saved?.solved));
-  const [board, setBoard] = useState<string[]>(() =>
-    saved?.solved ? puzzle.targetWords.join('').split('') : puzzle.initial.slice(),
-  );
-  const [moves, setMoves] = useState<number>(saved?.solved ? saved.moves || 1 : 0);
+  const [board, setBoard] = useState<string[]>(() => {
+    if (saved?.board && sameLetterMultiset(saved.board, puzzle.initial)) {
+      return saved.board.slice();
+    }
+    if (saved?.solved) {
+      return puzzle.targetWords.join('').split('');
+    }
+    return puzzle.initial.slice();
+  });
+  const [moves, setMoves] = useState<number>(() => {
+    if (saved?.solved) return saved.moves || 1;
+    if (saved?.board && sameLetterMultiset(saved.board, puzzle.initial)) {
+      return saved.moves || 0;
+    }
+    return 0;
+  });
   const [history, setHistory] = useState<string[][]>([]);
 
   useEffect(() => {
     if (saved?.solved) {
       const m = saved.moves || 1;
       setMessage(
-        `Aligned in ${m} ${m === 1 ? 'move' : 'moves'}! (${puzzle.targetWords.join(' · ')})`,
+        `Aligned in ${m} ${m === 1 ? 'rotation' : 'rotations'}! (${puzzle.targetWords.join(' · ')})`,
         'good',
       );
     } else {
-      setMessage('Green rows are valid 4-letter words. Tap a quadrant or button to rotate.');
+      setMessage('Green rows are valid 4-letter words. Tap any quadrant or button to rotate.');
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [puzzle.targetWords]);
 
   const rotateQuad = useCallback(
     (quad: QuadrantId) => {
-      if (solved || moves >= puzzle.maxMoves) return;
+      if (solved) return;
 
       const nextBoard = rotateGridQuadrant(board, quad);
       const nextMoves = moves + 1;
@@ -76,52 +94,54 @@ export function SliceGame({
       setMoves(nextMoves);
 
       if (isSliceSolved(nextBoard, puzzle.targetWords)) {
+        playFeedback('win');
         setSolved(true);
         const words = [0, 1, 2, 3].map((r) => getSliceRowWord(nextBoard, r)).join(' · ');
-        const summary = `${nextMoves}/${puzzle.maxMoves} moves`;
-        onSolve(summary, puzzle.targetWords.join(' · '), nextMoves);
+        const summary = `${nextMoves} ${nextMoves === 1 ? 'Rotation' : 'Rotations'}`;
+        onSolve(summary, words, nextMoves, nextBoard);
         setMessage(
-          `Aligned in ${nextMoves} ${nextMoves === 1 ? 'move' : 'moves'}! (${words})`,
+          `Solved in ${nextMoves} ${nextMoves === 1 ? 'rotation' : 'rotations'}! (${words})`,
           'good',
         );
       } else {
-        onSaveProgress({ solved: false, moves: nextMoves });
-        if (nextMoves >= puzzle.maxMoves) {
-          setMessage('Out of moves for this attempt — tap Undo or Reset to try again.', 'bad');
-        } else {
-          setMessage(`Move ${nextMoves}/${puzzle.maxMoves} used. Keep aligning rows.`);
-        }
+        playFeedback('tap');
+        onSaveProgress({ solved: false, moves: nextMoves, board: nextBoard });
+        setMessage(
+          `Rotation ${nextMoves} — keep aligning rows.`,
+        );
       }
     },
-    [solved, moves, puzzle.maxMoves, puzzle.targetWords, board, onSolve, onSaveProgress, setMessage],
+    [solved, moves, puzzle.targetWords, board, onSolve, onSaveProgress, setMessage],
   );
 
   const handleUndo = useCallback(() => {
     if (solved || history.length === 0) return;
     const prevBoard = history[history.length - 1];
+    const nextMoves = Math.max(0, moves - 1);
     setHistory((prev) => prev.slice(0, -1));
     setBoard(prevBoard);
-    setMoves((m) => Math.max(0, m - 1));
-    setMessage('Move undone.');
-  }, [solved, history, setMessage]);
+    setMoves(nextMoves);
+    onSaveProgress({ solved: false, moves: nextMoves, board: prevBoard });
+    setMessage('Rotation undone.');
+  }, [solved, history, moves, onSaveProgress, setMessage]);
 
   const handleReset = useCallback(() => {
     if (solved) return;
     setBoard(puzzle.initial.slice());
     setMoves(0);
     setHistory([]);
+    onSaveProgress({ solved: false, moves: 0, board: puzzle.initial.slice() });
     setMessage('Board reset.');
-  }, [solved, puzzle.initial, setMessage]);
+  }, [solved, puzzle.initial, onSaveProgress, setMessage]);
 
-  const movesLeft = Math.max(0, puzzle.maxMoves - moves);
-  const canRotate = !solved && moves < puzzle.maxMoves;
+  const canRotate = !solved;
 
   return (
     <>
       <div className="playarea">
         <div className="prompt">
-          Rotate 2×2 quadrants clockwise to form 4 valid 4-letter rows. Moves left:{' '}
-          <strong className="tabular">{movesLeft}</strong> / {puzzle.maxMoves}
+          Rotate 2×2 quadrants clockwise to form 4 valid 4-letter rows. Rotations:{' '}
+          <strong className="tabular">{moves}</strong>
         </div>
 
         <div className="slice-wrap">

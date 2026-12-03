@@ -24,6 +24,40 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         about: resolve(__dirname, 'about.html'),
+        chain: resolve(__dirname, 'chain.html'),
+        fuse: resolve(__dirname, 'fuse.html'),
+        slice: resolve(__dirname, 'slice.html'),
+        echo: resolve(__dirname, 'echo.html'),
+        pulse: resolve(__dirname, 'pulse.html'),
+      },
+      output: {
+        manualChunks(id) {
+          if (
+            id.includes('/node_modules/react/') ||
+            id.includes('/node_modules/react-dom/') ||
+            id.includes('/node_modules/scheduler/')
+          ) {
+            return 'react-vendor';
+          }
+          if (id.includes('/src/data/dict4')) {
+            return 'dict4';
+          }
+          if (id.includes('/src/data/echo/')) {
+            if (
+              id.includes('curated') ||
+              id.includes('elements') ||
+              id.includes('countries') ||
+              id.includes('natureAndWorld') ||
+              id.includes('citiesAndStates') ||
+              id.includes('worldCitiesPack2') ||
+              id.includes('worldPlacesPack3') ||
+              id.includes('worldWondersAndDaily')
+            ) {
+              return 'echo-data-a';
+            }
+            return 'echo-data-b';
+          }
+        },
       },
     },
   },

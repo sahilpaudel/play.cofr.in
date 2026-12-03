@@ -99,10 +99,10 @@ export const NATURE_WORLD_ECHO_PUZZLES: EchoPuzzle[] = NATURE_WORLD_RAW.filter((
   answer,
   aliases,
   clues: [
-    { text: c1, cost: 100 },
-    { text: c2, cost: 90 },
-    { text: c3, cost: 80 },
-    { text: c4, cost: 70 },
-    { text: c5, cost: 60 },
+    { text: c1, cost: 0 },
+    { text: c2, cost: 100 },
+    { text: c3, cost: 100 },
+    { text: c4, cost: 100 },
+    { text: c5, cost: 100 },
   ],
 }));

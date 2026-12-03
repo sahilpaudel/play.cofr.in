@@ -13,7 +13,7 @@
 | :----: | :-------- | :------------------------------------------------ | :----------------------------------------------------------- |
 | **01** | **CHAIN** | [`?game=chain`](https://play.cofr.in/?game=chain) | Morph one letter per step from the start word to the target word while avoiding today’s three poisoned letters. |
 | **02** | **FUSE**  | [`?game=fuse`](https://play.cofr.in/?game=fuse)   | Combine two clue words into a single mashup where the end of Word A overlaps with the start of Word B. |
-| **03** | **SLICE** | [`?game=slice`](https://play.cofr.in/?game=slice) | Rotate two scrambled `2×2` quadrants clockwise in 3 moves or fewer to align four 4-letter rows. |
+| **03** | **SLICE** | [`?game=slice`](https://play.cofr.in/?game=slice) | Rotate `2×2` quadrants clockwise to align four 4-letter rows and log your rotation milestone. |
 | **04** | **ECHO**  | [`?game=echo`](https://play.cofr.in/?game=echo)   | Start with **500 points** and unlock extra clues only when needed to name today’s mystery concept. |
 | **05** | **PULSE** | [`?game=pulse`](https://play.cofr.in/?game=pulse) | Tap or press `Space` when the pulsing ring hits the target circle across five rounds, including two blind rounds. |
 

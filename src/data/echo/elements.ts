@@ -134,11 +134,11 @@ export const ELEMENT_ECHO_PUZZLES: EchoPuzzle[] = ELEMENTS_RAW.map(
       answer: name,
       aliases,
       clues: [
-        { text: `Chemical element with atomic number ${num} in the periodic table.`, cost: 100 },
-        { text: `Classified chemically as a ${category} (${state}).`, cost: 90 },
-        { text: `Notable trait: ${fact}.`, cost: 80 },
-        { text: `Its international chemical symbol is "${sym}".`, cost: 70 },
-        { text: `A ${name.length}-letter periodic element starting with "${name[0]}".`, cost: 60 },
+        { text: `Chemical element with atomic number ${num} in the periodic table.`, cost: 0 },
+        { text: `Classified chemically as a ${category} (${state}).`, cost: 100 },
+        { text: `Notable trait: ${fact}.`, cost: 100 },
+        { text: `Its international chemical symbol is "${sym}".`, cost: 100 },
+        { text: `A ${name.length}-letter periodic element starting with "${name[0]}".`, cost: 100 },
       ],
     };
   },

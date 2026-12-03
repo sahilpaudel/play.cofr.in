@@ -29,8 +29,8 @@ export function HowToPlay({ onNavigateAbout }: HowToPlayProps) {
           starts Word B.
         </li>
         <li>
-          <strong>SLICE:</strong> Rotate two scrambled 2×2 quadrants clockwise in 3 moves or fewer
-          to form four 4-letter rows.
+          <strong>SLICE:</strong> Rotate 2×2 quadrants clockwise to align four 4-letter rows—your
+          total rotations are tracked as your score milestone.
         </li>
         <li>
           <strong>ECHO:</strong> Start with 500 points and unlock extra clues only when you need

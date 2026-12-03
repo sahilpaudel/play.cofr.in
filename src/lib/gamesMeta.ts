@@ -20,7 +20,7 @@ export const GAMES: GameMeta[] = [
   {
     id: 'slice',
     name: 'SLICE',
-    desc: 'Rotate 2×2 quadrants clockwise in 3 moves or fewer to form four 4-letter rows.',
+    desc: 'Rotate 2×2 quadrants clockwise to form four 4-letter rows and track your rotation count.',
     seoTitle: 'SLICE — Daily Grid Rotation Puzzle | play.cofr.in',
     seoDesc: 'Play today’s SLICE 4×4 word grid rotation puzzle on play.cofr.in.',
   },

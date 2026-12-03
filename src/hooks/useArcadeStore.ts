@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { ArcadeStore, DayGamesRecord, GameId } from '../types/arcade';
 import {
   buildScorecardText,
+  computeArcadeSummary,
   computeCurrentStreak,
   ensureDayRecord,
   getSolvedTodayCount,
@@ -125,9 +126,15 @@ export function useArcadeStore(dateKey: string, now: Date) {
     [store, dateKey, now],
   );
 
+  const summary = useMemo(
+    () => computeArcadeSummary(store, dateKey, now),
+    [store, dateKey, now],
+  );
+
   return {
     store,
     stats,
+    summary,
     scorecardText,
     getGameSaved,
     updateGameProgress,

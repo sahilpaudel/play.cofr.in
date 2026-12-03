@@ -25,6 +25,7 @@ export interface FuseSavedState extends GameProgressBase {
 
 export interface SliceSavedState extends GameProgressBase {
   moves?: number;
+  board?: string[];
 }
 
 export interface EchoSavedState extends GameProgressBase {

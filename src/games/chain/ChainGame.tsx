@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { isValid4Word } from '../../data/dict4';
-import { diffLetterCount, getDailyChainPuzzle } from './engine';
+import { playFeedback } from '../../lib/feedback';
+import { diffLetterCount, findChainPath, getDailyChainPuzzle } from './engine';
 import type { ChainSavedState, MessageTone } from '../../types/arcade';
 
 interface ChainGameProps {
@@ -45,7 +46,10 @@ export function ChainGame({
   useEffect(() => {
     if (saved?.solved) {
       const steps = Math.max(1, initialChain.length - 1);
-      setMessage(`Completed in ${steps} steps (${initialChain.join(' → ')}).`, 'good');
+      setMessage(
+        `Completed in ${steps} ${steps === 1 ? 'step' : 'steps'} (${initialChain.join(' → ')}).`,
+        'good',
+      );
     } else {
       setMessage(`Morph ${puzzle.start} → ${puzzle.target} changing 1 letter per step.`);
     }
@@ -59,6 +63,7 @@ export function ChainGame({
   }, [chain.length, draft]);
 
   const triggerShake = useCallback(() => {
+    playFeedback('error');
     setShakeDraft(false);
     window.requestAnimationFrame(() => setShakeDraft(true));
   }, []);
@@ -105,13 +110,15 @@ export function ChainGame({
     setDraft('');
 
     if (candidate === puzzle.target) {
+      playFeedback('win');
       setSolved(true);
       const steps = nextChain.length - 1;
-      const summary = `${steps} steps`;
+      const summary = `${steps} ${steps === 1 ? 'Step' : 'Steps'}`;
       const detail = nextChain.join(' → ');
       onSolve(summary, detail, nextChain);
-      setMessage(`Solved in ${steps} steps! (${detail})`, 'good');
+      setMessage(`Solved in ${steps} ${steps === 1 ? 'step' : 'steps'}! (${detail})`, 'good');
     } else {
+      playFeedback('good');
       onSaveProgress({
         chain: nextChain,
         solved: false,
@@ -129,6 +136,7 @@ export function ChainGame({
         return;
       }
       if (draft.length < 4) {
+        playFeedback('tap');
         setDraft((prev) => prev + letter);
         setMessage('');
       }
@@ -185,6 +193,11 @@ export function ChainGame({
   }, [modalOpen, solved, handleKeyPress, handleBackspace, submitStep]);
 
   const currentWord = chain[chain.length - 1];
+  const optimalPath = useMemo(
+    () => (solved ? findChainPath(puzzle.start, puzzle.target, poisonSet) : null),
+    [solved, puzzle.start, puzzle.target, poisonSet],
+  );
+  const matchedPar = solved && chain.length - 1 <= puzzle.par;
 
   return (
     <>
@@ -221,7 +234,15 @@ export function ChainGame({
             );
           })}
 
-          {!solved ? (
+          {solved && optimalPath ? (
+          <div className={`optimal-pill${matchedPar ? ' matched' : ''}`}>
+            {matchedPar
+              ? `★ Matched shortest path (${puzzle.par} steps)!`
+              : `Shortest possible (${optimalPath.length - 1} steps): ${optimalPath.join(' → ')}`}
+          </div>
+        ) : null}
+
+        {!solved ? (
             <>
               <div className="chain-arrow">NEXT STEP (FROM {currentWord})</div>
               <div
@@ -240,6 +261,14 @@ export function ChainGame({
             </>
           ) : null}
         </div>
+
+        {solved && optimalPath ? (
+          <div className={`optimal-pill${matchedPar ? ' matched' : ''}`}>
+            {matchedPar
+              ? `★ Matched shortest path (${puzzle.par} steps)!`
+              : `Shortest possible (${optimalPath.length - 1} steps): ${optimalPath.join(' → ')}`}
+          </div>
+        ) : null}
 
         {!solved ? (
           <div className="kb" role="group" aria-label="On-screen keyboard">

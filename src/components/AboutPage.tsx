@@ -18,7 +18,7 @@ const FULL_RULES = [
   {
     badge: '03 / 05',
     title: 'SLICE',
-    body: 'Rotate 2×2 quadrants clockwise in 3 moves or fewer until all four rows form valid 4-letter words.',
+    body: 'Rotate 2×2 quadrants clockwise until all four rows form valid 4-letter words. There is no move cap—every rotation is counted so you can aim for your lowest rotation milestone.',
   },
   {
     badge: '04 / 05',
@@ -37,7 +37,8 @@ export function AboutPage({ onPlayGame }: AboutPageProps) {
     <main className="about-card">
       <h1>About &amp; How to Play</h1>
       <p className="about-lead">
-        Five quick daily challenges that reset every day at 12:00 AM local time.
+        Five quick daily challenges starting from Game #1 (Dec 1, 2026), resetting every day at
+        12:00 AM local time.
       </p>
 
       {FULL_RULES.map((rule, idx) => (

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { playFeedback } from '../../lib/feedback';
 import { computeEchoPoints, getDailyEchoPuzzle, isEchoGuessCorrect } from './engine';
 import type { EchoSavedState, MessageTone } from '../../types/arcade';
 
@@ -58,12 +59,14 @@ export function EchoGame({
       }
 
       if (isEchoGuessCorrect(trimmed, puzzle)) {
+        playFeedback('win');
         const finalPts = computeEchoPoints(puzzle, revealed);
         setSolved(true);
         setGuess('');
-        onSolve(`${finalPts} pts`, puzzle.answer, revealed, finalPts);
+        onSolve(`${finalPts} Pts`, puzzle.answer, revealed, finalPts);
         setMessage(`Correct! Today’s answer is ${puzzle.answer} (+${finalPts} pts).`, 'good');
       } else {
+        playFeedback('error');
         setGuess('');
         setShakeForm(false);
         window.requestAnimationFrame(() => setShakeForm(true));
@@ -110,7 +113,9 @@ export function EchoGame({
               <span>
                 <strong>Clue {idx + 1}:</strong> {clue.text}
               </span>
-              <span className="cost tabular">-{clue.cost} pts</span>
+              <span className="cost tabular">
+                {clue.cost === 0 ? 'Free' : `-${clue.cost} pts`}
+              </span>
             </div>
           ))}
         </div>

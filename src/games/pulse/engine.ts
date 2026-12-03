@@ -45,3 +45,17 @@ export function computeAverageAccuracy(scores: readonly number[]): number {
   const sum = scores.reduce((a, b) => a + b, 0);
   return Math.round((sum / scores.length) * 10) / 10;
 }
+
+export type PulseTapTiming = 'PERFECT!' | 'GREAT!' | 'EARLY' | 'LATE';
+
+export function classifyPulseTap(
+  scale: number,
+  isContracting: boolean,
+  accuracy: number,
+): PulseTapTiming {
+  if (accuracy >= 95) return 'PERFECT!';
+  if (accuracy >= 82) return 'GREAT!';
+  if (isContracting && scale > PULSE_TARGET_SCALE) return 'EARLY';
+  if (!isContracting && scale < PULSE_TARGET_SCALE) return 'EARLY';
+  return 'LATE';
+}

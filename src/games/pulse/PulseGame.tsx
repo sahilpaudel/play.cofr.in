@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { playFeedback } from '../../lib/feedback';
 import {
+  classifyPulseTap,
   computeAverageAccuracy,
   computePulseAccuracy,
   getDailyPulseConfig,
   getPulseFrameState,
+  type PulseTapTiming,
 } from './engine';
 import type { MessageTone, PulseSavedState } from '../../types/arcade';
 
@@ -14,6 +17,12 @@ interface PulseGameProps {
   onSolve: (summary: string, detailLine: string, scores: number[]) => void;
   onOpenShare: () => void;
   setMessage: (text: string, tone?: MessageTone) => void;
+}
+
+interface TapFeedback {
+  scale: number;
+  label: PulseTapTiming;
+  acc: number;
 }
 
 export function PulseGame({
@@ -30,7 +39,7 @@ export function PulseGame({
   const [scores, setScores] = useState<number[]>(() =>
     saved?.solved && Array.isArray(saved.scores) ? saved.scores.slice() : [],
   );
-  const [lastLockScale, setLastLockScale] = useState<number | null>(null);
+  const [tapFeedback, setTapFeedback] = useState<TapFeedback | null>(null);
 
   const ringRef = useRef<HTMLDivElement | null>(null);
   const startTimeRef = useRef<number>(0);
@@ -49,14 +58,12 @@ export function PulseGame({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dateKey]);
 
-  // Clear ghost lock marker briefly after each tap
   useEffect(() => {
-    if (lastLockScale === null) return;
-    const t = window.setTimeout(() => setLastLockScale(null), 420);
+    if (!tapFeedback) return;
+    const t = window.setTimeout(() => setTapFeedback(null), 650);
     return () => window.clearTimeout(t);
-  }, [lastLockScale]);
+  }, [tapFeedback]);
 
-  // Smooth rAF pulse loop per active round
   useEffect(() => {
     if (solved) {
       if (ringRef.current) {
@@ -99,23 +106,26 @@ export function PulseGame({
   const handleTap = useCallback(() => {
     if (solved) return;
     const elapsed = performance.now() - startTimeRef.current;
-    const { scale } = getPulseFrameState(elapsed, currentRound.durationMs);
+    const { scale, isContracting } = getPulseFrameState(elapsed, currentRound.durationMs);
     const acc = computePulseAccuracy(scale);
+    const label = classifyPulseTap(scale, isContracting, acc);
     const nextScores = [...scores, acc];
 
-    setLastLockScale(scale);
+    setTapFeedback({ scale, label, acc });
     setScores(nextScores);
 
     if (nextScores.length >= rounds.length) {
+      playFeedback('win');
       setSolved(true);
       const finalAvg = computeAverageAccuracy(nextScores);
       const detail = nextScores.map((s) => `${s}%`).join(' · ');
-      onSolve(`${finalAvg}% avg`, detail, nextScores);
+      onSolve(`${finalAvg}% Avg`, detail, nextScores);
       setMessage(`All 5 rounds complete! Average accuracy: ${finalAvg}%`, 'good');
     } else {
+      playFeedback(acc >= 80 ? 'good' : 'tap');
       setMessage(
-        `Round ${nextScores.length} locked: ${acc}% accuracy.`,
-        acc >= 75 ? 'good' : '',
+        `Round ${nextScores.length} (${label}): ${acc}% accuracy.`,
+        acc >= 82 ? 'good' : '',
       );
     }
   }, [solved, currentRound.durationMs, scores, rounds.length, onSolve, setMessage]);
@@ -123,12 +133,11 @@ export function PulseGame({
   const handleRestart = useCallback(() => {
     if (solved) return;
     setScores([]);
-    setLastLockScale(null);
+    setTapFeedback(null);
     startTimeRef.current = performance.now();
     setMessage('Restarted from Round 1.');
   }, [solved, setMessage]);
 
-  // Global Spacebar lock (guarded against key repeat, open modals, and focused non-arena buttons)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (modalOpen || solved || e.code !== 'Space' || e.repeat) return;
@@ -175,14 +184,23 @@ export function PulseGame({
           }}
         >
           <div className="pulse-target" />
-          {lastLockScale !== null ? (
+          {tapFeedback ? (
             <div
               className="pulse-ghost"
-              style={{ transform: `scale(${lastLockScale.toFixed(3)})` }}
+              style={{ transform: `scale(${tapFeedback.scale.toFixed(3)})` }}
             />
           ) : null}
           <div className="pulse-ring" ref={ringRef} />
           <div className="pulse-center">
+            {tapFeedback ? (
+              <span
+                className={`pulse-flash tabular${
+                  tapFeedback.acc >= 82 ? ' good' : tapFeedback.acc >= 65 ? ' warn' : ' bad'
+                }`}
+              >
+                {tapFeedback.label} {tapFeedback.acc}%
+              </span>
+            ) : null}
             <strong className="tabular">{solved ? `${avg}%` : `R${currentRound.round}/5`}</strong>
             <small>
               {solved ? 'Completed' : currentRound.blind ? 'BLIND BEAT' : 'Tap on target'}

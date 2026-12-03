@@ -3,12 +3,14 @@ import {
   formatLocalDateKey,
   getCountdownToMidnight,
   getDayIndexForDate,
+  getGameDayNumber,
 } from '../lib/date';
 
 export interface DailyClockState {
   now: Date;
   dateKey: string;
   dayIndex: number;
+  dayNumber: number;
   countdown: string;
 }
 
@@ -18,13 +20,14 @@ function readClockState(): DailyClockState {
     now,
     dateKey: formatLocalDateKey(now),
     dayIndex: getDayIndexForDate(now),
+    dayNumber: getGameDayNumber(now),
     countdown: getCountdownToMidnight(now),
   };
 }
 
 /**
  * Provides live 1-second countdown to local midnight and automatically
- * rolls over dateKey & dayIndex when 12:00 AM passes without requiring a refresh.
+ * rolls over dateKey, dayIndex, and dayNumber when 12:00 AM passes.
  */
 export function useDailyClock(): DailyClockState {
   const [clock, setClock] = useState<DailyClockState>(() => readClockState());

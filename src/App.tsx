@@ -1,25 +1,42 @@
-import { useCallback, useEffect, useState } from 'react';
-import { AboutPage } from './components/AboutPage';
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
+import { DailySummaryModal } from './components/DailySummaryModal';
 import { GameNav } from './components/GameNav';
 import { Header } from './components/Header';
 import { HowToPlay } from './components/HowToPlay';
 import { ShareModal } from './components/ShareModal';
 import { StatsBar } from './components/StatsBar';
-import { ChainGame } from './games/chain/ChainGame';
-import { EchoGame } from './games/echo/EchoGame';
-import { FuseGame } from './games/fuse/FuseGame';
-import { PulseGame } from './games/pulse/PulseGame';
-import { SliceGame } from './games/slice/SliceGame';
 import { useArcadeStore } from './hooks/useArcadeStore';
 import { useDailyClock } from './hooks/useDailyClock';
+import { useSoundPreference } from './hooks/useSoundPreference';
 import { useTheme } from './hooks/useTheme';
 import { trackGameMetric } from './lib/analytics';
+import { playFeedback } from './lib/feedback';
 import { GAMES, getGameIndexFromSearch } from './lib/gamesMeta';
 import { syncSeoForAbout, syncSeoForGame } from './lib/seo';
 import type { MessageTone, StatusMessage } from './types/arcade';
 
+const AboutPage = lazy(() =>
+  import('./components/AboutPage').then((m) => ({ default: m.AboutPage })),
+);
+const ChainGame = lazy(() =>
+  import('./games/chain/ChainGame').then((m) => ({ default: m.ChainGame })),
+);
+const FuseGame = lazy(() =>
+  import('./games/fuse/FuseGame').then((m) => ({ default: m.FuseGame })),
+);
+const SliceGame = lazy(() =>
+  import('./games/slice/SliceGame').then((m) => ({ default: m.SliceGame })),
+);
+const EchoGame = lazy(() =>
+  import('./games/echo/EchoGame').then((m) => ({ default: m.EchoGame })),
+);
+const PulseGame = lazy(() =>
+  import('./games/pulse/PulseGame').then((m) => ({ default: m.PulseGame })),
+);
+
 interface AppProps {
   initialPage?: 'arcade' | 'about';
+  initialGameIdx?: number;
 }
 
 function detectPageFromLocation(fallback: 'arcade' | 'about'): 'arcade' | 'about' {
@@ -29,22 +46,57 @@ function detectPageFromLocation(fallback: 'arcade' | 'about'): 'arcade' | 'about
   return fallback;
 }
 
-export function App({ initialPage = 'arcade' }: AppProps) {
+function detectGameIndexFromLocation(fallbackIdx?: number): number {
+  if (typeof window === 'undefined') return fallbackIdx ?? 0;
+  const path = window.location.pathname.toLowerCase().replace(/\.html$/, '').replace(/^\//, '');
+  const pathIdx = GAMES.findIndex((g) => g.id === path);
+  if (pathIdx >= 0) return pathIdx;
+  const searchIdx = getGameIndexFromSearch(window.location.search);
+  if (window.location.search.includes('game=')) return searchIdx;
+  return fallbackIdx ?? 0;
+}
+
+export function App({ initialPage = 'arcade', initialGameIdx }: AppProps) {
   const { theme, toggleTheme } = useTheme();
-  const { now, dateKey, dayIndex, countdown } = useDailyClock();
-  const { stats, scorecardText, getGameSaved, updateGameProgress, markSolved } = useArcadeStore(
-    dateKey,
-    now,
-  );
+  const { soundEnabled, toggleSound } = useSoundPreference();
+  const { now, dateKey, dayIndex, dayNumber, countdown } = useDailyClock();
+  const { stats, summary, scorecardText, getGameSaved, updateGameProgress, markSolved } =
+    useArcadeStore(dateKey, now);
 
   const [page, setPage] = useState<'arcade' | 'about'>(() =>
     detectPageFromLocation(initialPage),
   );
   const [activeGameIdx, setActiveGameIdx] = useState<number>(() =>
-    getGameIndexFromSearch(typeof window !== 'undefined' ? window.location.search : ''),
+    detectGameIndexFromLocation(initialGameIdx),
   );
   const [message, setMessageState] = useState<StatusMessage>({ text: '', tone: '' });
   const [shareOpen, setShareOpen] = useState(false);
+  const [summaryOpen, setSummaryOpen] = useState(false);
+  const prevSolvedRef = useRef<{ dateKey: string; count: number }>({
+    dateKey,
+    count: stats.solvedToday,
+  });
+
+  // Automatically open summary popup when all 5 games for today are completed
+  useEffect(() => {
+    const prev = prevSolvedRef.current;
+    if (prev.dateKey !== dateKey) {
+      prevSolvedRef.current = { dateKey, count: stats.solvedToday };
+      return;
+    }
+    if (prev.count < 5 && stats.solvedToday === 5) {
+      prevSolvedRef.current = { dateKey, count: stats.solvedToday };
+      const timer = window.setTimeout(() => {
+        playFeedback('sweep');
+        setShareOpen(false);
+        setSummaryOpen(true);
+      }, 420);
+      return () => window.clearTimeout(timer);
+    }
+    prevSolvedRef.current = { dateKey, count: stats.solvedToday };
+  }, [dateKey, stats.solvedToday]);
+
+  const anyModalOpen = shareOpen || summaryOpen;
 
   const setMessage = useCallback((text: string, tone: MessageTone = '') => {
     setMessageState({ text: text || '', tone });
@@ -58,7 +110,7 @@ export function App({ initialPage = 'arcade' }: AppProps) {
         setPage('about');
       } else {
         setPage('arcade');
-        setActiveGameIdx(getGameIndexFromSearch(window.location.search));
+        setActiveGameIdx(detectGameIndexFromLocation(0));
       }
     };
     window.addEventListener('popstate', onPopState);
@@ -102,7 +154,7 @@ export function App({ initialPage = 'arcade' }: AppProps) {
     setActiveGameIdx(nextIdx);
     setMessageState({ text: '', tone: '' });
     try {
-      const nextUrl = nextIdx === 0 ? '/' : `/?game=${GAMES[nextIdx].id}`;
+      const nextUrl = nextIdx === 0 ? '/' : `/${GAMES[nextIdx].id}`;
       window.history.pushState(null, '', nextUrl);
     } catch {
       // Ignore history restrictions
@@ -111,6 +163,14 @@ export function App({ initialPage = 'arcade' }: AppProps) {
   }, []);
 
   const activeGame = GAMES[activeGameIdx] || GAMES[0];
+  const isActiveSolved = Boolean(stats.dayGames[activeGame.id]?.solved);
+  const nextUnsolvedIdx = (() => {
+    for (let offset = 1; offset < GAMES.length; offset++) {
+      const idx = (activeGameIdx + offset) % GAMES.length;
+      if (!stats.dayGames[GAMES[idx].id]?.solved) return idx;
+    }
+    return -1;
+  })();
 
   return (
     <>
@@ -126,9 +186,12 @@ export function App({ initialPage = 'arcade' }: AppProps) {
           />
 
           <Header
+            dayNumber={dayNumber}
             dateKey={dateKey}
             countdown={countdown}
             theme={theme}
+            soundEnabled={soundEnabled}
+            onToggleSound={toggleSound}
             onToggleTheme={toggleTheme}
             isAboutPage={page === 'about'}
             onNavigateAbout={handleNavigateAbout}
@@ -136,7 +199,9 @@ export function App({ initialPage = 'arcade' }: AppProps) {
           />
 
           {page === 'about' ? (
-            <AboutPage onPlayGame={(idx) => handleNavigateHome(idx)} />
+            <Suspense fallback={<div className="card playarea">Loading…</div>}>
+              <AboutPage onPlayGame={(idx) => handleNavigateHome(idx)} />
+            </Suspense>
           ) : (
             <>
               <section className="hero">
@@ -158,79 +223,83 @@ export function App({ initialPage = 'arcade' }: AppProps) {
                     <h2>{activeGame.name}</h2>
                     <p>{activeGame.desc}</p>
                   </div>
-                  <span className="badge tabular">GAME 0{activeGameIdx + 1} / 05</span>
+                  <span className="badge tabular">
+                    #{dayNumber} · 0{activeGameIdx + 1} / 05
+                  </span>
                 </div>
 
-                {activeGame.id === 'chain' ? (
-                  <ChainGame
-                    key={`chain-${dateKey}`}
-                    dayIndex={dayIndex}
-                    saved={getGameSaved('chain')}
-                    modalOpen={shareOpen}
-                    onSaveProgress={(next) => updateGameProgress('chain', () => next)}
-                    onSolve={(summary, detailLine, chain) =>
-                      markSolved('chain', summary, detailLine, { chain })
-                    }
-                    onOpenShare={() => setShareOpen(true)}
-                    setMessage={setMessage}
-                  />
-                ) : null}
+                <Suspense fallback={<div className="playarea">Loading puzzle…</div>}>
+                  {activeGame.id === 'chain' ? (
+                    <ChainGame
+                      key={`chain-${dateKey}`}
+                      dayIndex={dayIndex}
+                      saved={getGameSaved('chain')}
+                      modalOpen={anyModalOpen}
+                      onSaveProgress={(next) => updateGameProgress('chain', () => next)}
+                      onSolve={(summary, detailLine, chain) =>
+                        markSolved('chain', summary, detailLine, { chain })
+                      }
+                      onOpenShare={() => setShareOpen(true)}
+                      setMessage={setMessage}
+                    />
+                  ) : null}
 
-                {activeGame.id === 'fuse' ? (
-                  <FuseGame
-                    key={`fuse-${dateKey}`}
-                    dayIndex={dayIndex}
-                    saved={getGameSaved('fuse')}
-                    onSaveProgress={(next) => updateGameProgress('fuse', () => next)}
-                    onSolve={(summary, detailLine, attempts) =>
-                      markSolved('fuse', summary, detailLine, { attempts })
-                    }
-                    onOpenShare={() => setShareOpen(true)}
-                    setMessage={setMessage}
-                  />
-                ) : null}
+                  {activeGame.id === 'fuse' ? (
+                    <FuseGame
+                      key={`fuse-${dateKey}`}
+                      dayIndex={dayIndex}
+                      saved={getGameSaved('fuse')}
+                      onSaveProgress={(next) => updateGameProgress('fuse', () => next)}
+                      onSolve={(summary, detailLine, attempts) =>
+                        markSolved('fuse', summary, detailLine, { attempts })
+                      }
+                      onOpenShare={() => setShareOpen(true)}
+                      setMessage={setMessage}
+                    />
+                  ) : null}
 
-                {activeGame.id === 'slice' ? (
-                  <SliceGame
-                    key={`slice-${dateKey}`}
-                    dayIndex={dayIndex}
-                    saved={getGameSaved('slice')}
-                    onSaveProgress={(next) => updateGameProgress('slice', () => next)}
-                    onSolve={(summary, detailLine, moves) =>
-                      markSolved('slice', summary, detailLine, { moves })
-                    }
-                    onOpenShare={() => setShareOpen(true)}
-                    setMessage={setMessage}
-                  />
-                ) : null}
+                  {activeGame.id === 'slice' ? (
+                    <SliceGame
+                      key={`slice-${dateKey}`}
+                      dayIndex={dayIndex}
+                      saved={getGameSaved('slice')}
+                      onSaveProgress={(next) => updateGameProgress('slice', () => next)}
+                      onSolve={(summary, detailLine, moves, board) =>
+                        markSolved('slice', summary, detailLine, { moves, board })
+                      }
+                      onOpenShare={() => setShareOpen(true)}
+                      setMessage={setMessage}
+                    />
+                  ) : null}
 
-                {activeGame.id === 'echo' ? (
-                  <EchoGame
-                    key={`echo-${dateKey}`}
-                    dayIndex={dayIndex}
-                    saved={getGameSaved('echo')}
-                    onSaveProgress={(next) => updateGameProgress('echo', () => next)}
-                    onSolve={(summary, detailLine, revealed, points) =>
-                      markSolved('echo', summary, detailLine, { revealed, points })
-                    }
-                    onOpenShare={() => setShareOpen(true)}
-                    setMessage={setMessage}
-                  />
-                ) : null}
+                  {activeGame.id === 'echo' ? (
+                    <EchoGame
+                      key={`echo-${dateKey}`}
+                      dayIndex={dayIndex}
+                      saved={getGameSaved('echo')}
+                      onSaveProgress={(next) => updateGameProgress('echo', () => next)}
+                      onSolve={(summary, detailLine, revealed, points) =>
+                        markSolved('echo', summary, detailLine, { revealed, points })
+                      }
+                      onOpenShare={() => setShareOpen(true)}
+                      setMessage={setMessage}
+                    />
+                  ) : null}
 
-                {activeGame.id === 'pulse' ? (
-                  <PulseGame
-                    key={`pulse-${dateKey}`}
-                    dateKey={dateKey}
-                    saved={getGameSaved('pulse')}
-                    modalOpen={shareOpen}
-                    onSolve={(summary, detailLine, scores) =>
-                      markSolved('pulse', summary, detailLine, { scores })
-                    }
-                    onOpenShare={() => setShareOpen(true)}
-                    setMessage={setMessage}
-                  />
-                ) : null}
+                  {activeGame.id === 'pulse' ? (
+                    <PulseGame
+                      key={`pulse-${dateKey}`}
+                      dateKey={dateKey}
+                      saved={getGameSaved('pulse')}
+                      modalOpen={anyModalOpen}
+                      onSolve={(summary, detailLine, scores) =>
+                        markSolved('pulse', summary, detailLine, { scores })
+                      }
+                      onOpenShare={() => setShareOpen(true)}
+                      setMessage={setMessage}
+                    />
+                  ) : null}
+                </Suspense>
 
                 <div
                   className={`message${message.tone ? ` ${message.tone}` : ''}`}
@@ -238,6 +307,18 @@ export function App({ initialPage = 'arcade' }: AppProps) {
                 >
                   {message.text}
                 </div>
+
+                {isActiveSolved && nextUnsolvedIdx >= 0 ? (
+                  <div className="next-game-row">
+                    <button
+                      type="button"
+                      className="btn primary"
+                      onClick={() => handleSelectGame(nextUnsolvedIdx)}
+                    >
+                      Next Unsolved: {GAMES[nextUnsolvedIdx].name} →
+                    </button>
+                  </div>
+                ) : null}
               </main>
 
               <StatsBar
@@ -245,6 +326,7 @@ export function App({ initialPage = 'arcade' }: AppProps) {
                 currentStreak={stats.currentStreak}
                 bestStreak={stats.bestStreak}
                 lifetimeWins={stats.lifetimeWins}
+                onOpenSummary={() => setSummaryOpen(true)}
               />
 
               <HowToPlay onNavigateAbout={handleNavigateAbout} />
@@ -290,10 +372,26 @@ export function App({ initialPage = 'arcade' }: AppProps) {
       <ShareModal
         open={shareOpen}
         scorecardText={scorecardText}
+        summary={summary}
         onClose={() => setShareOpen(false)}
-        onCopied={(ok) =>
+        onCopied={(ok, customMessage) =>
           setMessage(
-            ok ? 'Scorecard copied to clipboard.' : 'Select and copy the scorecard text above.',
+            customMessage ||
+              (ok ? 'Scorecard copied to clipboard.' : 'Select and copy the scorecard text above.'),
+            ok ? 'good' : 'warn',
+          )
+        }
+      />
+
+      <DailySummaryModal
+        open={summaryOpen}
+        summary={summary}
+        scorecardText={scorecardText}
+        onClose={() => setSummaryOpen(false)}
+        onCopied={(ok, customMessage) =>
+          setMessage(
+            customMessage ||
+              (ok ? 'Scorecard copied to clipboard.' : 'Select and copy the scorecard text above.'),
             ok ? 'good' : 'warn',
           )
         }

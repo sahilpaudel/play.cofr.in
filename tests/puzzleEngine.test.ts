@@ -1,17 +1,32 @@
 import { describe, expect, it } from 'vitest';
 import { DICT4, isValid4Word } from '../src/data/dict4';
 import { findChainPath, getDailyChainPuzzle } from '../src/games/chain/engine';
-import { ECHO_PUZZLES, getDailyEchoPuzzle, isEchoGuessCorrect } from '../src/games/echo/engine';
+import {
+  ECHO_PUZZLES,
+  computeEchoPoints,
+  getDailyEchoPuzzle,
+  isEchoGuessCorrect,
+} from '../src/games/echo/engine';
 import { FUSE_PUZZLES, getDailyFusePuzzle } from '../src/games/fuse/engine';
 import { computePulseAccuracy, getDailyPulseConfig, PULSE_TARGET_SCALE } from '../src/games/pulse/engine';
 import { getDailySlicePuzzle, isSliceSolved, rotateGridQuadrant } from '../src/games/slice/engine';
-import { TOTAL_CYCLE_DAYS, formatLocalDateKey, getDayIndexForDate } from '../src/lib/date';
+import {
+  TOTAL_CYCLE_DAYS,
+  formatLocalDateKey,
+  getDayIndexForDate,
+  getGameDayNumber,
+} from '../src/lib/date';
+import { buildScorecardText, computeArcadeSummary } from '../src/lib/storage';
+import type { ArcadeStore } from '../src/types/arcade';
 
 describe('Daily Arcade Puzzle Engine Verification', () => {
-  it('DICT4 contains only strict 4-letter uppercase words', () => {
-    expect(DICT4.size).toBeGreaterThan(1500);
+  it('DICT4 contains an extensive 5,000+ strict 4-letter uppercase word set', () => {
+    expect(DICT4.size).toBeGreaterThanOrEqual(5000);
     for (const w of DICT4) {
       expect(w).toMatch(/^[A-Z]{4}$/);
+    }
+    for (const w of ['HULA', 'HOLA', 'MOLA', 'MOLE', 'MULE']) {
+      expect(isValid4Word(w)).toBe(true);
     }
   });
 
@@ -36,7 +51,7 @@ describe('Daily Arcade Puzzle Engine Verification', () => {
 
       uniquePairs.add(`${p.start}->${p.target}`);
     }
-    expect(uniquePairs.size).toBeGreaterThan(1400);
+    expect(uniquePairs.size).toBe(TOTAL_CYCLE_DAYS);
   });
 
   it('FUSE: builds unique genuine overlapping mashups across the full cycle', () => {
@@ -55,13 +70,14 @@ describe('Daily Arcade Puzzle Engine Verification', () => {
     }
   });
 
-  it('SLICE: every cycle day is not pre-solved and solvable in <= 3 clockwise moves', () => {
+  it('SLICE: every cycle day is not pre-solved and solvable via clockwise rotations', () => {
     const uniqueBoards = new Set<string>();
     for (let day = 0; day < TOTAL_CYCLE_DAYS; day++) {
       const p = getDailySlicePuzzle(day);
       expect(p.initial).toHaveLength(16);
       expect(p.targetWords).toHaveLength(4);
-      expect(p.maxMoves).toBe(3);
+      expect(p.parMoves).toBeGreaterThanOrEqual(2);
+      expect(p.parMoves).toBeLessThanOrEqual(3);
 
       for (const w of p.targetWords) {
         expect(isValid4Word(w)).toBe(true);
@@ -69,15 +85,15 @@ describe('Daily Arcade Puzzle Engine Verification', () => {
 
       expect(isSliceSolved(p.initial, p.targetWords)).toBe(false);
 
-      let solvedIn3 = false;
+      let solvable = false;
       const q: Array<{ board: string[]; moves: number }> = [{ board: p.initial, moves: 0 }];
-      while (q.length > 0 && !solvedIn3) {
+      while (q.length > 0 && !solvable) {
         const cur = q.shift()!;
         if (cur.moves >= 3) continue;
         for (const quad of [0, 1, 2, 3] as const) {
           const next = rotateGridQuadrant(cur.board, quad);
           if (isSliceSolved(next, p.targetWords)) {
-            solvedIn3 = true;
+            solvable = true;
             break;
           }
           if (cur.moves + 1 < 3) {
@@ -85,37 +101,41 @@ describe('Daily Arcade Puzzle Engine Verification', () => {
           }
         }
       }
-      expect(solvedIn3).toBe(true);
+      expect(solvable).toBe(true);
       uniqueBoards.add(p.initial.join(''));
     }
-    expect(uniqueBoards.size).toBeGreaterThan(1750);
+    expect(uniqueBoards.size).toBe(TOTAL_CYCLE_DAYS);
   });
 
-  it('ECHO: deduplicated bank with strict matching and non-repeating daily rotation', () => {
-    expect(ECHO_PUZZLES.length).toBeGreaterThanOrEqual(350);
+  it('ECHO: 1,826+ deduplicated bank with strict matching and zero repeats across 5 years', () => {
+    expect(ECHO_PUZZLES.length).toBeGreaterThanOrEqual(TOTAL_CYCLE_DAYS);
     const seen = new Set<string>();
     for (const p of ECHO_PUZZLES) {
       expect(seen.has(p.answer)).toBe(false);
       seen.add(p.answer);
       expect(p.clues).toHaveLength(5);
-      expect(isEchoGuessCorrect(p.answer, p)).toBe(true);
+      expect(isEchoGuessCorrect(p.answer, p), `Failed on answer: ${p.answer}`).toBe(true);
     }
 
     const compass = ECHO_PUZZLES.find((e) => e.answer === 'COMPASS')!;
     expect(isEchoGuessCorrect('PASS', compass)).toBe(false);
     expect(isEchoGuessCorrect('THE COMPASS', compass)).toBe(true);
+    expect(compass.clues[0].cost).toBe(0);
+    expect(computeEchoPoints(compass, 1)).toBe(500);
+    expect(computeEchoPoints(compass, 2)).toBe(400);
+    expect(computeEchoPoints(compass, 5)).toBe(100);
 
-    let prev = '';
+    const uniqueDaily = new Set<string>();
     for (let day = 0; day < TOTAL_CYCLE_DAYS; day++) {
       const p = getDailyEchoPuzzle(day);
-      expect(p.answer).not.toBe(prev);
-      prev = p.answer;
+      uniqueDaily.add(p.answer);
     }
+    expect(uniqueDaily.size).toBe(TOTAL_CYCLE_DAYS);
   });
 
   it('PULSE: deterministic 5-round daily config with 2 blind rounds across the cycle', () => {
     for (let day = 0; day < TOTAL_CYCLE_DAYS; day++) {
-      const d = new Date(2026, 0, 1 + day);
+      const d = new Date(2026, 11, 1 + day);
       const key = formatLocalDateKey(d);
       const cfg = getDailyPulseConfig(key);
       expect(cfg).toHaveLength(5);
@@ -130,10 +150,85 @@ describe('Daily Arcade Puzzle Engine Verification', () => {
     expect(computePulseAccuracy(PULSE_TARGET_SCALE)).toBe(100);
   });
 
-  it('Date indexing handles DST & leap years accurately across the full cycle', () => {
-    const start = new Date(2026, 0, 1);
-    const end = new Date(2026, 0, TOTAL_CYCLE_DAYS);
-    expect(getDayIndexForDate(start)).toBe(0);
+  it('Date indexing starts Game #1 on Dec 1, 2026 and handles DST & leap years accurately', () => {
+    const dec1 = new Date(2026, 11, 1);
+    const dec3 = new Date(2026, 11, 3);
+    const end = new Date(2026, 11, TOTAL_CYCLE_DAYS);
+
+    expect(getDayIndexForDate(dec1)).toBe(0);
+    expect(getGameDayNumber(dec1)).toBe(1);
+
+    expect(getDayIndexForDate(dec3)).toBe(2);
+    expect(getGameDayNumber(dec3)).toBe(3);
+
     expect(getDayIndexForDate(end)).toBe(TOTAL_CYCLE_DAYS - 1);
+    expect(getGameDayNumber(end)).toBe(TOTAL_CYCLE_DAYS);
+  });
+
+  it('Summary analytics compute streak, >=1-game overall completion %, and per-game averages', () => {
+    const store: ArcadeStore = {
+      bestStreak: 2,
+      lifetimeWins: 7,
+      days: {
+        '2026-12-01': {
+          games: {
+            chain: { solved: true, chain: ['A', 'B', 'C', 'D', 'E'], summary: '4 steps' },
+            fuse: { solved: true, attempts: 1, summary: '1 try' },
+          },
+        },
+        '2026-12-02': {
+          games: {
+            // Visited but solved 0 games -> breaks streak? Wait: 2026-12-03 solved -> streak 1d, overall 2/3 days = 67%
+          },
+        },
+        '2026-12-03': {
+          games: {
+            chain: { solved: true, chain: ['W', 'X', 'Y', 'Z'], summary: '3 steps' },
+            fuse: { solved: true, attempts: 3, summary: '3 tries' },
+            slice: { solved: true, moves: 4, summary: '4 rotations' },
+            echo: { solved: true, points: 320, revealed: 2, summary: '320 pts' },
+            pulse: { solved: true, scores: [90, 80, 100, 70, 60], summary: '80% avg' },
+          },
+        },
+      },
+    };
+
+    const summary = computeArcadeSummary(store, '2026-12-03', new Date(2026, 11, 3));
+    expect(summary.dayNumber).toBe(3);
+    expect(summary.solvedToday).toBe(5);
+    expect(summary.currentStreak).toBe(1);
+    expect(summary.bestStreak).toBe(2);
+    expect(summary.totalTrackedDays).toBe(3);
+    expect(summary.overallCompletedDays).toBe(2);
+    expect(summary.overallCompletionPct).toBe(67);
+    expect(summary.totalPuzzleWins).toBe(7);
+
+    const byId = Object.fromEntries(summary.games.map((g) => [g.id, g]));
+    expect(byId.chain.solvedCount).toBe(2);
+    expect(byId.chain.completionPct).toBe(67);
+    expect(byId.chain.avgLabel).toBe('3.5 Steps Avg');
+
+    expect(byId.fuse.solvedCount).toBe(2);
+    expect(byId.fuse.completionPct).toBe(67);
+    expect(byId.fuse.avgLabel).toBe('2 Tries Avg');
+
+    expect(byId.slice.solvedCount).toBe(1);
+    expect(byId.slice.completionPct).toBe(33);
+    expect(byId.slice.avgLabel).toBe('4 Rotations Avg');
+
+    expect(byId.echo.solvedCount).toBe(1);
+    expect(byId.echo.avgLabel).toBe('320 Pts Avg');
+
+    expect(byId.pulse.solvedCount).toBe(1);
+    expect(byId.pulse.avgLabel).toBe('80% Avg');
+
+    const scorecard = buildScorecardText(store, '2026-12-03', new Date(2026, 11, 3));
+    expect(scorecard).toContain('Daily Arcade · Game #3 · 5/5 Sweep');
+    expect(scorecard).toContain('01 CHAIN ⛓️ 3 Steps');
+    expect(scorecard).toContain('02 FUSE  ⚡ 3 Tries');
+    expect(scorecard).toContain('03 SLICE 🔄 4 Rotations');
+    expect(scorecard).toContain('320 Pts');
+    expect(scorecard).toContain('80% Avg');
+    expect(scorecard).toContain('Play at https://play.cofr.in');
   });
 });

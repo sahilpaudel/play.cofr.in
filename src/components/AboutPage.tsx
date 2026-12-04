@@ -1,7 +1,7 @@
 import { GAMES } from '../lib/gamesMeta';
 
 interface AboutPageProps {
-  onPlayGame: (idx: number) => void;
+  onPlayGame: (idx?: number) => void;
 }
 
 const FULL_RULES = [
@@ -35,11 +35,23 @@ const FULL_RULES = [
 export function AboutPage({ onPlayGame }: AboutPageProps) {
   return (
     <main className="about-card">
-      <h1>About &amp; How to Play</h1>
+      <h1>About Daily Arcade &amp; How to Play</h1>
       <p className="about-lead">
-        Five quick daily challenges starting from Game #1 (Dec 1, 2026), resetting every day at
-        12:00 AM local time.
+        Five free daily puzzle games and streak challenges starting from Game #1 (Dec 1, 2026),
+        resetting every day at 12:00 AM local time.
       </p>
+
+      <div className="rule-item">
+        <div className="rule-head">
+          <span className="rule-badge">STREAKS</span>
+          <strong>Daily Streaks, Completion Rates &amp; Sweeps</strong>
+        </div>
+        <p>
+          Solving at least one daily puzzle keeps your active streak alive and counts that day toward
+          your overall completion rate. Finishing all five games in a single day awards a Clean
+          Sweep, and your summary tracks lifetime wins and average performance per game.
+        </p>
+      </div>
 
       {FULL_RULES.map((rule, idx) => (
         <div className="rule-item" key={rule.title}>
@@ -49,22 +61,33 @@ export function AboutPage({ onPlayGame }: AboutPageProps) {
           </div>
           <p>{rule.body}</p>
           <div style={{ marginTop: 8 }}>
-            <button
-              type="button"
+            <a
+              href={`/${GAMES[idx].id}`}
               className="btn"
-              style={{ minHeight: 34, padding: '5px 12px', fontSize: 12 }}
-              onClick={() => onPlayGame(idx)}
+              style={{ minHeight: 34, padding: '5px 12px', fontSize: 12, textDecoration: 'none' }}
+              onClick={(e) => {
+                e.preventDefault();
+                onPlayGame(idx);
+              }}
             >
               Play {GAMES[idx].name} →
-            </button>
+            </a>
           </div>
         </div>
       ))}
 
       <div className="actions" style={{ marginTop: 18 }}>
-        <button type="button" className="btn primary" onClick={() => onPlayGame(0)}>
+        <a
+          href="/"
+          className="btn primary"
+          style={{ textDecoration: 'none' }}
+          onClick={(e) => {
+            e.preventDefault();
+            onPlayGame();
+          }}
+        >
           Back to Today’s Games
-        </button>
+        </a>
       </div>
     </main>
   );

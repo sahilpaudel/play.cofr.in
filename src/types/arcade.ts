@@ -3,6 +3,7 @@ export type GameId = 'chain' | 'fuse' | 'slice' | 'echo' | 'pulse';
 export interface GameMeta {
   id: GameId;
   name: string;
+  headline: string;
   desc: string;
   seoTitle: string;
   seoDesc: string;

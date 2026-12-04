@@ -1,8 +1,11 @@
+import { GAMES } from '../lib/gamesMeta';
+
 interface HowToPlayProps {
+  onSelectGame: (idx: number) => void;
   onNavigateAbout: () => void;
 }
 
-export function HowToPlay({ onNavigateAbout }: HowToPlayProps) {
+export function HowToPlay({ onSelectGame, onNavigateAbout }: HowToPlayProps) {
   return (
     <section className="guide" aria-label="How to play">
       <div className="guide-head">
@@ -18,27 +21,80 @@ export function HowToPlay({ onNavigateAbout }: HowToPlayProps) {
           Full Rules &amp; About →
         </a>
       </div>
-      <p>New challenges arrive every day at midnight across five quick games.</p>
+      <p>
+        Daily Arcade brings together five free daily puzzle games and streak games resetting at
+        midnight. Solve at least one puzzle a day to keep your streak alive, or finish all five for
+        a clean sweep.
+      </p>
       <ul>
         <li>
-          <strong>CHAIN:</strong> Change one letter per step from the start word to the target word
-          without using today’s three poisoned letters.
+          <a
+            href={`/${GAMES[0].id}`}
+            className="guide-game-link"
+            onClick={(e) => {
+              e.preventDefault();
+              onSelectGame(0);
+            }}
+          >
+            CHAIN
+          </a>
+          : Change one letter per step from the start word to the target word without using today’s
+          three poisoned letters.
         </li>
         <li>
-          <strong>FUSE:</strong> Combine two clue words into a single mashup where the end of Word A
-          starts Word B.
+          <a
+            href={`/${GAMES[1].id}`}
+            className="guide-game-link"
+            onClick={(e) => {
+              e.preventDefault();
+              onSelectGame(1);
+            }}
+          >
+            FUSE
+          </a>
+          : Combine two clue words into a single mashup where the end of Word A starts Word B.
         </li>
         <li>
-          <strong>SLICE:</strong> Rotate 2×2 quadrants clockwise to align four 4-letter rows—your
-          total rotations are tracked as your score milestone.
+          <a
+            href={`/${GAMES[2].id}`}
+            className="guide-game-link"
+            onClick={(e) => {
+              e.preventDefault();
+              onSelectGame(2);
+            }}
+          >
+            SLICE
+          </a>
+          : Rotate 2×2 quadrants clockwise to align four 4-letter rows—your total rotations are
+          tracked as your score milestone.
         </li>
         <li>
-          <strong>ECHO:</strong> Start with 500 points and unlock extra clues only when you need
-          them to name today’s mystery concept.
+          <a
+            href={`/${GAMES[3].id}`}
+            className="guide-game-link"
+            onClick={(e) => {
+              e.preventDefault();
+              onSelectGame(3);
+            }}
+          >
+            ECHO
+          </a>
+          : Start with 500 points and unlock extra clues only when you need them to name today’s
+          mystery concept.
         </li>
         <li>
-          <strong>PULSE:</strong> Tap or press <code>Space</code> when the contracting ring hits the
-          target circle across five rounds, including two blind rounds.
+          <a
+            href={`/${GAMES[4].id}`}
+            className="guide-game-link"
+            onClick={(e) => {
+              e.preventDefault();
+              onSelectGame(4);
+            }}
+          >
+            PULSE
+          </a>
+          : Tap or press <code>Space</code> when the contracting ring hits the target circle across
+          five rounds, including two blind rounds.
         </li>
       </ul>
     </section>

@@ -13,7 +13,7 @@ import { useTheme } from './hooks/useTheme';
 import { trackGameMetric } from './lib/analytics';
 import { playFeedback } from './lib/feedback';
 import { GAMES, getGameIndexFromSearch } from './lib/gamesMeta';
-import { syncSeoForAbout, syncSeoForGame } from './lib/seo';
+import { isRootHubLocation, syncSeoForAbout, syncSeoForGame, syncSeoForHome } from './lib/seo';
 import type { MessageTone, StatusMessage } from './types/arcade';
 
 const AboutPage = lazy(() =>
@@ -42,14 +42,17 @@ interface AppProps {
 
 function detectPageFromLocation(fallback: 'arcade' | 'about'): 'arcade' | 'about' {
   if (typeof window === 'undefined') return fallback;
-  const path = window.location.pathname.toLowerCase();
+  const path = window.location.pathname.toLowerCase().replace(/\/+$/, '');
   if (path === '/about' || path === '/about.html') return 'about';
   return fallback;
 }
 
 function detectGameIndexFromLocation(fallbackIdx?: number): number {
   if (typeof window === 'undefined') return fallbackIdx ?? 0;
-  const path = window.location.pathname.toLowerCase().replace(/\.html$/, '').replace(/^\//, '');
+  const path = window.location.pathname
+    .toLowerCase()
+    .replace(/\.html$/, '')
+    .replace(/^\/+|\/+$/g, '');
   const pathIdx = GAMES.findIndex((g) => g.id === path);
   if (pathIdx >= 0) return pathIdx;
   const searchIdx = getGameIndexFromSearch(window.location.search);
@@ -70,6 +73,7 @@ export function App({ initialPage = 'arcade', initialGameIdx }: AppProps) {
   const [activeGameIdx, setActiveGameIdx] = useState<number>(() =>
     detectGameIndexFromLocation(initialGameIdx),
   );
+  const [isHomeHub, setIsHomeHub] = useState<boolean>(() => isRootHubLocation());
   const [message, setMessageState] = useState<StatusMessage>({ text: '', tone: '' });
   const [shareOpen, setShareOpen] = useState(false);
   const [summaryOpen, setSummaryOpen] = useState(false);
@@ -106,12 +110,14 @@ export function App({ initialPage = 'arcade', initialGameIdx }: AppProps) {
   // Sync browser back/forward navigation
   useEffect(() => {
     const onPopState = () => {
-      const path = window.location.pathname.toLowerCase();
+      const path = window.location.pathname.toLowerCase().replace(/\/+$/, '');
       if (path === '/about' || path === '/about.html') {
         setPage('about');
+        setIsHomeHub(false);
       } else {
         setPage('arcade');
         setActiveGameIdx(detectGameIndexFromLocation(0));
+        setIsHomeHub(isRootHubLocation());
       }
     };
     window.addEventListener('popstate', onPopState);
@@ -125,20 +131,34 @@ export function App({ initialPage = 'arcade', initialGameIdx }: AppProps) {
       return;
     }
     const clampedIdx = ((activeGameIdx % GAMES.length) + GAMES.length) % GAMES.length;
-    syncSeoForGame(clampedIdx, true);
+    if (isHomeHub && clampedIdx === 0) {
+      syncSeoForHome();
+    } else {
+      syncSeoForGame(clampedIdx, true);
+    }
     const g = GAMES[clampedIdx];
     trackGameMetric('game_played', g.id, dateKey, { gameIndex: clampedIdx + 1 });
-  }, [page, activeGameIdx, dateKey]);
+  }, [page, activeGameIdx, isHomeHub, dateKey]);
 
   const handleSelectGame = useCallback((idx: number) => {
     const nextIdx = ((idx % GAMES.length) + GAMES.length) % GAMES.length;
     setPage('arcade');
+    setIsHomeHub(false);
     setActiveGameIdx(nextIdx);
     setMessageState({ text: '', tone: '' });
+    try {
+      const nextUrl = `/${GAMES[nextIdx].id}`;
+      if (window.location.pathname !== nextUrl) {
+        window.history.pushState(null, '', nextUrl);
+      }
+    } catch {
+      // Ignore history restrictions
+    }
   }, []);
 
   const handleNavigateAbout = useCallback(() => {
     setPage('about');
+    setIsHomeHub(false);
     try {
       if (window.location.pathname !== '/about') {
         window.history.pushState(null, '', '/about');
@@ -149,13 +169,15 @@ export function App({ initialPage = 'arcade', initialGameIdx }: AppProps) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  const handleNavigateHome = useCallback((gameIdx = 0) => {
-    const nextIdx = ((gameIdx % GAMES.length) + GAMES.length) % GAMES.length;
+  const handleNavigateHome = useCallback((gameIdx?: number) => {
+    const goHub = typeof gameIdx !== 'number';
+    const nextIdx = goHub ? 0 : ((gameIdx % GAMES.length) + GAMES.length) % GAMES.length;
     setPage('arcade');
+    setIsHomeHub(goHub);
     setActiveGameIdx(nextIdx);
     setMessageState({ text: '', tone: '' });
     try {
-      const nextUrl = nextIdx === 0 ? '/' : `/${GAMES[nextIdx].id}`;
+      const nextUrl = goHub ? '/' : `/${GAMES[nextIdx].id}`;
       window.history.pushState(null, '', nextUrl);
     } catch {
       // Ignore history restrictions
@@ -196,7 +218,7 @@ export function App({ initialPage = 'arcade', initialGameIdx }: AppProps) {
             onToggleTheme={toggleTheme}
             isAboutPage={page === 'about'}
             onNavigateAbout={handleNavigateAbout}
-            onNavigateHome={() => handleNavigateHome(0)}
+            onNavigateHome={() => handleNavigateHome()}
           />
 
           {page === 'about' ? (
@@ -206,9 +228,15 @@ export function App({ initialPage = 'arcade', initialGameIdx }: AppProps) {
           ) : (
             <>
               <section className="hero">
-                <h1>Five daily brain games.</h1>
+                <h1>
+                  {isHomeHub
+                    ? 'Daily Puzzle & Streak Games'
+                    : `${activeGame.name}: ${activeGame.headline}`}
+                </h1>
                 <p>
-                  Fresh puzzles every day. Pick a game, build your streak, and share your score.
+                  {isHomeHub
+                    ? 'Five free daily brain games in Daily Arcade. Pick a puzzle, build your daily streak, and share your score.'
+                    : activeGame.desc}
                 </p>
               </section>
 
@@ -330,7 +358,7 @@ export function App({ initialPage = 'arcade', initialGameIdx }: AppProps) {
                 onOpenSummary={() => setSummaryOpen(true)}
               />
 
-              <HowToPlay onNavigateAbout={handleNavigateAbout} />
+              <HowToPlay onSelectGame={handleSelectGame} onNavigateAbout={handleNavigateAbout} />
             </>
           )}
 

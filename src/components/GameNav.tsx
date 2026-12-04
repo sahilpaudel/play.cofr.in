@@ -16,17 +16,20 @@ export function GameNav({ activeGameIdx, dayGames, onSelectGame }: GameNavProps)
           const isActive = idx === activeGameIdx;
           const cls = `${isActive ? 'active ' : ''}${isSolved ? 'solved' : ''}`.trim();
           return (
-            <button
+            <a
               key={g.id}
-              type="button"
+              href={`/${g.id}`}
               className={cls}
-              onClick={() => onSelectGame(idx)}
+              onClick={(e) => {
+                e.preventDefault();
+                onSelectGame(idx);
+              }}
               aria-current={isActive ? 'page' : undefined}
             >
               <span className="tabular">0{idx + 1}</span>
               <span>{g.name}</span>
               {isSolved ? <span>✓</span> : null}
-            </button>
+            </a>
           );
         })}
       </nav>

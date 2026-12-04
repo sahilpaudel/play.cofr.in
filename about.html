@@ -4,14 +4,19 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="theme-color" content="#0f766e" />
+    <meta name="application-name" content="Daily Arcade" />
     <meta name="copyright" content="© 2026 Coffer (cofr.in). All rights reserved." />
     <title id="pageTitle">About &amp; How to Play — Daily Arcade | play.cofr.in</title>
     <meta
       id="metaDesc"
       name="description"
-      content="Learn how to play CHAIN, FUSE, SLICE, ECHO, and PULSE on play.cofr.in, with fresh puzzles every day at 12:00 AM local time."
+      content="Learn how to play Daily Arcade’s five free daily puzzle and streak games—CHAIN, FUSE, SLICE, ECHO, and PULSE—on play.cofr.in."
     />
-    <meta name="robots" content="index, follow" />
+    <meta
+      name="keywords"
+      content="daily arcade rules, puzzle games guide, streak games scoring, how to play Daily Arcade, CHAIN rules, FUSE rules, SLICE puzzle guide, ECHO scoring, PULSE rules, play.cofr.in"
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="google-adsense-account" content="ca-pub-9367029076082885" />
     <script
       async
@@ -23,6 +28,7 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <link id="canonicalLink" rel="canonical" href="https://play.cofr.in/about" />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="Daily Arcade · play.cofr.in" />
     <meta id="ogTitle" property="og:title" content="About & How to Play — Daily Arcade | play.cofr.in" />
     <meta
@@ -32,6 +38,7 @@
     />
     <meta id="ogUrl" property="og:url" content="https://play.cofr.in/about" />
     <meta property="og:image" content="https://play.cofr.in/og-image.png" />
+    <meta property="og:image:alt" content="About Daily Arcade — Rules for CHAIN, FUSE, SLICE, ECHO, and PULSE" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -42,6 +49,7 @@
       content="Learn how to play CHAIN, FUSE, SLICE, ECHO, and PULSE on play.cofr.in."
     />
     <meta name="twitter:image" content="https://play.cofr.in/og-image.png" />
+    <meta name="twitter:image:alt" content="About Daily Arcade — Rules for CHAIN, FUSE, SLICE, ECHO, and PULSE" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -51,23 +59,34 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
+        "@graph": [
           {
-            "@type": "Question",
-            "name": "How do you play CHAIN on Daily Arcade?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Transform the starting 4-letter word into the target word one letter at a time using valid 4-letter words while avoiding today's three poisoned letters."
-            }
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Daily Arcade", "item": "https://play.cofr.in/" },
+              { "@type": "ListItem", "position": 2, "name": "About & Rules", "item": "https://play.cofr.in/about" }
+            ]
           },
           {
-            "@type": "Question",
-            "name": "How do you play FUSE, SLICE, ECHO, and PULSE?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "FUSE overlaps two clue words, SLICE rotates 2x2 quadrants to align four 4-letter rows, ECHO challenges you to name a mystery concept from 500 points, and PULSE tests rhythm across 5 rounds including 2 blind rounds."
-            }
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do you play CHAIN on Daily Arcade?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Transform the starting 4-letter word into the target word one letter at a time using valid 4-letter words while avoiding today's three poisoned letters."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do you play FUSE, SLICE, ECHO, and PULSE?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "FUSE overlaps two clue words, SLICE rotates 2x2 quadrants to align four 4-letter rows, ECHO challenges you to name a mystery concept from 500 points, and PULSE tests rhythm across 5 rounds including 2 blind rounds."
+                }
+              }
+            ]
           }
         ]
       }
@@ -84,7 +103,20 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main style="max-width:760px;margin:24px auto;padding:0 16px;font-family:Inter,system-ui,sans-serif;line-height:1.6;">
+        <h1>About Daily Arcade — Puzzle Games &amp; Streak Rules</h1>
+        <p>Five free daily puzzle games and streak challenges resetting every day at 12:00 AM local time on play.cofr.in.</p>
+        <ul>
+          <li><a href="/chain">CHAIN</a>: Morph a 4-letter word one letter at a time without touching today’s poisoned letters.</li>
+          <li><a href="/fuse">FUSE</a>: Merge two clue words where the end of Word A overlaps the start of Word B.</li>
+          <li><a href="/slice">SLICE</a>: Rotate 2×2 quadrants clockwise until all four rows form valid 4-letter words.</li>
+          <li><a href="/echo">ECHO</a>: Start at 500 points and unlock clues only when needed to identify today’s concept.</li>
+          <li><a href="/pulse">PULSE</a>: Tap or press Space when the contracting ring aligns across 5 rounds, including 2 blind rounds.</li>
+        </ul>
+        <p><a href="/">Play Today’s Games</a></p>
+      </main>
+    </div>
     <script type="module" src="/src/aboutMain.tsx"></script>
     <!-- Cloudflare Web Analytics -->
     <script

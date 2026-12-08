@@ -12,12 +12,11 @@ export interface GameMeta {
 export interface GameProgressBase {
   solved?: boolean;
   summary?: string;
-  detailLine?: string;
-  at?: number;
 }
 
 export interface ChainSavedState extends GameProgressBase {
   chain?: string[];
+  steps?: number;
 }
 
 export interface FuseSavedState extends GameProgressBase {
@@ -36,6 +35,7 @@ export interface EchoSavedState extends GameProgressBase {
 
 export interface PulseSavedState extends GameProgressBase {
   scores?: number[];
+  avg?: number;
 }
 
 export interface DayGamesRecord {
@@ -48,7 +48,6 @@ export interface DayGamesRecord {
 
 export interface DayRecord {
   games: DayGamesRecord;
-  countedWins?: Record<string, boolean>;
 }
 
 export interface ArcadeStore {

@@ -43,7 +43,7 @@ export function loadStore(): ArcadeStore {
 
 export function ensureDayRecord(store: ArcadeStore, dateKey: string): DayRecord {
   if (!store.days[dateKey]) {
-    store.days[dateKey] = { games: {}, countedWins: {} };
+    store.days[dateKey] = { games: {} };
   }
   return store.days[dateKey];
 }
@@ -78,22 +78,113 @@ export function computeCurrentStreak(store: ArcadeStore, referenceDate: Date = n
   return streak;
 }
 
+function compactDayRecord(day: DayRecord | undefined, isToday: boolean): DayRecord {
+  const games = day?.games;
+  if (!games || typeof games !== 'object') {
+    return { games: {} };
+  }
+
+  const nextGames: DayRecord['games'] = {};
+
+  const c = games.chain;
+  if (c) {
+    if (c.solved) {
+      const steps =
+        typeof c.steps === 'number' && c.steps > 0
+          ? c.steps
+          : c.chain && c.chain.length > 1
+            ? c.chain.length - 1
+            : extractGameMetric('chain', day);
+      nextGames.chain = isToday
+        ? { solved: true, ...(c.chain ? { chain: c.chain } : {}), ...(steps ? { steps } : {}), ...(c.summary ? { summary: c.summary } : {}) }
+        : { solved: true, ...(steps !== null ? { steps } : {}) };
+    } else if (isToday && c.chain && c.chain.length > 0) {
+      nextGames.chain = { solved: false, chain: c.chain };
+    }
+  }
+
+  const f = games.fuse;
+  if (f) {
+    if (f.solved) {
+      const attempts = typeof f.attempts === 'number' && f.attempts > 0 ? f.attempts : extractGameMetric('fuse', day);
+      nextGames.fuse = isToday
+        ? { solved: true, ...(attempts ? { attempts } : {}), ...(f.summary ? { summary: f.summary } : {}) }
+        : { solved: true, ...(attempts !== null ? { attempts } : {}) };
+    } else if (isToday && typeof f.attempts === 'number' && f.attempts > 0) {
+      nextGames.fuse = { solved: false, attempts: f.attempts };
+    }
+  }
+
+  const s = games.slice;
+  if (s) {
+    if (s.solved) {
+      const moves = typeof s.moves === 'number' && s.moves > 0 ? s.moves : extractGameMetric('slice', day);
+      nextGames.slice = isToday
+        ? { solved: true, ...(moves ? { moves } : {}), ...(s.summary ? { summary: s.summary } : {}) }
+        : { solved: true, ...(moves !== null ? { moves } : {}) };
+    } else if (isToday && (s.moves || s.board)) {
+      nextGames.slice = { solved: false, ...(s.moves ? { moves: s.moves } : {}), ...(s.board ? { board: s.board } : {}) };
+    }
+  }
+
+  const e = games.echo;
+  if (e) {
+    if (e.solved) {
+      const points = typeof e.points === 'number' && e.points >= 0 ? e.points : extractGameMetric('echo', day);
+      nextGames.echo = isToday
+        ? { solved: true, ...(e.revealed ? { revealed: e.revealed } : {}), ...(points !== null ? { points } : {}), ...(e.summary ? { summary: e.summary } : {}) }
+        : { solved: true, ...(points !== null ? { points } : {}) };
+    } else if (isToday && typeof e.revealed === 'number' && e.revealed > 1) {
+      nextGames.echo = { solved: false, revealed: e.revealed };
+    }
+  }
+
+  const p = games.pulse;
+  if (p && p.solved) {
+    const computedAvg =
+      typeof p.avg === 'number' && Number.isFinite(p.avg)
+        ? p.avg
+        : Array.isArray(p.scores) && p.scores.length > 0
+          ? Math.round((p.scores.reduce((sum, v) => sum + v, 0) / p.scores.length) * 10) / 10
+          : extractGameMetric('pulse', day);
+    nextGames.pulse = isToday
+      ? { solved: true, ...(p.scores ? { scores: p.scores } : {}), ...(computedAvg !== null ? { avg: computedAvg } : {}), ...(p.summary ? { summary: p.summary } : {}) }
+      : { solved: true, ...(computedAvg !== null ? { avg: computedAvg } : {}) };
+  }
+
+  return { games: nextGames };
+}
+
 export function recalculateAndPersistStore(
   store: ArcadeStore,
   referenceDate: Date = new Date(),
 ): ArcadeStore {
-  const curStreak = computeCurrentStreak(store, referenceDate);
-  const bestStreak = Math.max(store.bestStreak, curStreak);
+  const todayKey = formatLocalDateKey(referenceDate);
+  const compactedDays: Record<string, DayRecord> = {};
+
+  for (const [dayKey, day] of Object.entries(store.days)) {
+    if (!day || typeof day !== 'object') continue;
+    compactedDays[dayKey] = compactDayRecord(day, dayKey === todayKey);
+  }
+
+  const compactedStore: ArcadeStore = {
+    days: compactedDays,
+    bestStreak: store.bestStreak,
+    lifetimeWins: store.lifetimeWins,
+  };
+
+  const curStreak = computeCurrentStreak(compactedStore, referenceDate);
+  const bestStreak = Math.max(compactedStore.bestStreak, curStreak);
   let lifetimeWins = 0;
 
-  for (const day of Object.values(store.days)) {
+  for (const day of Object.values(compactedStore.days)) {
     if (day && day.games) {
       lifetimeWins += Object.values(day.games).filter((g) => Boolean(g && g.solved)).length;
     }
   }
 
   const next: ArcadeStore = {
-    ...store,
+    days: compactedStore.days,
     bestStreak,
     lifetimeWins,
   };
@@ -202,6 +293,7 @@ function extractGameMetric(gameId: GameId, rec: DayRecord): number | null {
 
   if (gameId === 'chain') {
     const c = rec.games.chain;
+    if (typeof c?.steps === 'number' && c.steps > 0) return c.steps;
     if (c?.chain && c.chain.length > 1) return c.chain.length - 1;
     const m = c?.summary?.match(/^(\d+)\s+step/i);
     return m ? Number(m[1]) : null;
@@ -230,6 +322,7 @@ function extractGameMetric(gameId: GameId, rec: DayRecord): number | null {
 
   if (gameId === 'pulse') {
     const p = rec.games.pulse;
+    if (typeof p?.avg === 'number' && Number.isFinite(p.avg)) return p.avg;
     if (Array.isArray(p?.scores) && p.scores.length > 0) {
       return p.scores.reduce((sum, v) => sum + v, 0) / p.scores.length;
     }

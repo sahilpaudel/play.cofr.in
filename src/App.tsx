@@ -266,7 +266,10 @@ export function App({ initialPage = 'arcade', initialGameIdx }: AppProps) {
                       modalOpen={anyModalOpen}
                       onSaveProgress={(next) => updateGameProgress('chain', () => next)}
                       onSolve={(summary, detailLine, chain) =>
-                        markSolved('chain', summary, detailLine, { chain })
+                        markSolved('chain', summary, detailLine, {
+                          chain,
+                          steps: Math.max(1, chain.length - 1),
+                        })
                       }
                       onOpenShare={() => setShareOpen(true)}
                       setMessage={setMessage}
@@ -293,8 +296,8 @@ export function App({ initialPage = 'arcade', initialGameIdx }: AppProps) {
                       dayIndex={dayIndex}
                       saved={getGameSaved('slice')}
                       onSaveProgress={(next) => updateGameProgress('slice', () => next)}
-                      onSolve={(summary, detailLine, moves, board) =>
-                        markSolved('slice', summary, detailLine, { moves, board })
+                      onSolve={(summary, detailLine, moves) =>
+                        markSolved('slice', summary, detailLine, { moves, board: undefined })
                       }
                       onOpenShare={() => setShareOpen(true)}
                       setMessage={setMessage}
@@ -321,9 +324,15 @@ export function App({ initialPage = 'arcade', initialGameIdx }: AppProps) {
                       dateKey={dateKey}
                       saved={getGameSaved('pulse')}
                       modalOpen={anyModalOpen}
-                      onSolve={(summary, detailLine, scores) =>
-                        markSolved('pulse', summary, detailLine, { scores })
-                      }
+                      onSolve={(summary, detailLine, scores) => {
+                        const avg =
+                          scores.length > 0
+                            ? Math.round(
+                                (scores.reduce((sum, s) => sum + s, 0) / scores.length) * 10,
+                              ) / 10
+                            : 0;
+                        markSolved('pulse', summary, detailLine, { scores, avg });
+                      }}
                       onOpenShare={() => setShareOpen(true)}
                       setMessage={setMessage}
                     />

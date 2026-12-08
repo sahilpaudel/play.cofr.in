@@ -26,7 +26,7 @@ export function useArcadeStore(dateKey: string, now: Date) {
         ...prev,
         days: {
           ...prev.days,
-          [dateKey]: { games: {}, countedWins: {} },
+          [dateKey]: { games: {} },
         },
       };
       return recalculateAndPersistStore(cloned, now);
@@ -39,7 +39,7 @@ export function useArcadeStore(dateKey: string, now: Date) {
       updater: (prev: NonNullable<DayGamesRecord[K]>) => NonNullable<DayGamesRecord[K]>,
     ) => {
       setStore((prev) => {
-        const day = prev.days[dateKey] || { games: {}, countedWins: {} };
+        const day = prev.days[dateKey] || { games: {} };
         const prevGame = (day.games[gameId] || {}) as NonNullable<DayGamesRecord[K]>;
         const nextGame = updater(prevGame);
         const nextStore: ArcadeStore = {
@@ -65,12 +65,12 @@ export function useArcadeStore(dateKey: string, now: Date) {
     <K extends GameId>(
       gameId: K,
       summary: string,
-      detailLine: string,
+      _detailLine: string,
       extra?: Partial<NonNullable<DayGamesRecord[K]>>,
     ) => {
       let newlySolved = false;
       setStore((prev) => {
-        const day = prev.days[dateKey] || { games: {}, countedWins: {} };
+        const day = prev.days[dateKey] || { games: {} };
         const prevGame = day.games[gameId];
         newlySolved = !prevGame?.solved;
         const nextGame = {
@@ -78,8 +78,6 @@ export function useArcadeStore(dateKey: string, now: Date) {
           ...(extra || {}),
           solved: true,
           summary,
-          detailLine,
-          at: Date.now(),
         };
         const nextStore: ArcadeStore = {
           ...prev,

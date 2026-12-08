@@ -16,7 +16,11 @@ import {
   getDayIndexForDate,
   getGameDayNumber,
 } from '../src/lib/date';
-import { buildScorecardText, computeArcadeSummary } from '../src/lib/storage';
+import {
+  buildScorecardText,
+  computeArcadeSummary,
+  recalculateAndPersistStore,
+} from '../src/lib/storage';
 import type { ArcadeStore } from '../src/types/arcade';
 
 describe('Daily Arcade Puzzle Engine Verification', () => {
@@ -230,5 +234,19 @@ describe('Daily Arcade Puzzle Engine Verification', () => {
     expect(scorecard).toContain('320 Pts');
     expect(scorecard).toContain('80% Avg');
     expect(scorecard).toContain('Play at https://play.cofr.in');
+
+    const compacted = recalculateAndPersistStore(store, new Date(2026, 11, 3));
+    expect(compacted.days['2026-12-01'].games.chain).toEqual({ solved: true, steps: 4 });
+    expect(compacted.days['2026-12-01'].games.fuse).toEqual({ solved: true, attempts: 1 });
+    expect('countedWins' in compacted.days['2026-12-02']).toBe(false);
+    expect(compacted.days['2026-12-03'].games.chain?.chain).toEqual(['W', 'X', 'Y', 'Z']);
+    expect(compacted.days['2026-12-03'].games.pulse?.scores).toEqual([90, 80, 100, 70, 60]);
+
+    const summaryAfterCompaction = computeArcadeSummary(
+      compacted,
+      '2026-12-03',
+      new Date(2026, 11, 3),
+    );
+    expect(summaryAfterCompaction).toEqual(summary);
   });
 });

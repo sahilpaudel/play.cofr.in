@@ -163,7 +163,7 @@ export function recalculateAndPersistStore(
   const compactedDays: Record<string, DayRecord> = {};
 
   for (const [dayKey, day] of Object.entries(store.days)) {
-    if (!day || typeof day !== 'object') continue;
+    if (!day || typeof day !== 'object' || !day.games || typeof day.games !== 'object') continue;
     compactedDays[dayKey] = compactDayRecord(day, dayKey === todayKey);
   }
 

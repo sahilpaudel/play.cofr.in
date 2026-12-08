@@ -235,7 +235,16 @@ describe('Daily Arcade Puzzle Engine Verification', () => {
     expect(scorecard).toContain('80% Avg');
     expect(scorecard).toContain('Play at https://play.cofr.in');
 
-    const compacted = recalculateAndPersistStore(store, new Date(2026, 11, 3));
+    const storeWithLegacy = {
+      ...store,
+      days: {
+        '2026-11-30': { '0': { played: true } },
+        ...store.days,
+      },
+    } as unknown as ArcadeStore;
+
+    const compacted = recalculateAndPersistStore(storeWithLegacy, new Date(2026, 11, 3));
+    expect('2026-11-30' in compacted.days).toBe(false);
     expect(compacted.days['2026-12-01'].games.chain).toEqual({ solved: true, steps: 4 });
     expect(compacted.days['2026-12-01'].games.fuse).toEqual({ solved: true, attempts: 1 });
     expect('countedWins' in compacted.days['2026-12-02']).toBe(false);

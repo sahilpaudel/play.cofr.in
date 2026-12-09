@@ -1,6 +1,6 @@
 {
-  "name": "Daily Arcade — play.cofr.in",
-  "short_name": "Daily Arcade",
+  "name": "Coffer5 — Daily Puzzle & Streak Games",
+  "short_name": "Coffer5",
   "description": "Five daily brain games — CHAIN, FUSE, SLICE, ECHO, and PULSE — resetting every day at 12:00 AM local time.",
   "start_url": "/",
   "display": "standalone",

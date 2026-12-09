@@ -270,7 +270,7 @@ export function buildScorecardText(
   const dayNumber = getGameDayNumber(referenceDate);
   const solvedToday = getSolvedTodayCount(store, dateKey);
   const solvedTag = solvedToday === GAMES.length ? `${solvedToday}/5 Sweep` : `${solvedToday}/5 Solved`;
-  const lines = [`Daily Arcade · Game #${dayNumber} · ${solvedTag}`, dateKey, ''];
+  const lines = [`Coffer5 · Game #${dayNumber} · ${solvedTag}`, dateKey, ''];
   GAMES.forEach((g, i) => {
     lines.push(formatGameShareLine(g.id, rec, i, g.name));
   });

@@ -51,7 +51,7 @@ export function ShareModal({
   const handleNativeShare = async () => {
     try {
       await navigator.share({
-        title: `Daily Arcade #${summary.dayNumber}`,
+        title: `Coffer5 #${summary.dayNumber}`,
         text: scorecardText,
       });
       onClose();
@@ -80,7 +80,7 @@ export function ShareModal({
       }}
     >
       <div className="dialog">
-        <h3 id="modalTitle">Daily Scorecard</h3>
+        <h3 id="modalTitle">Coffer5 Scorecard</h3>
         <p id="modalSub">Copy or share today’s spoiler-free results.</p>
         <div className="share-box tabular" id="sharePreview">
           {scorecardText}

@@ -227,7 +227,7 @@ describe('Daily Arcade Puzzle Engine Verification', () => {
     expect(byId.pulse.avgLabel).toBe('80% Avg');
 
     const scorecard = buildScorecardText(store, '2026-12-03', new Date(2026, 11, 3));
-    expect(scorecard).toContain('Daily Arcade · Game #3 · 5/5 Sweep');
+    expect(scorecard).toContain('Coffer5 · Game #3 · 5/5 Sweep');
     expect(scorecard).toContain('01 CHAIN ⛓️ 3 Steps');
     expect(scorecard).toContain('02 FUSE  ⚡ 3 Tries');
     expect(scorecard).toContain('03 SLICE 🔄 4 Rotations');

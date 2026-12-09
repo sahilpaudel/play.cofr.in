@@ -36,7 +36,7 @@ export function Header({
         }}
       >
         <span className="mark">C</span>
-        <span>Daily Arcade</span>
+        <span>Coffer5</span>
         <span className="brand-sub">play.cofr.in</span>
       </a>
       <div className="header-right">

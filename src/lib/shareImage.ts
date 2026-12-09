@@ -44,7 +44,7 @@ export function downloadScorecardPng(summary: ArcadeSummary): boolean {
   ctx.textAlign = 'left';
   ctx.fillStyle = '#f1f5f9';
   ctx.font = '800 34px Inter, system-ui, sans-serif';
-  ctx.fillText('Daily Arcade', 178, 124);
+  ctx.fillText('Coffer5', 178, 124);
 
   ctx.fillStyle = '#94a3b8';
   ctx.font = '600 22px Inter, system-ui, sans-serif';
@@ -116,11 +116,11 @@ export function downloadScorecardPng(summary: ArcadeSummary): boolean {
   ctx.textAlign = 'center';
   ctx.fillStyle = '#94a3b8';
   ctx.font = '600 22px Inter, system-ui, sans-serif';
-  ctx.fillText('Play today’s puzzles at play.cofr.in', 540, 1024);
+  ctx.fillText('Play Coffer5 daily puzzles at play.cofr.in', 540, 1024);
 
   const dataUrl = canvas.toDataURL('image/png');
   const link = document.createElement('a');
-  link.download = `daily-arcade-${summary.dayNumber}.png`;
+  link.download = `coffer5-${summary.dayNumber}.png`;
   link.href = dataUrl;
   document.body.appendChild(link);
   link.click();

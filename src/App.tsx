@@ -230,12 +230,12 @@ export function App({ initialPage = 'arcade', initialGameIdx }: AppProps) {
               <section className="hero">
                 <h1>
                   {isHomeHub
-                    ? 'Daily Puzzle & Streak Games'
+                    ? 'Coffer5 — Daily Puzzle & Streak Games'
                     : `${activeGame.name}: ${activeGame.headline}`}
                 </h1>
                 <p>
                   {isHomeHub
-                    ? 'Five free daily brain games in Daily Arcade. Pick a puzzle, build your daily streak, and share your score.'
+                    ? 'Five free daily brain games in the Coffer5 Daily Arcade. Pick a puzzle, build your streak, and share your score.'
                     : activeGame.desc}
                 </p>
               </section>

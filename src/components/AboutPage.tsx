@@ -35,7 +35,7 @@ const FULL_RULES = [
 export function AboutPage({ onPlayGame }: AboutPageProps) {
   return (
     <main className="about-card">
-      <h1>About Daily Arcade &amp; How to Play</h1>
+      <h1>About Coffer5 &amp; How to Play</h1>
       <p className="about-lead">
         Five free daily puzzle games and streak challenges starting from Game #1 (Dec 1, 2026),
         resetting every day at 12:00 AM local time.

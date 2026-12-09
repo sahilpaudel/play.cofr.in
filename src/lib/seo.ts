@@ -1,9 +1,9 @@
 import { GAMES } from './gamesMeta';
 
 const BASE_URL = 'https://play.cofr.in';
-const HOME_TITLE = 'Daily Arcade — Daily Puzzle Games & Streak Games | play.cofr.in';
+const HOME_TITLE = 'Coffer5 — Daily Arcade, Puzzle Games & Streak Games | play.cofr.in';
 const HOME_DESC =
-  'Play Daily Arcade on play.cofr.in—free daily puzzle games and streak games including CHAIN word ladder, FUSE word mashup, SLICE 4×4 grid, ECHO trivia clues, and PULSE timing.';
+  'Play Coffer5 on play.cofr.in—a free daily arcade of puzzle games and streak games including CHAIN word ladder, FUSE word mashup, SLICE 4×4 grid, ECHO trivia clues, and PULSE timing.';
 
 function setMetaAttr(id: string, attr: string, value: string): void {
   const el = document.getElementById(id);
@@ -56,8 +56,8 @@ export function syncSeoForGame(idx: number, updateUrl = false): void {
 }
 
 export function syncSeoForAbout(): void {
-  const title = 'About & How to Play — Daily Arcade | play.cofr.in';
+  const title = 'About & Rules — Coffer5 Daily Arcade | play.cofr.in';
   const desc =
-    'Learn how to play CHAIN, FUSE, SLICE, ECHO, and PULSE on play.cofr.in, with fresh puzzles every day at 12:00 AM local time.';
+    'Learn how to play Coffer5 (CHAIN, FUSE, SLICE, ECHO, and PULSE) on play.cofr.in, with fresh daily puzzles every day at 12:00 AM local time.';
   updateMetaTags(title, desc, `${BASE_URL}/about`);
 }

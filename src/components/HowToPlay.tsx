@@ -22,9 +22,9 @@ export function HowToPlay({ onSelectGame, onNavigateAbout }: HowToPlayProps) {
         </a>
       </div>
       <p>
-        Daily Arcade brings together five free daily puzzle games and streak games resetting at
-        midnight. Solve at least one puzzle a day to keep your streak alive, or finish all five for
-        a clean sweep.
+        Coffer5 is a free daily arcade of five puzzle games and streak games resetting at midnight.
+        Solve at least one puzzle a day to keep your streak alive, or finish all five for a clean
+        sweep.
       </p>
       <ul>
         <li>

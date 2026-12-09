@@ -51,7 +51,7 @@ export function DailySummaryModal({
   const handleNativeShare = async () => {
     try {
       await navigator.share({
-        title: `Daily Arcade #${summary.dayNumber}`,
+        title: `Coffer5 #${summary.dayNumber}`,
         text: scorecardText,
       });
       onClose();
@@ -92,7 +92,7 @@ export function DailySummaryModal({
         </div>
 
         <h3 id="summaryModalTitle">
-          {allDoneToday ? 'All 5 Games Completed!' : 'Daily Arcade Summary'}
+          {allDoneToday ? 'All 5 Games Completed!' : 'Coffer5 Summary'}
         </h3>
         <p>
           {allDoneToday

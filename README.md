@@ -1,9 +1,9 @@
-# Daily Arcade (`play.cofr.in`)
+# Coffer5 (`play.cofr.in`)
 
 [![Live Site](https://img.shields.io/badge/Live-play.cofr.in-0f766e?style=flat-square)](https://play.cofr.in/)
 [![License](https://img.shields.io/badge/Copyright-Coffer%20(cofr.in)-475569?style=flat-square)](https://play.cofr.in/about)
 
-> Five fresh daily brain games—**CHAIN**, **FUSE**, **SLICE**, **ECHO**, and **PULSE**—resetting every day at 12:00 AM local time.
+> Five fresh daily brain games (**CHAIN**, **FUSE**, **SLICE**, **ECHO**, and **PULSE**) resetting every day at 12:00 AM local time.
 
 ---
 
@@ -22,7 +22,7 @@
 ## ✨ Highlights
 
 - **Midnight Local Reset:** Fresh puzzles unlock automatically every day at `12:00 AM` local time with a live countdown timer.
-- **Zero-Friction Play:** No sign-ups, accounts, or backend setup—just open and play on mobile, tablet, or desktop.
+- **Zero-Friction Play:** No sign-ups, accounts, or backend setup: just open and play on mobile, tablet, or desktop.
 - **Streaks & Scorecards:** Track daily wins, current streak, and best streak, with one-tap spoiler-free scorecard sharing.
 - **Light & Dark Themes:** Automatically matches system appearance with a manual theme toggle in the header.
 

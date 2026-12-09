@@ -148,7 +148,7 @@ type GeoTuple = readonly [string, string[], string, string, string, string];
 const WORLD_GEO_RAW: GeoTuple[] = [
   ['AMAZON RIVER', ['AMAZON', 'AMAZON RIVER'], 'river', 'South America', 'Largest river on Earth by water discharge volume, emptying into the Atlantic', 'Flows eastward across Brazil and Peru through vast rainforests'],
   ['NILE RIVER', ['NILE', 'NILE RIVER'], 'river', 'Northeastern Africa', 'Flows northward over 6,600 km through eleven countries to the Mediterranean', 'Sustained ancient Egyptian agriculture via annual fertile floods'],
-  ['DANUBE', ['DANUBE', 'DANUBE RIVER'], 'river', 'Central & Eastern Europe', 'Flows through ten countries—more sovereign nations than any other river', 'Passes directly through Vienna, Bratislava, Budapest, and Belgrade'],
+  ['DANUBE', ['DANUBE', 'DANUBE RIVER'], 'river', 'Central & Eastern Europe', 'Flows through ten countries - more sovereign nations than any other river', 'Passes directly through Vienna, Bratislava, Budapest, and Belgrade'],
   ['RHINE', ['RHINE', 'RHINE RIVER'], 'river', 'Western Europe', 'Rises in the Swiss Alps and empties into the North Sea via Rotterdam', 'Lined with medieval castles and steep terraced vineyards'],
   ['GANGES', ['GANGES', 'GANGA'], 'river', 'South Asia', 'Originates from Himalayan glaciers and drains into the Bay of Bengal', 'Sacred river flowing past Rishikesh, Varanasi, and Kolkata'],
   ['YANGTZE', ['YANGTZE', 'YANGTZE RIVER'], 'river', 'East Asia', 'Longest river in Asia and third-longest in the world', 'Spanned by the colossal Three Gorges hydroelectric dam in China'],
@@ -169,7 +169,7 @@ const WORLD_GEO_RAW: GeoTuple[] = [
   ['LAKE BAIKAL', ['LAKE BAIKAL', 'BAIKAL'], 'lake', 'Siberia, Russia', 'Deepest and oldest freshwater lake on Earth, holding 20% of unfrozen surface water', 'Home to the world’s only exclusively freshwater seal species'],
   ['DEAD SEA', ['DEAD SEA'], 'salt lake', 'Jordan / Israel border', 'Lowest land elevation on Earth at over 430 meters below sea level', 'Hypersaline water lets swimmers float effortlessly on the surface'],
   ['LAKE TITICACA', ['LAKE TITICACA', 'TITICACA'], 'lake', 'Peru / Bolivia border', 'Highest navigable lake in the world at 3,812 meters in the Andes', 'Famous for floating reed islands built by the Uros people'],
-  ['VICTORIA FALLS', ['VICTORIA FALLS', 'MOSI OA TUNYA'], 'waterfall', 'Zambia / Zimbabwe', 'Forms the largest single curtain of falling water on Earth along the Zambezi', 'Known locally as Mosi-oa-Tunya—"The Smoke That Thunders"'],
+  ['VICTORIA FALLS', ['VICTORIA FALLS', 'MOSI OA TUNYA'], 'waterfall', 'Zambia / Zimbabwe', 'Forms the largest single curtain of falling water on Earth along the Zambezi', 'Known locally as Mosi-oa-Tunya - "The Smoke That Thunders"'],
   ['NIAGARA FALLS', ['NIAGARA FALLS', 'NIAGARA'], 'waterfall', 'Canada / US border', 'Three mighty cascades linking Lake Erie down to Lake Ontario', 'Generates vast hydroelectric power alongside Maid of the Mist boat tours'],
   ['ANGEL FALLS', ['ANGEL FALLS'], 'waterfall', 'Venezuela', 'World’s highest uninterrupted waterfall plunging 979 meters off Auyán-tepui', 'Much of its mist evaporates before even touching the jungle floor'],
   ['GREENLAND', ['GREENLAND'], 'island', 'North Atlantic / Arctic', 'World’s largest non-continental island, 80% buried beneath an ice sheet', 'Autonomous territory within the Kingdom of Denmark'],

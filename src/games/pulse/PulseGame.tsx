@@ -214,7 +214,7 @@ export function PulseGame({
               5-round average precision: <strong>{avg}%</strong>
             </>
           ) : currentRound.blind ? (
-            'Blind round: ring fades out after 45%—count the rhythm and tap!'
+            'Blind round: ring fades out after 45% - count the rhythm and tap!'
           ) : (
             'Tap the circle or press Space when the ring shrinks onto the green ring.'
           )}

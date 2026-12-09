@@ -76,11 +76,11 @@ export function EchoGame({
           setRevealed(nextRevealed);
           onSaveProgress({ solved: false, revealed: nextRevealed });
           setMessage(
-            `Not "${trimmed.toUpperCase()}" — unlocked Clue ${nextRevealed} automatically.`,
+            `Not "${trimmed.toUpperCase()}" - unlocked Clue ${nextRevealed} automatically.`,
             'bad',
           );
         } else {
-          setMessage('All clues revealed — look closely at the wording and try again!', 'bad');
+          setMessage('All clues revealed - look closely at the wording and try again!', 'bad');
         }
         inputRef.current?.focus();
       }

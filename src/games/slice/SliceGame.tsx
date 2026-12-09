@@ -107,7 +107,7 @@ export function SliceGame({
         playFeedback('tap');
         onSaveProgress({ solved: false, moves: nextMoves, board: nextBoard });
         setMessage(
-          `Rotation ${nextMoves} — keep aligning rows.`,
+          `Rotation ${nextMoves} - keep aligning rows.`,
         );
       }
     },

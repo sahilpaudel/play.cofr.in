@@ -65,7 +65,7 @@ export function HowToPlay({ onSelectGame, onNavigateAbout }: HowToPlayProps) {
           >
             SLICE
           </a>
-          : Rotate 2×2 quadrants clockwise to align four 4-letter rows—your total rotations are
+          : Rotate 2×2 quadrants clockwise to align four 4-letter rows; your total rotations are
           tracked as your score milestone.
         </li>
         <li>

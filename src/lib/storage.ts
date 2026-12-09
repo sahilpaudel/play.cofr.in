@@ -334,7 +334,7 @@ function extractGameMetric(gameId: GameId, rec: DayRecord): number | null {
 }
 
 function formatAverageLabel(gameId: GameId, values: readonly number[]): string {
-  if (values.length === 0) return '—';
+  if (values.length === 0) return '-';
   const avg = values.reduce((a, b) => a + b, 0) / values.length;
 
   switch (gameId) {

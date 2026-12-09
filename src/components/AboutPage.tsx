@@ -18,7 +18,7 @@ const FULL_RULES = [
   {
     badge: '03 / 05',
     title: 'SLICE',
-    body: 'Rotate 2×2 quadrants clockwise until all four rows form valid 4-letter words. There is no move cap—every rotation is counted so you can aim for your lowest rotation milestone.',
+    body: 'Rotate 2×2 quadrants clockwise until all four rows form valid 4-letter words. There is no move cap: every rotation is counted so you can aim for your lowest rotation milestone.',
   },
   {
     badge: '04 / 05',
@@ -28,7 +28,7 @@ const FULL_RULES = [
   {
     badge: '05 / 05',
     title: 'PULSE',
-    body: 'Watch the contracting ring and tap or press Space when it lines up with the target circle across five rounds—including two blind beat rounds.',
+    body: 'Watch the contracting ring and tap or press Space when it lines up with the target circle across five rounds, including two blind beat rounds.',
   },
 ];
 

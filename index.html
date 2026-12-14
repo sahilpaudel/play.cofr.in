@@ -61,9 +61,22 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    />
+    <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
     <script type="application/ld+json" id="jsonLd">
       {
         "@context": "https://schema.org",
@@ -161,6 +174,15 @@
             <li><a href="/about">About Coffer5, Rules &amp; Streak Scoring</a></li>
           </ul>
         </nav>
+        <section aria-label="Frequently Asked Questions">
+          <h2>Frequently Asked Questions</h2>
+          <h3>What puzzle games can you play on Coffer5?</h3>
+          <p>Coffer5 includes five free daily puzzle games: CHAIN (word ladder), FUSE (word mashup), SLICE (4x4 word grid rotation), ECHO (500-point trivia clue deduction), and PULSE (5-round rhythm precision).</p>
+          <h3>How do daily streak games work on Coffer5?</h3>
+          <p>Solving at least one daily puzzle keeps your Coffer5 streak alive, while solving all five earns a Clean Sweep. Your best streak, completion percentage, and per-game averages are saved locally.</p>
+          <h3>When do Coffer5 daily puzzles reset?</h3>
+          <p>All five Coffer5 games reset automatically every day at midnight local time with no account or sign-up required.</p>
+        </section>
       </main>
     </div>
     <script type="module" src="/src/main.tsx"></script>

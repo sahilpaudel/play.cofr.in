@@ -53,9 +53,22 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    />
+    <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -114,6 +127,15 @@
           <li><a href="/echo">ECHO</a>: Start at 500 points and unlock clues only when needed to identify today’s concept.</li>
           <li><a href="/pulse">PULSE</a>: Tap or press Space when the contracting ring aligns across 5 rounds, including 2 blind rounds.</li>
         </ul>
+        <section aria-label="Frequently Asked Questions">
+          <h2>Frequently Asked Questions</h2>
+          <h3>What is Coffer5?</h3>
+          <p>Coffer5 is a free daily puzzle arcade on play.cofr.in featuring five original streak games: CHAIN, FUSE, SLICE, ECHO, and PULSE.</p>
+          <h3>How do daily streaks and Clean Sweeps work?</h3>
+          <p>Complete at least one game daily to keep your streak alive, or finish all five puzzles in one day for a Clean Sweep.</p>
+          <h3>Do I need an account to play?</h3>
+          <p>No sign-up is needed. Coffer5 works free in mobile and desktop browsers and stores your stats locally.</p>
+        </section>
         <p><a href="/">Play Today’s Games</a></p>
       </main>
     </div>

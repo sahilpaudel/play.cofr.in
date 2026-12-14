@@ -1497,3 +1497,37 @@ button {
   color: var(--muted);
   font-size: 13.5px;
 }
+
+.guide-faq {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 12px;
+}
+
+.guide-faq h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.faq-item {
+  display: grid;
+  gap: 3px;
+}
+
+.faq-q {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.faq-a {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}

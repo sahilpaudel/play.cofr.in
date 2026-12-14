@@ -76,6 +76,46 @@ export function AboutPage({ onPlayGame }: AboutPageProps) {
         </div>
       ))}
 
+      <section className="guide-faq" aria-label="Frequently Asked Questions">
+        <h2 style={{ margin: 0, fontSize: 16 }}>Frequently Asked Questions</h2>
+        <div className="faq-item">
+          <h3 className="faq-q">What is Coffer5?</h3>
+          <p className="faq-a">
+            Coffer5 is a free daily puzzle arcade featuring five original streak games: CHAIN, FUSE,
+            SLICE, ECHO, and PULSE. Everyone gets the exact same daily puzzle set in their browser.
+          </p>
+        </div>
+        <div className="faq-item">
+          <h3 className="faq-q">When do Coffer5 puzzles reset?</h3>
+          <p className="faq-a">
+            A fresh set of all five puzzles unlocks every day at midnight local time with no login
+            required.
+          </p>
+        </div>
+        <div className="faq-item">
+          <h3 className="faq-q">How do daily streaks and Clean Sweeps work?</h3>
+          <p className="faq-a">
+            Solving at least one daily game extends your Coffer5 streak. Solving all five games on
+            the same day records a Clean Sweep and unlocks your full daily summary card.
+          </p>
+        </div>
+        <div className="faq-item">
+          <h3 className="faq-q">How is each game scored?</h3>
+          <p className="faq-a">
+            CHAIN counts word ladder steps, FUSE counts hints used, SLICE counts grid rotations,
+            ECHO starts at 500 points with Clue 1 free and deducts per extra clue revealed, and PULSE scores
+            percentage timing precision across five rounds.
+          </p>
+        </div>
+        <div className="faq-item">
+          <h3 className="faq-q">Is Coffer5 free on mobile and desktop?</h3>
+          <p className="faq-a">
+            Yes. Coffer5 runs free in mobile and desktop browsers with keyboard shortcuts on desktop
+            and tap-friendly controls on mobile.
+          </p>
+        </div>
+      </section>
+
       <div className="actions" style={{ marginTop: 18 }}>
         <a
           href="/"

@@ -97,6 +97,30 @@ export function HowToPlay({ onSelectGame, onNavigateAbout }: HowToPlayProps) {
           five rounds, including two blind rounds.
         </li>
       </ul>
+      <div className="guide-faq" aria-label="Frequently Asked Questions">
+        <h3>Frequently Asked Questions</h3>
+        <div className="faq-item">
+          <h4 className="faq-q">What is Coffer5?</h4>
+          <p className="faq-a">
+            Coffer5 is a free daily arcade of five bite-sized puzzle games (CHAIN, FUSE, SLICE,
+            ECHO, and PULSE) playable in your browser on desktop or mobile.
+          </p>
+        </div>
+        <div className="faq-item">
+          <h4 className="faq-q">When do puzzles reset and how do streaks work?</h4>
+          <p className="faq-a">
+            All five puzzles refresh at midnight in your local time zone. Complete at least one game
+            to keep your daily streak alive, or finish all five for a Clean Sweep.
+          </p>
+        </div>
+        <div className="faq-item">
+          <h4 className="faq-q">Do I need an account to play?</h4>
+          <p className="faq-a">
+            No sign-up or download is needed. Your streaks, scores, and daily progress are saved
+            locally on your device.
+          </p>
+        </div>
+      </div>
     </section>
   );
 }

@@ -53,9 +53,22 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    />
+    <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -110,6 +123,10 @@
         <nav aria-label="All Coffer5 games">
           <a href="/">Coffer5 Home</a> · <a href="/chain">CHAIN</a> · <a href="/fuse">FUSE</a> · <a href="/slice">SLICE</a> · <a href="/pulse">PULSE</a> · <a href="/about">About</a>
         </nav>
+        <section aria-label="ECHO Frequently Asked Questions">
+          <h2>How does scoring work in ECHO?</h2>
+          <p>You begin every day at 500 points with Clue 1 free. Each additional clue unlocked deducts points, so solving early earns the highest score.</p>
+        </section>
       </main>
     </div>
     <script type="module" src="/src/main.tsx"></script>

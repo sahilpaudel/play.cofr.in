@@ -53,9 +53,22 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    />
+    <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -110,6 +123,10 @@
         <nav aria-label="All Coffer5 games">
           <a href="/">Coffer5 Home</a> · <a href="/chain">CHAIN</a> · <a href="/fuse">FUSE</a> · <a href="/echo">ECHO</a> · <a href="/pulse">PULSE</a> · <a href="/about">About</a>
         </nav>
+        <section aria-label="SLICE Frequently Asked Questions">
+          <h2>How do you play SLICE?</h2>
+          <p>Tap any 2x2 quadrant to rotate those four tiles clockwise until all four horizontal rows form valid 4-letter words. Your total rotations count as your score milestone.</p>
+        </section>
       </main>
     </div>
     <script type="module" src="/src/main.tsx"></script>

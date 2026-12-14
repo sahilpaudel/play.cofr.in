@@ -6,6 +6,7 @@ import { Header } from './components/Header';
 import { HowToPlay } from './components/HowToPlay';
 import { ShareModal } from './components/ShareModal';
 import { StatsBar } from './components/StatsBar';
+import { ChainGame } from './games/chain/ChainGame';
 import { useArcadeStore } from './hooks/useArcadeStore';
 import { useDailyClock } from './hooks/useDailyClock';
 import { useSoundPreference } from './hooks/useSoundPreference';
@@ -18,9 +19,6 @@ import type { MessageTone, StatusMessage } from './types/arcade';
 
 const AboutPage = lazy(() =>
   import('./components/AboutPage').then((m) => ({ default: m.AboutPage })),
-);
-const ChainGame = lazy(() =>
-  import('./games/chain/ChainGame').then((m) => ({ default: m.ChainGame })),
 );
 const FuseGame = lazy(() =>
   import('./games/fuse/FuseGame').then((m) => ({ default: m.FuseGame })),

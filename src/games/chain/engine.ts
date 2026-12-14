@@ -11,10 +11,27 @@ export interface ChainPuzzle {
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 const COMMON_SET = new Set(COMMON_WORDS_4);
 
-// Precompute 1-letter neighbor adjacency list once in O(N) for instant <0.1ms BFS
-const ADJ4: Map<string, string[]> = (() => {
-  const buckets = new Map<string, string[]>();
-  for (const w of DICT4) {
+// Precompute integer-indexed word graph and 26-bit letter masks once in O(N) for sub-millisecond BFS
+const WORDS_4: string[] = Array.from(DICT4);
+const WORD_TO_ID = new Map<string, number>();
+const WORD_MASKS = new Uint32Array(WORDS_4.length);
+const IS_COMMON_ID = new Uint8Array(WORDS_4.length);
+
+for (let i = 0; i < WORDS_4.length; i++) {
+  const w = WORDS_4[i];
+  WORD_TO_ID.set(w, i);
+  if (COMMON_SET.has(w)) IS_COMMON_ID[i] = 1;
+  let mask = 0;
+  for (let p = 0; p < 4; p++) {
+    mask |= 1 << (w.charCodeAt(p) - 65);
+  }
+  WORD_MASKS[i] = mask;
+}
+
+const ADJ4_IDS: Int32Array[] = (() => {
+  const buckets = new Map<string, number[]>();
+  for (let i = 0; i < WORDS_4.length; i++) {
+    const w = WORDS_4[i];
     for (let pos = 0; pos < 4; pos++) {
       const pattern = `${w.slice(0, pos)}_${w.slice(pos + 1)}`;
       let list = buckets.get(pattern);
@@ -22,36 +39,41 @@ const ADJ4: Map<string, string[]> = (() => {
         list = [];
         buckets.set(pattern, list);
       }
-      list.push(w);
+      list.push(i);
     }
   }
-  const adj = new Map<string, string[]>();
-  for (const w of DICT4) {
-    const neighbors: string[] = [];
+  const adj: Int32Array[] = new Array(WORDS_4.length);
+  for (let i = 0; i < WORDS_4.length; i++) {
+    const w = WORDS_4[i];
+    const neighbors: number[] = [];
     for (let pos = 0; pos < 4; pos++) {
       const pattern = `${w.slice(0, pos)}_${w.slice(pos + 1)}`;
       const bucket = buckets.get(pattern);
       if (bucket) {
-        for (const nb of bucket) {
-          if (nb !== w) neighbors.push(nb);
+        for (let b = 0; b < bucket.length; b++) {
+          const nb = bucket[b];
+          if (nb !== i) neighbors.push(nb);
         }
       }
     }
-    adj.set(w, neighbors);
+    adj[i] = Int32Array.from(neighbors);
   }
   return adj;
 })();
 
 // Anchor words guaranteed to sit inside the well-connected main component (>= 4 direct neighbors)
-const CHAIN_ANCHORS: string[] = COMMON_WORDS_4.filter(
-  (w) => (ADJ4.get(w)?.length ?? 0) >= 4,
-);
+const CHAIN_ANCHORS: string[] = COMMON_WORDS_4.filter((w) => {
+  const id = WORD_TO_ID.get(w);
+  return id !== undefined && ADJ4_IDS[id].length >= 4;
+});
 
-function hasPoison(word: string, poisonSet: Set<string>): boolean {
-  for (let i = 0; i < word.length; i++) {
-    if (poisonSet.has(word[i])) return true;
+function toPoisonMask(poisonSet: Set<string>): number {
+  let mask = 0;
+  for (const ch of poisonSet) {
+    const code = ch.charCodeAt(0) - 65;
+    if (code >= 0 && code < 26) mask |= 1 << code;
   }
-  return false;
+  return mask;
 }
 
 export function diffLetterCount(a: string, b: string): number {
@@ -72,31 +94,39 @@ export function findChainPath(
   poisonSet: Set<string>,
 ): string[] | null {
   if (start === target) return [start];
-  if (!DICT4.has(start) || !DICT4.has(target)) return null;
-  if (hasPoison(start, poisonSet) || hasPoison(target, poisonSet)) return null;
+  const startId = WORD_TO_ID.get(start);
+  const targetId = WORD_TO_ID.get(target);
+  if (startId === undefined || targetId === undefined) return null;
 
-  const parent = new Map<string, string | null>();
-  parent.set(start, null);
-  const queue: string[] = [start];
+  const poisonMask = toPoisonMask(poisonSet);
+  if ((WORD_MASKS[startId] & poisonMask) !== 0 || (WORD_MASKS[targetId] & poisonMask) !== 0) {
+    return null;
+  }
+
+  const parent = new Int32Array(WORDS_4.length).fill(-2);
+  parent[startId] = -1;
+  const queue = new Int32Array(WORDS_4.length);
+  queue[0] = startId;
   let head = 0;
+  let tail = 1;
 
-  while (head < queue.length) {
+  while (head < tail) {
     const cur = queue[head++];
-    const neighbors = ADJ4.get(cur) || [];
+    const neighbors = ADJ4_IDS[cur];
     for (let i = 0; i < neighbors.length; i++) {
       const next = neighbors[i];
-      if (parent.has(next) || hasPoison(next, poisonSet)) continue;
-      parent.set(next, cur);
-      if (next === target) {
+      if (parent[next] !== -2 || (WORD_MASKS[next] & poisonMask) !== 0) continue;
+      parent[next] = cur;
+      if (next === targetId) {
         const path: string[] = [];
-        let step: string | null = target;
-        while (step !== null) {
-          path.push(step);
-          step = parent.get(step) ?? null;
+        let step = targetId;
+        while (step !== -1) {
+          path.push(WORDS_4[step]);
+          step = parent[step];
         }
         return path.reverse();
       }
-      queue.push(next);
+      queue[tail++] = next;
     }
   }
   return null;
@@ -108,27 +138,33 @@ function bfsReachableTargets(
   minDepth: number,
   maxDepth: number,
 ): Array<{ word: string; depth: number }> {
-  const depthMap = new Map<string, number>();
-  depthMap.set(start, 0);
-  const queue: string[] = [start];
-  const results: Array<{ word: string; depth: number }> = [];
-  let head = 0;
+  const startId = WORD_TO_ID.get(start);
+  if (startId === undefined) return [];
 
-  while (head < queue.length) {
+  const poisonMask = toPoisonMask(poisonSet);
+  const depthMap = new Int16Array(WORDS_4.length).fill(-1);
+  depthMap[startId] = 0;
+  const queue = new Int32Array(WORDS_4.length);
+  queue[0] = startId;
+  let head = 0;
+  let tail = 1;
+  const results: Array<{ word: string; depth: number }> = [];
+
+  while (head < tail) {
     const cur = queue[head++];
-    const d = depthMap.get(cur) ?? 0;
+    const d = depthMap[cur];
     if (d >= maxDepth) continue;
 
-    const neighbors = ADJ4.get(cur) || [];
+    const neighbors = ADJ4_IDS[cur];
     for (let i = 0; i < neighbors.length; i++) {
       const next = neighbors[i];
-      if (depthMap.has(next) || hasPoison(next, poisonSet)) continue;
+      if (depthMap[next] !== -1 || (WORD_MASKS[next] & poisonMask) !== 0) continue;
       const nextDepth = d + 1;
-      depthMap.set(next, nextDepth);
-      if (nextDepth >= minDepth && nextDepth <= maxDepth && COMMON_SET.has(next)) {
-        results.push({ word: next, depth: nextDepth });
+      depthMap[next] = nextDepth;
+      if (nextDepth >= minDepth && nextDepth <= maxDepth && IS_COMMON_ID[next]) {
+        results.push({ word: WORDS_4[next], depth: nextDepth });
       }
-      queue.push(next);
+      queue[tail++] = next;
     }
   }
   return results;

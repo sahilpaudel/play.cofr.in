@@ -7,6 +7,38 @@ export default defineConfig({
   plugins: [
     react(),
     {
+      name: 'inline-built-css',
+      enforce: 'post',
+      generateBundle(_, bundle) {
+        const cssAssets = new Map<string, string>();
+        for (const [fileName, item] of Object.entries(bundle)) {
+          if (item.type === 'asset' && fileName.endsWith('.css') && typeof item.source === 'string') {
+            cssAssets.set(`/${fileName}`, item.source);
+          }
+        }
+        if (cssAssets.size === 0) return;
+
+        for (const [fileName, item] of Object.entries(bundle)) {
+          if (item.type === 'asset' && fileName.endsWith('.html') && typeof item.source === 'string') {
+            let html = item.source;
+            for (const [cssHref, cssCode] of cssAssets.entries()) {
+              const escapedHref = cssHref.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+              const linkRegex = new RegExp(
+                `<link\\s+rel="stylesheet"[^>]*href="${escapedHref}"[^>]*>`,
+                'g',
+              );
+              html = html.replace(linkRegex, `<style>${cssCode}</style>`);
+            }
+            item.source = html;
+          }
+        }
+
+        for (const cssHref of cssAssets.keys()) {
+          delete bundle[cssHref.slice(1)];
+        }
+      },
+    },
+    {
       name: 'github-pages-spa-404',
       closeBundle() {
         const distDir = resolve(__dirname, 'dist');

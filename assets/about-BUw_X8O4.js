@@ -1,0 +1,1 @@
+import{A as r}from"./arcade-BPlYLMqg.js";import{c as o,j as t,r as e}from"./react-vendor-CI6SGl1L.js";import"./dict4-C2rYny2S.js";o.createRoot(document.getElementById("root")).render(t.jsx(e.StrictMode,{children:t.jsx(r,{initialPage:"about"})}));

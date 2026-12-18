@@ -1,0 +1,1 @@
+import{A as r}from"./arcade-CrmPuLM4.js";import{c as e,j as t,r as o}from"./react-vendor-CI6SGl1L.js";import"./dict4-C2rYny2S.js";e.createRoot(document.getElementById("root")).render(t.jsx(o.StrictMode,{children:t.jsx(r,{initialPage:"pregnant"})}));

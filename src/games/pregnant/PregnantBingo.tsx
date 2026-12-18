@@ -76,11 +76,11 @@ export function PregnantBingo({ onBackToArcade }: PregnantBingoProps) {
     const nextState: PregnancyBingoState = {
       checkedIds: [],
       gridIds: state.gridIds,
-      updatedAt: Date.now(),
+      updatedAt: hadAny ? Date.now() : 0,
       roundsPlayed: hadAny ? state.roundsPlayed + 1 : state.roundsPlayed,
     };
     persist(nextState);
-    setStatusNote('Board cleared! Tap symptoms anytime to start a fresh round.');
+    setStatusNote('Cleared! Tap any symptom anytime to start a fresh round.');
   }, [state.checkedIds.length, state.gridIds, state.roundsPlayed, persist]);
 
   const handleShuffleBoard = useCallback(() => {
@@ -180,6 +180,22 @@ export function PregnantBingo({ onBackToArcade }: PregnantBingoProps) {
             </span>
             <span>{lastUpdatedLabel}</span>
           </div>
+
+          <div className="bingo-quick-bar">
+            <button
+              type="button"
+              className="btn bingo-clear-btn"
+              onClick={handleClearAndRestart}
+            >
+              ↺ Clear &amp; Play Again{score.checkedCount > 0 ? ` (${score.checkedCount})` : ''}
+            </button>
+            <button type="button" className="btn" onClick={handleShuffleBoard}>
+              Shuffle 5×5 Board
+            </button>
+            <button type="button" className="btn" onClick={handleShare}>
+              Copy Share Card
+            </button>
+          </div>
         </div>
 
         <div className="bingo-grid" role="group" aria-label="5 by 5 Pregnancy Symptom Bingo Card">
@@ -212,12 +228,8 @@ export function PregnantBingo({ onBackToArcade }: PregnantBingoProps) {
             type="button"
             className="btn primary"
             onClick={handleClearAndRestart}
-            disabled={score.checkedCount === 0}
           >
-            Clear &amp; Play Again
-          </button>
-          <button type="button" className="btn" onClick={handleShuffleBoard}>
-            Shuffle 5×5 Board
+            ↺ Clear &amp; Play Again
           </button>
           <button type="button" className="btn" onClick={handleResetDefaultGrid}>
             Classic Board

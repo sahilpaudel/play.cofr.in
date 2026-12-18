@@ -1616,6 +1616,30 @@ button {
   color: var(--muted);
 }
 
+.bingo-quick-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+
+.bingo-quick-bar .btn {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+}
+
+.bingo-clear-btn {
+  border-color: rgba(185, 28, 28, 0.35);
+  color: var(--bad);
+}
+
+.bingo-clear-btn:hover:not(:disabled) {
+  border-color: var(--bad);
+  background: rgba(185, 28, 28, 0.08);
+}
+
 .bingo-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));

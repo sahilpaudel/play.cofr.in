@@ -14,11 +14,14 @@ import { useTheme } from './hooks/useTheme';
 import { trackGameMetric } from './lib/analytics';
 import { playFeedback } from './lib/feedback';
 import { GAMES, getGameIndexFromSearch } from './lib/gamesMeta';
-import { isRootHubLocation, syncSeoForAbout, syncSeoForGame, syncSeoForHome } from './lib/seo';
+import { isRootHubLocation, syncSeoForAbout, syncSeoForGame, syncSeoForHome, syncSeoForPregnant } from './lib/seo';
 import type { MessageTone, StatusMessage } from './types/arcade';
 
 const AboutPage = lazy(() =>
   import('./components/AboutPage').then((m) => ({ default: m.AboutPage })),
+);
+const PregnantBingo = lazy(() =>
+  import('./games/pregnant/PregnantBingo').then((m) => ({ default: m.PregnantBingo })),
 );
 const FuseGame = lazy(() =>
   import('./games/fuse/FuseGame').then((m) => ({ default: m.FuseGame })),
@@ -34,14 +37,17 @@ const PulseGame = lazy(() =>
 );
 
 interface AppProps {
-  initialPage?: 'arcade' | 'about';
+  initialPage?: 'arcade' | 'about' | 'pregnant';
   initialGameIdx?: number;
 }
 
-function detectPageFromLocation(fallback: 'arcade' | 'about'): 'arcade' | 'about' {
+function detectPageFromLocation(
+  fallback: 'arcade' | 'about' | 'pregnant',
+): 'arcade' | 'about' | 'pregnant' {
   if (typeof window === 'undefined') return fallback;
   const path = window.location.pathname.toLowerCase().replace(/\/+$/, '');
   if (path === '/about' || path === '/about.html') return 'about';
+  if (path === '/are-you-pregnant' || path === '/are-you-pregnant.html') return 'pregnant';
   return fallback;
 }
 
@@ -65,7 +71,7 @@ export function App({ initialPage = 'arcade', initialGameIdx }: AppProps) {
   const { stats, summary, scorecardText, getGameSaved, updateGameProgress, markSolved } =
     useArcadeStore(dateKey, now);
 
-  const [page, setPage] = useState<'arcade' | 'about'>(() =>
+  const [page, setPage] = useState<'arcade' | 'about' | 'pregnant'>(() =>
     detectPageFromLocation(initialPage),
   );
   const [activeGameIdx, setActiveGameIdx] = useState<number>(() =>
@@ -112,6 +118,9 @@ export function App({ initialPage = 'arcade', initialGameIdx }: AppProps) {
       if (path === '/about' || path === '/about.html') {
         setPage('about');
         setIsHomeHub(false);
+      } else if (path === '/are-you-pregnant' || path === '/are-you-pregnant.html') {
+        setPage('pregnant');
+        setIsHomeHub(false);
       } else {
         setPage('arcade');
         setActiveGameIdx(detectGameIndexFromLocation(0));
@@ -126,6 +135,10 @@ export function App({ initialPage = 'arcade', initialGameIdx }: AppProps) {
   useEffect(() => {
     if (page === 'about') {
       syncSeoForAbout();
+      return;
+    }
+    if (page === 'pregnant') {
+      syncSeoForPregnant();
       return;
     }
     const clampedIdx = ((activeGameIdx % GAMES.length) + GAMES.length) % GAMES.length;
@@ -160,6 +173,19 @@ export function App({ initialPage = 'arcade', initialGameIdx }: AppProps) {
     try {
       if (window.location.pathname !== '/about') {
         window.history.pushState(null, '', '/about');
+      }
+    } catch {
+      // Ignore history restrictions
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleNavigatePregnant = useCallback(() => {
+    setPage('pregnant');
+    setIsHomeHub(false);
+    try {
+      if (window.location.pathname !== '/are-you-pregnant') {
+        window.history.pushState(null, '', '/are-you-pregnant');
       }
     } catch {
       // Ignore history restrictions
@@ -214,7 +240,7 @@ export function App({ initialPage = 'arcade', initialGameIdx }: AppProps) {
             soundEnabled={soundEnabled}
             onToggleSound={toggleSound}
             onToggleTheme={toggleTheme}
-            isAboutPage={page === 'about'}
+            isAboutPage={page === 'about' || page === 'pregnant'}
             onNavigateAbout={handleNavigateAbout}
             onNavigateHome={() => handleNavigateHome()}
           />
@@ -222,6 +248,10 @@ export function App({ initialPage = 'arcade', initialGameIdx }: AppProps) {
           {page === 'about' ? (
             <Suspense fallback={<div className="card playarea">Loading…</div>}>
               <AboutPage onPlayGame={(idx) => handleNavigateHome(idx)} />
+            </Suspense>
+          ) : page === 'pregnant' ? (
+            <Suspense fallback={<div className="card playarea">Loading…</div>}>
+              <PregnantBingo onBackToArcade={() => handleNavigateHome(0)} />
             </Suspense>
           ) : (
             <>
@@ -366,6 +396,33 @@ export function App({ initialPage = 'arcade', initialGameIdx }: AppProps) {
               />
 
               <HowToPlay onSelectGame={handleSelectGame} onNavigateAbout={handleNavigateAbout} />
+
+              <aside className="bonus-strip" aria-label="Bonus Bingo Mode">
+                <div className="bonus-strip-text">
+                  <strong>Bonus Free Play:</strong> Try{' '}
+                  <a
+                    href="/are-you-pregnant"
+                    className="guide-game-link"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleNavigatePregnant();
+                    }}
+                  >
+                    Are You Pregnant? Symptom Bingo
+                  </a>{' '}
+                  (40 symptoms, points &amp; replay anytime).
+                </div>
+                <a
+                  href="/are-you-pregnant"
+                  className="btn"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavigatePregnant();
+                  }}
+                >
+                  Open Symptom Bingo →
+                </a>
+              </aside>
             </>
           )}
 
@@ -377,7 +434,7 @@ export function App({ initialPage = 'arcade', initialGameIdx }: AppProps) {
           />
 
           <footer className="arcade-footer">
-            {page === 'about' ? (
+            {page !== 'arcade' ? (
               <a
                 href="/"
                 onClick={(e) => {
@@ -398,6 +455,16 @@ export function App({ initialPage = 'arcade', initialGameIdx }: AppProps) {
                 About &amp; Rules
               </a>
             )}
+            {' · '}
+            <a
+              href="/are-you-pregnant"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavigatePregnant();
+              }}
+            >
+              Symptom Bingo
+            </a>
             <br />© 2026 Coffer (cofr.in). All rights reserved.
           </footer>
         </div>

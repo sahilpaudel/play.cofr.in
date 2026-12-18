@@ -61,6 +61,7 @@ export default defineConfig({
         slice: resolve(__dirname, 'slice.html'),
         echo: resolve(__dirname, 'echo.html'),
         pulse: resolve(__dirname, 'pulse.html'),
+        pregnant: resolve(__dirname, 'are-you-pregnant.html'),
       },
       output: {
         manualChunks(id) {

@@ -61,3 +61,10 @@ export function syncSeoForAbout(): void {
     'Learn how to play Coffer5 (CHAIN, FUSE, SLICE, ECHO, and PULSE) on play.cofr.in, with fresh daily puzzles every day at 12:00 AM local time.';
   updateMetaTags(title, desc, `${BASE_URL}/about`);
 }
+
+export function syncSeoForPregnant(): void {
+  const title = 'Are You Pregnant? Symptom Bingo & Points Tracker | Coffer5';
+  const desc =
+    'Play the interactive 5x5 Pregnancy Symptom Bingo and points tracker on play.cofr.in. Save checked symptoms in your browser, come back to add more, or clear and play again anytime.';
+  updateMetaTags(title, desc, `${BASE_URL}/are-you-pregnant`);
+}

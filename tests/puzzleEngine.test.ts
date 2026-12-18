@@ -10,6 +10,14 @@ import {
 import { FUSE_PUZZLES, getDailyFusePuzzle } from '../src/games/fuse/engine';
 import { computePulseAccuracy, getDailyPulseConfig, PULSE_TARGET_SCALE } from '../src/games/pulse/engine';
 import { getDailySlicePuzzle, isSliceSolved, rotateGridQuadrant } from '../src/games/slice/engine';
+import { DEFAULT_GRID_IDS, PREGNANCY_SYMPTOMS } from '../src/data/pregnancySymptoms';
+import {
+  BINGO_LINE_BONUS,
+  buildPregnancyShareText,
+  computePregnancyScore,
+  createInitialPregnancyState,
+  shuffleGridFromAllSymptoms,
+} from '../src/games/pregnant/engine';
 import {
   TOTAL_CYCLE_DAYS,
   formatLocalDateKey,
@@ -257,5 +265,33 @@ describe('Daily Arcade Puzzle Engine Verification', () => {
       new Date(2026, 11, 3),
     );
     expect(summaryAfterCompaction).toEqual(summary);
+  });
+
+  it('PREGNANT BINGO: scores symptoms, awards 5-in-a-row Bingo bonus, shuffles, and clears', () => {
+    expect(PREGNANCY_SYMPTOMS.length).toBeGreaterThanOrEqual(40);
+    expect(new Set(PREGNANCY_SYMPTOMS.map((s) => s.id)).size).toBe(PREGNANCY_SYMPTOMS.length);
+    expect(DEFAULT_GRID_IDS).toHaveLength(25);
+
+    const initial = createInitialPregnancyState(0);
+    const emptyScore = computePregnancyScore(initial);
+    expect(emptyScore.totalPoints).toBe(0);
+    expect(emptyScore.bingoLines).toHaveLength(0);
+
+    // Check first entire row of 5 tiles -> 1 horizontal Bingo (+50 bonus)
+    const firstRowIds = initial.gridIds.slice(0, 5);
+    const rowState = { ...initial, checkedIds: firstRowIds, updatedAt: 1000 };
+    const rowScore = computePregnancyScore(rowState);
+    expect(rowScore.checkedCount).toBe(5);
+    expect(rowScore.bingoLines).toHaveLength(1);
+    expect(rowScore.bingoBonus).toBe(BINGO_LINE_BONUS);
+    expect(rowScore.totalPoints).toBe(rowScore.symptomPoints + BINGO_LINE_BONUS);
+
+    const share = buildPregnancyShareText(rowState, rowScore);
+    expect(share).toContain('https://play.cofr.in/are-you-pregnant');
+    expect(share).toContain('1 Bingo');
+
+    const shuffled = shuffleGridFromAllSymptoms(initial.gridIds);
+    expect(shuffled).toHaveLength(25);
+    expect(new Set(shuffled).size).toBe(25);
   });
 });
